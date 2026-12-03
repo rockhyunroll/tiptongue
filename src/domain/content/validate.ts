@@ -51,7 +51,8 @@ export function validateContent(rawVocabulary: unknown, rawQuestions: unknown, f
       if (right.some((r) => normalize(message).includes(r))) fail('feedback reveals the answer');
     }
     if (grade(q.expectedAnswer, q, 'typing').verdict !== 'correct') fail('expected answer does not grade as correct');
-    const particle = particleAfterBlank(q.koreanText);
+    // Only a noun answer is followed by a particle; after a verb stem "는/은" is an ending (읽는 사람).
+    const particle = word?.pos === 'noun' ? particleAfterBlank(q.koreanText) : null;
     if (particle) {
       for (const answer of [q.expectedAnswer, ...q.acceptedAnswers]) {
         if (!fitsParticle(answer, particle)) fail(`${answer} does not fit the particle ${particle}`);

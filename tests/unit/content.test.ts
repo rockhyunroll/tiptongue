@@ -38,6 +38,18 @@ test('beginner draft passes validation: 100 words, 300 sentences, all drafts wit
   expect(new Set(beginnerV.map((v) => v.lemma)).size).toBe(100);
 });
 
+test('particle check: a noun card that cannot take the particle fails; a verb stem before 는 is not checked', () => {
+  const q = copy();
+  const noun = q.findIndex((x) => vocabulary.find((v) => v.wordId === x.wordId)?.pos === 'noun' && x.koreanText.includes('{{blank}}을'));
+  q[noun]!.distractors[0] = '우유';
+  expect(validateContent(vocabulary, q, 'sample').join('\n')).toMatch(/card 우유 does not fit the particle 을/);
+
+  const stem = structuredClone(questions);
+  const verb = stem.findIndex((x) => vocabulary.find((v) => v.wordId === x.wordId)?.pos === 'verb');
+  Object.assign(stem[verb]!, { koreanText: '{{blank}}는 사람이 많아요.', expectedAnswer: '읽', acceptedAnswers: [], tenseErrors: [], inflectionErrors: [], synonymAnswers: [], distractors: ['먹', '가', '보'] });
+  expect(validateContent(vocabulary, stem, 'sample').join('\n')).not.toMatch(/particle/);
+});
+
 test('sample content cannot sit in the reviewed folder', () => {
   expect(validateContent(vocabulary, questions, 'reviewed')).not.toEqual([]);
 });
