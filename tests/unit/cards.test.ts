@@ -3,14 +3,14 @@ import { content } from '../../src/data/content';
 import { autoSubmitLength, availableHints, initials, revealed, tiles, wordChoices } from '../../src/domain/learning/cards';
 
 const q = (id: string) => content.questions.find((x) => x.questionId === id)!;
-const level = (wordId: string) => content.vocabulary.find((v) => v.wordId === wordId)!.level;
 
 test('every question yields 4 choices and enough cards to build the answer', () => {
   for (const question of content.questions) {
-    const choices = wordChoices(question, level(question.wordId), 's');
+    const choices = wordChoices(question, 's');
     expect(new Set(choices).size).toBe(4);
     expect(choices).toContain(question.expectedAnswer);
     expect(choices.filter((c) => question.acceptedAnswers.includes(c))).toEqual([]);
+    expect(choices.filter((c) => question.synonymAnswers.includes(c))).toEqual([]);
     for (const mode of ['syllableCard', 'jamoCard'] as const) {
       const cards = tiles(question, mode, 'advanced', 's');
       expect(tiles(question, mode, 'advanced', 's')).toEqual(cards);

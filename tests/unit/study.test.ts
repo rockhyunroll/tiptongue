@@ -71,18 +71,19 @@ test('resume: a reopened database returns the same question, input and hints', a
   expect(await study.present(again)).toBe(again);
 });
 
-test('free limit: 5 distinct words a day across sessions; a repeat is not charged', async () => {
+test('free plan: only today’s words, no extra study; the paid plan has no limit (D-028)', async () => {
   await finish(await start());
-  const extra = await finish(await start('extraAuto', 10));
-  expect(extra.target).toBe(4); // no new beginner word is left
-  await change({ level: 'advanced' });
+  for (const type of ['extraAuto', 'extraReview', 'favorites'] as const) {
+    expect(await study.start(type, 10)).toEqual({ reason: 'locked' });
+  }
+  await change({ plan: 'paid', level: 'advanced' });
   const more = await finish(await start('extraAuto', 10));
-  expect(more.target).toBe(5);
-  expect((await usage('2026-12-03'))!.countedWordIds).toHaveLength(5);
+  expect(more.target).toBe(10);
+  expect((await usage('2026-12-03'))!.countedWordIds).toHaveLength(10);
 });
 
 test('past midnight: charge, goal and streak stay on the start date; reward on the actual date, once', async () => {
-  await change({ dailyGoal: 2 });
+  await change({ plan: 'paid', dailyGoal: 2 });
   clock = new Date(2026, 11, 3, 23, 50);
   const old = await answerAndContinue(await start());
   clock = new Date(2026, 11, 4, 0, 10);
@@ -160,6 +161,7 @@ test('a completed word counts toward the day at once; reward waits for the sessi
 });
 
 test('extra study that uses up every available word meets the goal', async () => {
+  await change({ plan: 'paid' });
   await finish(await start('extraAuto', 10));
   expect((await usage('2026-12-03'))!.completedWordIds).toHaveLength(4);
   expect((await usage('2026-12-03'))!.goalMetAt).not.toBeNull();
@@ -228,28 +230,13 @@ test('a full free limit is not a shortage: unfinished words keep the goal open',
   await change({ level: 'advanced' });
   await finish(await start()); // 5 words done on day 1
   clock = new Date(2026, 11, 4, 12);
-  let s = await answerAndContinue(await start('extraReview', 5));
+  let s = await answerAndContinue(await start()); // the other 5 words fill the free limit
   for (let i = 0; i < 4; i++) s = await miss(s);
   await study.end(s);
   const day = (await usage('2026-12-04'))!;
   expect(day.countedWordIds).toHaveLength(5);
   expect(day.completedWordIds).toHaveLength(1);
-  expect(day.goalMetAt).toBeNull(); // new words exist; only the free limit holds them back
-});
-
-test('with the free limit full, finishing every real candidate still meets the goal', async () => {
-  await change({ plan: 'paid', level: 'advanced', dailyGoal: 10 });
-  await finish(await start()); // every word completed on day 1
-  clock = new Date(2026, 11, 4, 12);
-  await change({ plan: 'free', dailyGoal: 5 });
-  let s = await start('extraReview', 5);
-  for (let i = 0; i < 4; i++) s = await answerAndContinue(s);
-  s = await miss(s);
-  await study.end(s);
-  const day = (await usage('2026-12-04'))!;
-  expect(day.countedWordIds).toHaveLength(5);
-  expect(day.completedWordIds).toHaveLength(4);
-  expect(day.goalMetAt).not.toBeNull(); // no word was ever left to start
+  expect(day.goalMetAt).toBeNull(); // the missed words are still there to finish
 });
 
 test('a session is judged by the level it started with', async () => {
@@ -305,7 +292,7 @@ test('lowering the goal with no open session meets the day at once; raising it d
 });
 
 test('extra study uses the goal it started with', async () => {
-  await change({ dailyGoal: 2 });
+  await change({ plan: 'paid', dailyGoal: 2 });
   const s = await answerAndContinue(await start('extraAuto', 3));
   await change({ dailyGoal: 1 });
   expect((await study.overview()).goal).toBe(2);

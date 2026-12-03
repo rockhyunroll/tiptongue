@@ -29,7 +29,7 @@ export function cardText(item: ItemState, question: Question, level: Level, seed
 function shownChoices(item: ItemState, question: Question, level: Level, seed: string): string[] {
   return item.hints.includes('removeCards')
     ? cardsAfterRemoval(question, 'wordCard', level, seed)
-    : wordChoices(question, level, seed);
+    : wordChoices(question, seed);
 }
 
 /** The cards the current input method is showing. */

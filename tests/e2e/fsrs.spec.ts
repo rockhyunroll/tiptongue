@@ -84,9 +84,12 @@ test('studying a word before its review date keeps the schedule and says so', as
   await page.getByRole('link', { name: 'Back to Home' }).click();
 
   await page.clock.setSystemTime(new Date(2026, 11, 4, 12));
-  await page.reload();
+  await page.goto('/profile'); // extra study is paid (D-028)
+  await page.getByLabel('Plan').selectOption('paid');
+  await expect(page.getByLabel('Plan')).toHaveValue('paid');
+  await page.goto('/');
   await page.getByLabel('Type').selectOption('extraReview');
-  await page.getByLabel('Words').selectOption('1');
+  await page.getByRole('combobox', { name: 'Words', exact: true }).selectOption('1'); // "Saved words" is an option of Type
   await page.getByRole('button', { name: 'Start extra study' }).click();
   await choose(page, '물');
   await heading(page, 'Correct');

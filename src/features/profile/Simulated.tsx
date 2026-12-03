@@ -36,7 +36,7 @@ export function Account() {
 
 const PLAN_ROWS: [string, string, string][] = [
   ['Words a day', `${FREE_DAILY_WORDS}`, 'No limit'],
-  ['Extra sessions', `Within ${FREE_DAILY_WORDS} words`, 'No limit'],
+  ['Extra study', 'No', 'No limit'],
   ['Saved words', 'Locked', 'Yes'],
   ['Mistake notes', 'No', 'Preview only'],
   ['Price', 'Free', 'Price not decided'],

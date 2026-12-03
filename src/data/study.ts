@@ -324,8 +324,8 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         const active = await repo.getActiveSessions();
         const open = active.find((x) => x.learningDate === date);
         if (open) return { session: open };
-        // Saved words stay stored on the free plan, but only paid study uses them (G10, D-019).
-        if (type === 'favorites' && s.plan !== 'paid') return { reason: 'locked' };
+        // Free: today's words only. Extra and saved-word study are paid (D-019, D-028).
+        if (type !== 'daily' && s.plan !== 'paid') return { reason: 'locked' };
         const saved = new Set((await db.favorites.toArray()).map((f) => f.wordId));
 
         const usage = await usageOf(date, s.dailyGoal);

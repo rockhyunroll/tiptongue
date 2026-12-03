@@ -65,12 +65,14 @@ test('saving words is paid; saved words are studied on their own and kept, locke
   await page.getByRole('button', { name: 'Start extra study' }).click();
   await expect(page.locator('[data-question^="geukbokhada-"]')).toBeVisible(); // an advanced word, level beginner
   await page.getByRole('button', { name: 'End session' }).click();
+  await expect(page.getByRole('link', { name: 'Back to Home' })).toBeVisible(); // the end is saved
 
   await setPlan(page, 'free');
   await page.goto('/words/saved');
   await expect(page.getByText('Your saved words are kept and come back with the paid plan.')).toBeVisible();
   await page.goto('/');
-  await expect(page.getByLabel('Type').locator('option[value="favorites"]')).toHaveCount(0);
+  await expect(page.getByLabel('Type')).toHaveCount(0); // free: no extra study at all (D-028)
+  await expect(page.getByRole('link', { name: 'See plans (simulated)' })).toBeVisible();
 });
 
 test('the word screens fit a 320 px wide phone without sideways scrolling', async ({ page }) => {

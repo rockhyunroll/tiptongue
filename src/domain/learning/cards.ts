@@ -18,11 +18,9 @@ export function shuffle<T>(items: T[], seed: string): T[] {
 
 const EXTRA_CARDS: Record<Level, number> = { beginner: 2, intermediate: 4, advanced: 6 };
 
-export function wordChoices(q: Question, level: Level, seed: string): string[] {
-  // Above beginner one natural synonym is offered, which earns a second try instead of a miss.
-  const synonym = level === 'beginner' ? [] : q.synonymAnswers.slice(0, 1);
-  const wrong = [...new Set([...synonym, ...q.distractors])].slice(0, 3);
-  return shuffle([q.expectedAnswer, ...wrong], seed);
+// Never a synonym: next to the English it reads as a second right answer (D-028).
+export function wordChoices(q: Question, seed: string): string[] {
+  return shuffle([q.expectedAnswer, ...q.distractors.slice(0, 3)], seed);
 }
 
 export interface Tile {
@@ -46,7 +44,7 @@ export function cardsAfterRemoval(q: Question, mode: InputMode, level: Level, se
   if (mode === 'typing') return [];
   if (mode === 'wordCard') {
     let toRemove = 2;
-    return wordChoices(q, level, seed).filter((choice) => choice === q.expectedAnswer || toRemove-- <= 0);
+    return wordChoices(q, seed).filter((choice) => choice === q.expectedAnswer || toRemove-- <= 0);
   }
   return tiles(q, mode, level, seed)
     .filter((card) => !card.extra)

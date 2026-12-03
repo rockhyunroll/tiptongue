@@ -71,7 +71,7 @@ export function createOnboarding(db: KorvocaDb, content: Content, study: Study, 
     /** The question on screen and its four cards. No feedback is ever shown per question. */
     question(d: Diagnosis) {
       const q = content.questions.find((x) => x.questionId === d.pending);
-      return q && { question: q, choices: wordChoices(q, levelNow(d.items), `${d.diagnosisId}:${q.questionId}`) };
+      return q && { question: q, choices: wordChoices(q, `${d.diagnosisId}:${q.questionId}`) };
     },
 
     /** `choice` null: "I don't know", scored as wrong. Rejects a stale copy (another tab answered first). */

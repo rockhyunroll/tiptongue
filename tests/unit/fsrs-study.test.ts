@@ -313,7 +313,7 @@ test('R-16 E20: a hint before midnight and an answer after it in the same item: 
 });
 
 test('R-14 E18: before its due date the schedule wins: a carried cue neither applies nor is released', async () => {
-  await change({ inputMode: 'typing' });
+  await change({ inputMode: 'typing', plan: 'paid' }); // extra study is paid (D-028)
   await study.end(await pass(await start())); // 물 Good, due 12-06
   const card = await word('mul');
   await db.cueCarries.add(cue('mul'));
@@ -325,7 +325,7 @@ test('R-14 E18: before its due date the schedule wins: a carried cue neither app
 });
 
 test('R-14: a partial hint left unanswered before the due date keeps the schedule but carries the cue', async () => {
-  await change({ inputMode: 'typing' });
+  await change({ inputMode: 'typing', plan: 'paid' }); // extra study is paid (D-028)
   await study.end(await pass(await start()));
   const card = await word('mul');
   clock = at(4, 12);
@@ -469,7 +469,7 @@ test('R-30: a word shown at a higher level is not offered once the level is lowe
 });
 
 test('R-30: shown again the same day, the word is first and is not charged twice', async () => {
-  await change({ inputMode: 'typing' });
+  await change({ inputMode: 'typing', plan: 'paid' }); // extra study is paid (D-028)
   await study.end(await shown(await start()));
   const s = await start('extraAuto', 2);
   expect(s.wordIds).toEqual(['mul', 'hakgyo']);
