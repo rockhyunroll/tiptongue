@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router';
 import { Button, SampleNotice } from '../../components/ui';
 import type { StartResult } from '../../data/study';
 import { FREE_DAILY_WORDS, localDate } from '../../domain/learning/usage';
-import { onboarding, study } from '../app-study';
+import { growth, onboarding, study } from '../app-study';
+import { StairWorld } from './StairWorld';
 
 type Overview = Awaited<ReturnType<typeof study.overview>>;
 
@@ -19,6 +20,7 @@ export function Home() {
   const [notice, setNotice] = useState('');
   const [type, setType] = useState<'extraAuto' | 'extraReview' | 'favorites'>('extraAuto');
   const [count, setCount] = useState(3);
+  const [stairs, setStairs] = useState<Awaited<ReturnType<typeof growth.stairs>> | null>(null);
   const navigate = useNavigate();
 
   // A first visit with nothing studied yet goes through setup first (docs/12 3).
@@ -44,6 +46,7 @@ export function Home() {
     events.forEach((e) => window.addEventListener(e, refresh));
     document.addEventListener('visibilitychange', refresh);
     refresh();
+    growth.stairs().then(setStairs, console.error);
     return () => {
       clearInterval(tick);
       events.forEach((e) => window.removeEventListener(e, refresh));
@@ -71,6 +74,14 @@ export function Home() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Home</h1>
       {study.content.isSample && <SampleNotice />}
+      {stairs && (
+        <StairWorld
+          key={`${stairs.from}-${stairs.total}`}
+          from={stairs.from}
+          to={stairs.total}
+          onDone={() => void growth.markShown().catch(console.error)}
+        />
+      )}
       <section>
         <p>
           Today: <b data-testid="today">{done}/{goal}</b> words
@@ -128,9 +139,6 @@ export function Home() {
           Level check (not a TOPIK grade)
         </Link>
       )}
-      <p className="text-sm text-slate-600">
-        The stair world is not built yet.
-      </p>
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { advance, answerItem, openItem } from '../domain/learning/session';
 import { chargeWord, claimRewards, emptyUsage, FREE_DAILY_WORDS, localDate, markCompleted } from '../domain/learning/usage';
 import type { Content } from './content';
 import type { KorvocaDb } from './db';
+import { awardBadges, badgeTables } from './growth';
 import { createRepository, StaleSessionError } from './repository';
 import type { DailyUsage, HintKind, InputMode, ItemState, Level, Session, UserSettings, WordState } from './types';
 
@@ -520,7 +521,7 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
 
     async next(session: Session): Promise<Session> {
       const s = await settings();
-      return db.transaction('rw', db.sessions, db.dailyUsage, db.rewards, db.wordStates, async () => {
+      return db.transaction('rw', badgeTables(db), async () => {
         await assertFresh(session);
         const saved = await repo.saveSession(advance(session));
         if (saved.status !== 'completed') return saved;
@@ -543,6 +544,7 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
           grantedAt: now().getTime(),
           shownAt: null,
         });
+        await awardBadges(db, now().getTime());
         return saved;
       });
     },

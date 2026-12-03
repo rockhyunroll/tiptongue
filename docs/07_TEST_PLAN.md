@@ -90,6 +90,8 @@ Home의 날짜 변경·앱 복귀 갱신, 여러 탭의 설정 병합, 세션 �
 재실행 시 보상 중복 방지.
 동일 단어 당일 중복 계단 보상 금지, 다른 날 복습은 지급.
 
+Phase 6 상세: tests/unit/growth.test.ts (계단·지역·streak·배지·리그·계단 경로), tests/e2e/growth.spec.ts (홈 상승 1회, Skip, 움직임 줄이기, 리그 주 확정, 320px). 결과는 docs/13 10장.
+
 ## T12. 배지 및 리그
 
 streak 목표 충족 및 누락 규칙.

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { Home } from './features/home/Home';
+import { League } from './features/league/League';
+import { Report } from './features/report/Report';
 import { Settings } from './features/profile/Settings';
 import { ChooseLevel, DailyGoal, InputTrial, LevelCheck, Welcome } from './features/onboarding/Onboarding';
 import { StudyPage } from './features/study/Study';
@@ -23,7 +25,13 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-const screens: Record<string, ReactNode> = { '/': <Home />, '/words': <Words />, '/profile': <Settings /> };
+const screens: Record<string, ReactNode> = {
+  '/': <Home />,
+  '/words': <Words />,
+  '/league': <League />,
+  '/report': <Report />,
+  '/profile': <Settings />,
+};
 
 export function App() {
   // No bottom menu while studying or during setup.

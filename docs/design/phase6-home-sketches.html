@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 6 Home sketches (draft)</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #e5e7eb; color: #0f172a; }
+  header { padding: 16px; text-align: center; }
+  header p { margin: 4px 0; font-size: 14px; color: #475569; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 0 12px 32px; }
+  .phone { width: 360px; background: #fff; border-radius: 24px; box-shadow: 0 4px 16px #0003; overflow: hidden; }
+  .tag { background: #fde68a; font-size: 12px; text-align: center; padding: 4px; }
+  .inner { padding: 12px 16px 16px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  canvas { width: 328px; height: 360px; image-rendering: pixelated; border-radius: 12px; display: block; }
+  .stats { display: flex; justify-content: space-between; margin: 10px 0 4px; font-size: 15px; }
+  .bar { height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #16a34a; }
+  .small { font-size: 13px; color: #475569; margin: 4px 0 10px; }
+  button { min-height: 44px; width: 100%; border-radius: 10px; border: 1px solid #94a3b8; background: #fff; font-size: 16px; margin-top: 6px; }
+  button.primary { background: #1d4ed8; color: #fff; border: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Phase 6 Home: stair world sketches</h1>
+  <p>Draft sketches with temporary graphics, drawn in code. Not the final art. Numbers are example values.</p>
+  <p>Press "Play climb" to see 5 stairs climbed after a session.</p>
+</header>
+<div class="row" id="row"></div>
+<script>
+// Example state: 42 stairs, region 2 starts at 30, region 3 at 100; today's session gave 5 stairs.
+const START = 42, GAIN = 5, REGION_FROM = 30, REGION_TO = 100;
+const W = 164, H = 180; // logical pixels, drawn at 2x
+
+// Original 8x11 traveler sprite; letters map to each variant's palette.
+const SPRITE = [
+  '..hhhh..',
+  '.hhhhhh.',
+  '..ffff..',
+  '..fefe..',
+  '..ffff..',
+  '.aaaaaa.',
+  'aabbbbaa',
+  'f.bbbb.f',
+  '..bbbb..',
+  '..c..c..',
+  '.cc..cc.',
+];
+
+const variants = [
+  {
+    name: 'A. Dawn slope',
+    region: 'Region 2 · Sunrise Ridge',
+    pal: { h: '#7c2d12', f: '#fcd9b6', e: '#1e293b', a: '#dc2626', b: '#2563eb', c: '#334155' },
+    sky(g, t) {
+      const grad = g.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#fbcfe8'); grad.addColorStop(1, '#bae6fd');
+      g.fillStyle = grad; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#fde047'; px(g, 120, 24, 14, 14);
+      g.fillStyle = '#fff';
+      [[20, 30], [70, 55], [10, 90]].forEach(([x, y]) => { px(g, (x + t * 4) % (W + 30) - 20, y, 22, 5); px(g, (x + t * 4) % (W + 30) - 14, y - 4, 10, 4); });
+    },
+    pos: (i) => ({ x: i * 15, y: -i * 12, side: 1 }),
+    followX: true, // one long slope up to the right; the view follows sideways too
+    step(g, x, y) { g.fillStyle = '#a8a29e'; px(g, x, y, 16, 5); g.fillStyle = '#78716c'; px(g, x, y + 5, 16, 3); },
+  },
+  {
+    name: 'B. Night tower',
+    region: 'Region 2 · Lantern Tower',
+    pal: { h: '#1e293b', f: '#fcd9b6', e: '#1e293b', a: '#facc15', b: '#7c3aed', c: '#0f172a' },
+    sky(g, t) {
+      g.fillStyle = '#0f1e46'; g.fillRect(0, 0, W, H);
+      for (let k = 0; k < 40; k++) {
+        const x = (k * 37) % W, y = (k * 53) % H;
+        g.fillStyle = (k + Math.floor(t * 3)) % 5 ? '#94a3b8' : '#fff'; px(g, x, y, 1, 1);
+      }
+      g.fillStyle = '#334155'; px(g, 66, 0, 32, H);
+      g.fillStyle = '#475569'; for (let y = 0; y < H; y += 10) px(g, 66, y, 32, 1);
+    },
+    pos: (i) => ({ x: 74 + Math.cos(i * 0.55) * 54, y: -i * 9, side: Math.sin(i * 0.55) }),
+    step(g, x, y) { g.fillStyle = '#fde68a'; px(g, x, y, 16, 4); g.fillStyle = '#b45309'; px(g, x, y + 4, 16, 2); },
+  },
+  {
+    name: 'C. Cloud garden',
+    region: 'Region 2 · Floating Garden',
+    pal: { h: '#065f46', f: '#fcd9b6', e: '#1e293b', a: '#facc15', b: '#facc15', c: '#065f46' },
+    sky(g, t) {
+      const grad = g.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#a5f3fc'); grad.addColorStop(1, '#ecfccb');
+      g.fillStyle = grad; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#fff';
+      [[0, 150], [90, 120], [40, 70]].forEach(([x, y]) => { px(g, x + Math.sin(t + y) * 3, y, 40, 6); px(g, x + 8 + Math.sin(t + y) * 3, y - 5, 22, 5); });
+    },
+    pos: (i) => ({ x: 74 + Math.sin(i * 0.5) * 52, y: -i * 13, side: 1 }),
+    step(g, x, y) {
+      g.fillStyle = '#86efac'; px(g, x + 1, y - 2, 14, 2);
+      g.fillStyle = '#a8a29e'; px(g, x, y, 16, 5);
+      g.fillStyle = '#fff'; px(g, x - 3, y + 5, 22, 3);
+    },
+  },
+];
+
+// C′: the same cloud garden, but the path turns left/right (zigzag).
+// Each run's length (1–6 stairs) comes from a seeded random sequence: the path never repeats a fixed pattern,
+// yet the same stair always has the same place, whenever the page is opened.
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = seeded(20261203);
+const run = () => 1 + Math.floor(rand() * 6);
+const zig = [];
+for (let i = 0, x = 74, dir = 1, left = run(); i < 2000; i++) {
+  zig.push(x);
+  if (--left === 0 || x + dir * 9 < 10 || x + dir * 9 > 140) { dir = -dir; left = run(); }
+  x += dir * 9;
+}
+variants.push({
+  ...variants[2],
+  name: 'C′. Cloud garden, zigzag',
+  pos: (i) => ({ x: zig[i], y: -i * 6, side: 1 }),
+  zoom: 3, // close-up: about 10 stairs on screen, the view follows the traveler both ways
+  step(g, x, y) {
+    g.fillStyle = '#86efac'; px(g, x, y - 1, 10, 1);
+    g.fillStyle = '#a8a29e'; px(g, x, y, 10, 3);
+    g.fillStyle = '#78716c'; px(g, x, y + 3, 10, 1);
+    g.fillStyle = '#fff'; px(g, x - 2, y + 4, 14, 2);
+  },
+});
+
+function px(g, x, y, w, h) { g.fillRect(Math.round(x), Math.round(y), w, h); }
+
+function drawSprite(g, pal, x, y) {
+  SPRITE.forEach((row, r) => [...row].forEach((c, k) => { if (pal[c]) { g.fillStyle = pal[c]; px(g, x + k, y + r, 1, 1); } }));
+}
+
+function render(v, g, at, t) {
+  v.sky(g, t);
+  const base = Math.floor(at), frac = at - base;
+  const p0 = v.pos(base), p1 = v.pos(base + 1);
+  // Traveler between two steps, with a small hop.
+  const tx = p0.x + (p1.x - p0.x) * frac, ty = p0.y + (p1.y - p0.y) * frac - Math.sin(frac * Math.PI) * 6;
+  const z = v.zoom || 1, vw = W / z, vh = H / z;
+  const cam = ty - vh * 0.72; // keep the traveler low on screen
+  const camX = v.zoom ? tx - vw / 2 + 4 : v.followX ? tx - 50 : 0;
+  g.save(); g.scale(z, z);
+  const steps = [];
+  for (let i = base - 8; i <= base + 16; i++) if (i >= 0) steps.push([i, v.pos(i)]);
+  const behind = steps.filter(([, p]) => p.side < 0), front = steps.filter(([, p]) => p.side >= 0);
+  behind.forEach(([, p]) => { g.globalAlpha = 0.45; v.step(g, p.x - camX, p.y - cam); g.globalAlpha = 1; });
+  if (v.name.startsWith('B')) { g.fillStyle = '#334155'; px(g, 66, 0, 32, H); g.fillStyle = '#475569'; for (let y = (-cam) % 10; y < H; y += 10) px(g, 66, y, 32, 1); }
+  front.forEach(([, p]) => v.step(g, p.x - camX, p.y - cam));
+  drawSprite(g, v.pal, tx - camX + 1, ty - cam - 11);
+  g.restore();
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+variants.forEach((v) => {
+  const el = document.createElement('section');
+  el.className = 'phone';
+  el.innerHTML = `
+    <div class="tag">Draft sketch · temporary graphics</div>
+    <div class="inner">
+      <h2>${v.name}</h2>
+      <canvas width="${W}" height="${H}" aria-label="Stair world, ${v.name}"></canvas>
+      <div class="stats"><b class="count">${START} stairs</b><span>Today 5/5</span></div>
+      <div class="bar"><i style="width:${((START - REGION_FROM) / (REGION_TO - REGION_FROM)) * 100}%"></i></div>
+      <p class="small">${v.region} · next region at ${REGION_TO}</p>
+      <button class="primary">Start today's words</button>
+      <button class="play">Play climb</button>
+      <button class="skip" hidden>Skip</button>
+    </div>`;
+  document.getElementById('row').append(el);
+  const g = el.querySelector('canvas').getContext('2d');
+  const count = el.querySelector('.count'), play = el.querySelector('.play'), skip = el.querySelector('.skip');
+  let at = START, target = START, t = 0;
+  const show = () => { count.textContent = `${Math.floor(at)} stairs`; render(v, g, at, t); };
+  play.onclick = () => {
+    at = START; target = START + GAIN;
+    if (reduce) at = target; else skip.hidden = false;
+  };
+  skip.onclick = () => { at = target; skip.hidden = true; };
+  (function loop() {
+    t += 1 / 60;
+    if (at < target) { at = Math.min(target, at + 1 / 30); if (at === target) skip.hidden = true; }
+    show();
+    requestAnimationFrame(loop);
+  })();
+});
+</script>
+</body>
+</html>

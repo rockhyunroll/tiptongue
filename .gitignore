@@ -7,3 +7,4 @@ playwright-report/
 .env*
 *.tsbuildinfo
 playwright/.auth/
+.playwright-mcp/

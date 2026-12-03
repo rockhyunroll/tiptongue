@@ -240,4 +240,9 @@ export interface LeagueWeek {
   scoredKeys: string[]; // `${localDate}:${wordId}`
   rivals: { name: string; score: number }[]; // virtual, must be labelled in UI
   finalized: boolean;
+  /** Phase 6: kept for closed weeks. Scores and virtual players are recomputed, so scoredKeys/rivals stay empty. */
+  score?: number;
+  /** null: no score that week, so not taken part and the tier stayed. */
+  rank?: number | null;
+  nextTier?: LeagueWeek['tier'];
 }

@@ -410,3 +410,44 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 영향을 받는 문서 및 코드: 02, 06, 07, 12, src/data/{db,types,study,content,onboarding}.ts, src/domain/onboarding/diagnosis.ts, src/features/{onboarding,words}/*, src/features/{home/Home,profile/Settings,study/Study}.tsx, src/features/app-study.ts, src/App.tsx, content/sample/trial.json, playwright.config.ts, .gitignore
 확인자: 사용자 (방향, 초기안, 추천 기준), 구현은 미검토
 테스트 증거: tests/unit/onboarding.test.ts, tests/e2e/onboarding.spec.ts, words.spec.ts, onboarded.setup.ts (docs/07). 실제 기기 미검증.
+
+날짜: 2026-12-03
+결정 ID: D-020
+상태: 합의 (Phase 6 계획, 디자인 시안 검토 대기)
+결정 내용: Phase 6 게임화 미결 항목, docs/13 권장안 전부 수용 (사용자 결정).
+- 계단: 보상 단어 1개 = 1칸 (O08).
+- 종료 세션의 완료 단어는 계단을 받지 않음. 세션을 완료했을 때만 지급 (D-010 미결 해소).
+- 지역: 누적 0·30·100·200·350칸 5단계, 이후 계단은 계속 (O08).
+- streak: 일일 목표를 달성한 학습일(goalMetAt)만 1일. 오늘 미달성은 끊기지 않고, 어제를 놓치면 0. 보호권 없음.
+- 배지 9개: First steps, 3·7·30일 streak, 완료 단어 10·50·100, First review, 지역 2 도달. 회수 없음, 기존 기록으로 소급 1회.
+- 가상 리그: 학습자 + 가상 9명, 상위 3 승급·하위 2 강등, 월~일(현지), 점수 = 주간 보상 단어 × 10, 동점 시 학습자 우선, 점수 0인 주는 등급 유지, 가상 점수는 시드 고정·주 진행에 따라 증가(등급별 범위는 docs/13 3.6).
+- 디자인: 코드로 그린 픽셀 시안 2~3개를 먼저 사용자 검토 (O10은 시안 검토로 진행).
+영향을 받는 문서 및 코드: 02, 04, 06, 13 (코드 변경 없음)
+확인자: 사용자
+테스트 증거: 없음 (계획 단계)
+
+날짜: 2026-12-03
+결정 ID: D-021
+상태: 합의 (Phase 6 디자인 방향)
+결정 내용: 시안(docs/design/phase6-home-sketches.html) 중 첫 지역(초보자 지역)은 C′. 구름 정원 + 지그재그 계단으로 한다 (사용자 결정: "딱 초보자 지역 느낌", "지그재그가 올라가는 감이 더 있음").
+- 화면: 캐릭터를 크게 보는 가까운 시점 (캐릭터 ≈ 계단 2칸 높이, 카메라가 캐릭터를 따라감).
+- 계단 모양: 좌우로 꺾이는 지그재그. 꺾이는 간격(1~6칸)은 시드 고정 난수로 정해, 같은 구조가 반복되지 않되 같은 칸은 항상 같은 위치에 그린다.
+- 저작권 조건 (사용자 확인): 지그재그 형태는 흔한 표현으로 보고 쓴다. 단 「무한의 계단」의 그림·캐릭터·좌우 버튼 조작·시간 제한은 쓰지 않는다. 우리 앱은 학습 완료 뒤 자동 상승 연출만 한다. 법률 검토가 아닌 판단임.
+- 지역 2~5 풍경: 미정. 정해질 때까지 같은 장면에 지역 이름·배경색만 바꾼 임시 그래픽을 쓴다 (A·B 시안은 후보로 남김).
+- 정식 픽셀아트는 후속 디자인 단계. 그때까지 "임시 그래픽" 표시 유지.
+영향을 받는 문서 및 코드: 06, 13 (코드 변경 없음)
+확인자: 사용자
+테스트 증거: 없음 (디자인 검토)
+
+날짜: 2026-12-03
+결정 ID: D-022
+상태: 승인 (Phase 6, 2026-12-03)
+결정 내용: Phase 6 구현 중 기술 결정 (D-020 범위 안). 상세는 docs/13 10장.
+- First review 배지 = 기존 카드에 FSRS 평가가 반영된 기록 1개 이상.
+- 첫 리그 주 = 가장 이른 학습 기록의 주.
+- Phase 0~5 보상의 첫 상승 연출은 마지막 20칸만 재생 (계단 수는 그대로).
+- 홈 계단 그림 높이 40dvh 제한.
+- DB 버전 변경 없음. leagueWeeks에 score·rank·nextTier 필드 추가.
+영향을 받는 문서 및 코드: 06, 07, 13 / src/domain/growth, src/domain/league, src/data/growth.ts, src/data/study.ts, src/features/home, league, report
+확인자: 사용자 ("괜찮네")
+테스트 증거: 단위 242 통과, E2E 125 통과 (docs/13 10장)
