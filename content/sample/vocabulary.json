@@ -1,0 +1,162 @@
+[
+  {
+    "wordId": "mul",
+    "lemma": "물",
+    "senseId": "mul-1",
+    "level": "beginner",
+    "pos": "noun",
+    "meaningsEn": [
+      "water"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hakgyo",
+    "lemma": "학교",
+    "senseId": "hakgyo-1",
+    "level": "beginner",
+    "pos": "noun",
+    "meaningsEn": [
+      "school"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "meokda",
+    "lemma": "먹다",
+    "senseId": "meokda-1",
+    "level": "beginner",
+    "pos": "verb",
+    "meaningsEn": [
+      "to eat"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "chupda",
+    "lemma": "춥다",
+    "senseId": "chupda-1",
+    "level": "beginner",
+    "pos": "adjective",
+    "meaningsEn": [
+      "to be cold (weather, feeling)"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "yaksok",
+    "lemma": "약속",
+    "senseId": "yaksok-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "promise; plans to meet"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "billida",
+    "lemma": "빌리다",
+    "senseId": "billida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to borrow"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "pyeollihada",
+    "lemma": "편리하다",
+    "senseId": "pyeollihada-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "to be convenient"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "geukbokhada",
+    "lemma": "극복하다",
+    "senseId": "geukbokhada-1",
+    "level": "advanced",
+    "pos": "verb",
+    "meaningsEn": [
+      "to overcome"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gangwahada",
+    "lemma": "간과하다",
+    "senseId": "gangwahada-1",
+    "level": "advanced",
+    "pos": "verb",
+    "meaningsEn": [
+      "to overlook"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "bulgapihada",
+    "lemma": "불가피하다",
+    "senseId": "bulgapihada-1",
+    "level": "advanced",
+    "pos": "adjective",
+    "meaningsEn": [
+      "to be unavoidable"
+    ],
+    "license": "unreviewed-draft",
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  }
+]

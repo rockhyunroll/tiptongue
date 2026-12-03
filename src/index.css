@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Touch targets of at least 44px (docs/04, D-014). Buttons get theirs from the shared Button. */
+@layer base {
+  select {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  summary {
+    padding-block: 0.625rem; /* 24px line + 20px = 44px; keeps the native disclosure marker */
+    cursor: pointer;
+  }
+}

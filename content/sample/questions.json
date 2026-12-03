@@ -1,0 +1,977 @@
+[
+  {
+    "questionId": "mul-1",
+    "wordId": "mul",
+    "senseId": "mul-1",
+    "type": "sentence",
+    "koreanText": "목이 말라서 {{blank}}을 마셨어요.",
+    "englishText": "I was thirsty, so I drank some water.",
+    "targetHighlight": "water",
+    "expectedAnswer": "물",
+    "acceptedAnswers": [],
+    "distractors": [
+      "밥",
+      "책",
+      "옷"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "water (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mul-2",
+    "wordId": "mul",
+    "senseId": "mul-1",
+    "type": "dialogue",
+    "koreanText": "가: 뭐 드릴까요?\n나: 따뜻한 {{blank}} 한 잔 주세요.",
+    "englishText": "A: What can I get you?\nB: A glass of warm water, please.",
+    "targetHighlight": "water",
+    "expectedAnswer": "물",
+    "acceptedAnswers": [],
+    "distractors": [
+      "책",
+      "옷",
+      "집"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "water (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mul-3",
+    "wordId": "mul",
+    "senseId": "mul-1",
+    "type": "sentence",
+    "koreanText": "수영장 {{blank}}이 아주 차가워요.",
+    "englishText": "The water in the pool is very cold.",
+    "targetHighlight": "water",
+    "expectedAnswer": "물",
+    "acceptedAnswers": [],
+    "distractors": [
+      "밥",
+      "책",
+      "집"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "water (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "hakgyo-1",
+    "wordId": "hakgyo",
+    "senseId": "hakgyo-1",
+    "type": "sentence",
+    "koreanText": "저는 아침 여덟 시에 {{blank}}에 가요.",
+    "englishText": "I go to school at eight in the morning.",
+    "targetHighlight": "school",
+    "expectedAnswer": "학교",
+    "acceptedAnswers": [],
+    "distractors": [
+      "우유",
+      "모자",
+      "나무"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "school (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "hakgyo-2",
+    "wordId": "hakgyo",
+    "senseId": "hakgyo-1",
+    "type": "dialogue",
+    "koreanText": "가: 어디에서 한국어를 배워요?\n나: {{blank}}에서 배워요.",
+    "englishText": "A: Where do you learn Korean?\nB: I learn it at school.",
+    "targetHighlight": "school",
+    "expectedAnswer": "학교",
+    "acceptedAnswers": [],
+    "distractors": [
+      "우유",
+      "모자",
+      "사과"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "school (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "hakgyo-3",
+    "wordId": "hakgyo",
+    "senseId": "hakgyo-1",
+    "type": "sentence",
+    "koreanText": "우리 {{blank}}에는 큰 도서관이 있어요.",
+    "englishText": "Our school has a big library.",
+    "targetHighlight": "school",
+    "expectedAnswer": "학교",
+    "acceptedAnswers": [],
+    "distractors": [
+      "우유",
+      "모자",
+      "구두"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "school (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "meokda-1",
+    "wordId": "meokda",
+    "senseId": "meokda-1",
+    "type": "sentence",
+    "koreanText": "저는 아침마다 빵을 {{blank}}.",
+    "englishText": "I eat bread every morning.",
+    "targetHighlight": "eat",
+    "expectedAnswer": "먹어요",
+    "acceptedAnswers": [
+      "먹습니다",
+      "먹고 있어요"
+    ],
+    "distractors": [
+      "자요",
+      "가요",
+      "읽어요"
+    ],
+    "tenseErrors": [
+      "먹었어요",
+      "먹을 거예요"
+    ],
+    "inflectionErrors": [
+      "먹아요",
+      "먹다"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to eat (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "meokda-2",
+    "wordId": "meokda",
+    "senseId": "meokda-1",
+    "type": "sentence",
+    "koreanText": "어제 친구하고 김치찌개를 {{blank}}.",
+    "englishText": "Yesterday I ate kimchi stew with a friend.",
+    "targetHighlight": "ate",
+    "expectedAnswer": "먹었어요",
+    "acceptedAnswers": [
+      "먹었습니다"
+    ],
+    "distractors": [
+      "잤어요",
+      "읽었어요",
+      "입었어요"
+    ],
+    "tenseErrors": [
+      "먹어요",
+      "먹을 거예요"
+    ],
+    "inflectionErrors": [
+      "먹았어요"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to eat (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "meokda-3",
+    "wordId": "meokda",
+    "senseId": "meokda-1",
+    "type": "dialogue",
+    "koreanText": "가: 점심 {{blank}}?\n나: 아니요, 아직 안 먹었어요.",
+    "englishText": "A: Did you eat lunch?\nB: No, I have not eaten yet.",
+    "targetHighlight": "eat",
+    "expectedAnswer": "먹었어요",
+    "acceptedAnswers": [],
+    "distractors": [
+      "잤어요",
+      "읽었어요",
+      "갔어요"
+    ],
+    "tenseErrors": [
+      "먹어요",
+      "먹을 거예요"
+    ],
+    "inflectionErrors": [
+      "먹았어요"
+    ],
+    "synonymAnswers": [
+      "드셨어요"
+    ],
+    "hintData": {
+      "meaning": "to eat (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "chupda-1",
+    "wordId": "chupda",
+    "senseId": "chupda-1",
+    "type": "sentence",
+    "koreanText": "오늘은 날씨가 정말 {{blank}}.",
+    "englishText": "The weather is really cold today.",
+    "targetHighlight": "cold",
+    "expectedAnswer": "추워요",
+    "acceptedAnswers": [
+      "춥습니다",
+      "춥네요"
+    ],
+    "distractors": [
+      "더워요",
+      "쉬워요",
+      "매워요"
+    ],
+    "tenseErrors": [
+      "추웠어요"
+    ],
+    "inflectionErrors": [
+      "춥어요",
+      "춥다"
+    ],
+    "synonymAnswers": [
+      "쌀쌀해요"
+    ],
+    "hintData": {
+      "meaning": "to be cold (weather, feeling) (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "chupda-2",
+    "wordId": "chupda",
+    "senseId": "chupda-1",
+    "type": "sentence",
+    "koreanText": "어제는 눈이 오고 너무 {{blank}}.",
+    "englishText": "Yesterday it snowed and it was very cold.",
+    "targetHighlight": "cold",
+    "expectedAnswer": "추웠어요",
+    "acceptedAnswers": [
+      "추웠습니다"
+    ],
+    "distractors": [
+      "더웠어요",
+      "쉬웠어요",
+      "매웠어요"
+    ],
+    "tenseErrors": [
+      "추워요"
+    ],
+    "inflectionErrors": [
+      "춥었어요"
+    ],
+    "synonymAnswers": [
+      "쌀쌀했어요"
+    ],
+    "hintData": {
+      "meaning": "to be cold (weather, feeling) (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "chupda-3",
+    "wordId": "chupda",
+    "senseId": "chupda-1",
+    "type": "dialogue",
+    "koreanText": "가: 창문 좀 닫아 주세요.\n나: 왜요? {{blank}}?",
+    "englishText": "A: Please close the window.\nB: Why? Are you cold?",
+    "targetHighlight": "cold",
+    "expectedAnswer": "추워요",
+    "acceptedAnswers": [
+      "추우세요",
+      "춥나요"
+    ],
+    "distractors": [
+      "더워요",
+      "쉬워요",
+      "매워요"
+    ],
+    "tenseErrors": [
+      "추웠어요"
+    ],
+    "inflectionErrors": [
+      "춥어요"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to be cold (weather, feeling) (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "yaksok-1",
+    "wordId": "yaksok",
+    "senseId": "yaksok-1",
+    "type": "sentence",
+    "koreanText": "주말에 친구와 만나기로 {{blank}}을 했어요.",
+    "englishText": "I made plans to meet a friend this weekend.",
+    "targetHighlight": "plans",
+    "expectedAnswer": "약속",
+    "acceptedAnswers": [],
+    "distractors": [
+      "약국",
+      "요약",
+      "예습"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "계획"
+    ],
+    "hintData": {
+      "meaning": "promise; plans to meet (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "yaksok-2",
+    "wordId": "yaksok",
+    "senseId": "yaksok-1",
+    "type": "dialogue",
+    "koreanText": "가: 오늘 저녁에 시간 있어요?\n나: 미안해요. 다른 {{blank}}이 있어요.",
+    "englishText": "A: Are you free this evening?\nB: Sorry, I have other plans.",
+    "targetHighlight": "plans",
+    "expectedAnswer": "약속",
+    "acceptedAnswers": [],
+    "distractors": [
+      "약국",
+      "요약",
+      "예습"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "선약",
+      "일정"
+    ],
+    "hintData": {
+      "meaning": "promise; plans to meet (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "yaksok-3",
+    "wordId": "yaksok",
+    "senseId": "yaksok-1",
+    "type": "sentence",
+    "koreanText": "그는 한번 한 {{blank}}은 꼭 지켜요.",
+    "englishText": "He always keeps a promise once he makes it.",
+    "targetHighlight": "promise",
+    "expectedAnswer": "약속",
+    "acceptedAnswers": [],
+    "distractors": [
+      "약국",
+      "요약",
+      "예습"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "다짐",
+      "맹세"
+    ],
+    "hintData": {
+      "meaning": "promise; plans to meet (noun)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "billida-1",
+    "wordId": "billida",
+    "senseId": "billida-1",
+    "type": "sentence",
+    "koreanText": "도서관에서 책을 두 권 {{blank}}.",
+    "englishText": "I borrowed two books from the library.",
+    "targetHighlight": "borrowed",
+    "expectedAnswer": "빌렸어요",
+    "acceptedAnswers": [
+      "빌렸습니다"
+    ],
+    "distractors": [
+      "버렸어요",
+      "불렀어요",
+      "돌렸어요"
+    ],
+    "tenseErrors": [
+      "빌려요",
+      "빌릴 거예요"
+    ],
+    "inflectionErrors": [
+      "빌렀어요"
+    ],
+    "synonymAnswers": [
+      "대출했어요"
+    ],
+    "hintData": {
+      "meaning": "to borrow (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "billida-2",
+    "wordId": "billida",
+    "senseId": "billida-1",
+    "type": "dialogue",
+    "koreanText": "가: 우산이 없어요?\n나: 네, 하나만 {{blank}} 주세요.",
+    "englishText": "A: Do you not have an umbrella?\nB: No, please lend me one.",
+    "targetHighlight": "lend",
+    "expectedAnswer": "빌려",
+    "acceptedAnswers": [],
+    "distractors": [
+      "버려",
+      "불러",
+      "돌려"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "빌러",
+      "빌리"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to borrow (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "billida-3",
+    "wordId": "billida",
+    "senseId": "billida-1",
+    "type": "sentence",
+    "koreanText": "여행 갈 때 친구한테 카메라를 {{blank}} 거예요.",
+    "englishText": "I am going to borrow a camera from a friend for the trip.",
+    "targetHighlight": "borrow",
+    "expectedAnswer": "빌릴",
+    "acceptedAnswers": [],
+    "distractors": [
+      "버릴",
+      "부를",
+      "돌릴"
+    ],
+    "tenseErrors": [
+      "빌린",
+      "빌렸을"
+    ],
+    "inflectionErrors": [
+      "빌리을"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to borrow (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "pyeollihada-1",
+    "wordId": "pyeollihada",
+    "senseId": "pyeollihada-1",
+    "type": "sentence",
+    "koreanText": "지하철역이 가까워서 정말 {{blank}}.",
+    "englishText": "The subway station is close, so it is really convenient.",
+    "targetHighlight": "convenient",
+    "expectedAnswer": "편리해요",
+    "acceptedAnswers": [
+      "편리합니다",
+      "편리하네요"
+    ],
+    "distractors": [
+      "심심해요",
+      "불편해요",
+      "복잡해요"
+    ],
+    "tenseErrors": [
+      "편리했어요"
+    ],
+    "inflectionErrors": [
+      "편리하요",
+      "편리하다"
+    ],
+    "synonymAnswers": [
+      "편해요"
+    ],
+    "hintData": {
+      "meaning": "to be convenient (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "pyeollihada-2",
+    "wordId": "pyeollihada",
+    "senseId": "pyeollihada-1",
+    "type": "sentence",
+    "koreanText": "은행 앱이 예전보다 훨씬 {{blank}}졌어요.",
+    "englishText": "The bank app has become much more convenient than before.",
+    "targetHighlight": "convenient",
+    "expectedAnswer": "편리해",
+    "acceptedAnswers": [],
+    "distractors": [
+      "편안해",
+      "불편해",
+      "심심해"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "편리하"
+    ],
+    "synonymAnswers": [
+      "편해"
+    ],
+    "hintData": {
+      "meaning": "to be convenient (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "pyeollihada-3",
+    "wordId": "pyeollihada",
+    "senseId": "pyeollihada-1",
+    "type": "dialogue",
+    "koreanText": "가: 새 집은 어때요?\n나: 시장이 가까워서 생활하기 {{blank}}.",
+    "englishText": "A: How is your new home?\nB: The market is close, so daily life is convenient.",
+    "targetHighlight": "convenient",
+    "expectedAnswer": "편리해요",
+    "acceptedAnswers": [
+      "편리합니다"
+    ],
+    "distractors": [
+      "불편해요",
+      "복잡해요",
+      "심심해요"
+    ],
+    "tenseErrors": [
+      "편리했어요"
+    ],
+    "inflectionErrors": [
+      "편리하요"
+    ],
+    "synonymAnswers": [
+      "편해요",
+      "좋아요"
+    ],
+    "hintData": {
+      "meaning": "to be convenient (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "geukbokhada-1",
+    "wordId": "geukbokhada",
+    "senseId": "geukbokhada-1",
+    "type": "sentence",
+    "koreanText": "그는 꾸준한 노력으로 어려움을 {{blank}}.",
+    "englishText": "He overcame the difficulty through steady effort.",
+    "targetHighlight": "overcame",
+    "expectedAnswer": "극복했어요",
+    "acceptedAnswers": [
+      "극복했습니다",
+      "극복하였어요"
+    ],
+    "distractors": [
+      "반복했어요",
+      "회복했어요",
+      "확대했어요"
+    ],
+    "tenseErrors": [
+      "극복해요",
+      "극복할 거예요"
+    ],
+    "inflectionErrors": [
+      "극복하었어요"
+    ],
+    "synonymAnswers": [
+      "이겨냈어요"
+    ],
+    "hintData": {
+      "meaning": "to overcome (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "geukbokhada-2",
+    "wordId": "geukbokhada",
+    "senseId": "geukbokhada-1",
+    "type": "sentence",
+    "koreanText": "경제 위기를 {{blank}} 위해 모두가 힘을 모았어요.",
+    "englishText": "Everyone joined forces to overcome the economic crisis.",
+    "targetHighlight": "overcome",
+    "expectedAnswer": "극복하기",
+    "acceptedAnswers": [],
+    "distractors": [
+      "반복하기",
+      "회복하기",
+      "확대하기"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "극복해",
+      "극복하게"
+    ],
+    "synonymAnswers": [
+      "이겨내기"
+    ],
+    "hintData": {
+      "meaning": "to overcome (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "geukbokhada-3",
+    "wordId": "geukbokhada",
+    "senseId": "geukbokhada-1",
+    "type": "dialogue",
+    "koreanText": "가: 발표 공포증은 어떻게 됐어요?\n나: 연습을 많이 해서 이제 {{blank}}.",
+    "englishText": "A: What happened to your fear of presenting?\nB: I practised a lot and have overcome it now.",
+    "targetHighlight": "overcome",
+    "expectedAnswer": "극복했어요",
+    "acceptedAnswers": [
+      "극복했습니다"
+    ],
+    "distractors": [
+      "반복했어요",
+      "회복했어요",
+      "확대했어요"
+    ],
+    "tenseErrors": [
+      "극복해요",
+      "극복할 거예요"
+    ],
+    "inflectionErrors": [
+      "극복하었어요"
+    ],
+    "synonymAnswers": [
+      "이겨냈어요"
+    ],
+    "hintData": {
+      "meaning": "to overcome (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "gangwahada-1",
+    "wordId": "gangwahada",
+    "senseId": "gangwahada-1",
+    "type": "sentence",
+    "koreanText": "작은 문제라도 {{blank}} 안 돼요.",
+    "englishText": "We must not overlook even a small problem.",
+    "targetHighlight": "overlook",
+    "expectedAnswer": "간과해서는",
+    "acceptedAnswers": [
+      "간과하면"
+    ],
+    "distractors": [
+      "강조해서는",
+      "간직해서는",
+      "관찰해서는"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "간과하서는"
+    ],
+    "synonymAnswers": [
+      "무시해서는",
+      "지나쳐서는"
+    ],
+    "hintData": {
+      "meaning": "to overlook (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "gangwahada-2",
+    "wordId": "gangwahada",
+    "senseId": "gangwahada-1",
+    "type": "sentence",
+    "koreanText": "이 보고서는 중요한 사실을 {{blank}}.",
+    "englishText": "This report overlooked an important fact.",
+    "targetHighlight": "overlooked",
+    "expectedAnswer": "간과했어요",
+    "acceptedAnswers": [
+      "간과했습니다",
+      "간과하였습니다"
+    ],
+    "distractors": [
+      "강조했어요",
+      "관찰했어요",
+      "간직했어요"
+    ],
+    "tenseErrors": [
+      "간과해요",
+      "간과할 거예요"
+    ],
+    "inflectionErrors": [
+      "간과하었어요"
+    ],
+    "synonymAnswers": [
+      "놓쳤어요",
+      "무시했어요"
+    ],
+    "hintData": {
+      "meaning": "to overlook (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "gangwahada-3",
+    "wordId": "gangwahada",
+    "senseId": "gangwahada-1",
+    "type": "dialogue",
+    "koreanText": "가: 계획이 왜 실패했을까요?\n나: 비용 문제를 {{blank}} 때문이에요.",
+    "englishText": "A: Why did the plan fail?\nB: Because we overlooked the cost problem.",
+    "targetHighlight": "overlooked",
+    "expectedAnswer": "간과했기",
+    "acceptedAnswers": [],
+    "distractors": [
+      "강조했기",
+      "관찰했기",
+      "간직했기"
+    ],
+    "tenseErrors": [
+      "간과하기"
+    ],
+    "inflectionErrors": [
+      "간과하었기"
+    ],
+    "synonymAnswers": [
+      "무시했기",
+      "놓쳤기"
+    ],
+    "hintData": {
+      "meaning": "to overlook (verb)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "bulgapihada-1",
+    "wordId": "bulgapihada",
+    "senseId": "bulgapihada-1",
+    "type": "sentence",
+    "koreanText": "예산이 부족해서 계획 변경이 {{blank}}.",
+    "englishText": "The budget is short, so changing the plan is unavoidable.",
+    "targetHighlight": "unavoidable",
+    "expectedAnswer": "불가피해요",
+    "acceptedAnswers": [
+      "불가피합니다"
+    ],
+    "distractors": [
+      "불가능해요",
+      "불필요해요",
+      "불공평해요"
+    ],
+    "tenseErrors": [
+      "불가피했어요"
+    ],
+    "inflectionErrors": [
+      "불가피하요"
+    ],
+    "synonymAnswers": [
+      "어쩔 수 없어요"
+    ],
+    "hintData": {
+      "meaning": "to be unavoidable (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "bulgapihada-2",
+    "wordId": "bulgapihada",
+    "senseId": "bulgapihada-1",
+    "type": "sentence",
+    "koreanText": "태풍 때문에 항공편 취소는 {{blank}}.",
+    "englishText": "Because of the typhoon, cancelling the flight was unavoidable.",
+    "targetHighlight": "unavoidable",
+    "expectedAnswer": "불가피했어요",
+    "acceptedAnswers": [
+      "불가피했습니다"
+    ],
+    "distractors": [
+      "불가능했어요",
+      "불필요했어요",
+      "불편했어요"
+    ],
+    "tenseErrors": [
+      "불가피해요"
+    ],
+    "inflectionErrors": [
+      "불가피하었어요"
+    ],
+    "synonymAnswers": [
+      "어쩔 수 없었어요"
+    ],
+    "hintData": {
+      "meaning": "to be unavoidable (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "bulgapihada-3",
+    "wordId": "bulgapihada",
+    "senseId": "bulgapihada-1",
+    "type": "dialogue",
+    "koreanText": "가: 요금을 꼭 올려야 했나요?\n나: 네, {{blank}} 선택이었어요.",
+    "englishText": "A: Did you have to raise the fee?\nB: Yes, it was an unavoidable choice.",
+    "targetHighlight": "unavoidable",
+    "expectedAnswer": "불가피한",
+    "acceptedAnswers": [],
+    "distractors": [
+      "불가능한",
+      "불필요한",
+      "불공평한"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "불가피하는"
+    ],
+    "synonymAnswers": [
+      "어쩔 수 없는"
+    ],
+    "hintData": {
+      "meaning": "to be unavoidable (adjective)"
+    },
+    "sourceRefs": [
+      "claude-draft-2026-12-03"
+    ],
+    "reviewStatus": "sample",
+    "contentVersion": 1
+  }
+]

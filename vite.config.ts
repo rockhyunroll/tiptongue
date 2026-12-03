@@ -1,0 +1,30 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      // 'prompt' keeps a new worker waiting, so an update never reloads a study session.
+      registerType: 'prompt',
+      manifest: {
+        name: 'Korvoca',
+        short_name: 'Korvoca',
+        description: 'Korean vocabulary practice',
+        lang: 'en',
+        display: 'standalone',
+        start_url: '/',
+        background_color: '#0f172a',
+        theme_color: '#0f172a',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+        ],
+      },
+    }),
+  ],
+  test: { include: ['tests/unit/**/*.test.ts'] },
+});
