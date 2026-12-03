@@ -4,9 +4,11 @@ import { Home } from './features/home/Home';
 import { League } from './features/league/League';
 import { Report } from './features/report/Report';
 import { Settings } from './features/profile/Settings';
+import { Account, Character, Checkout, Plans } from './features/profile/Simulated';
+import { ExportData, ResetData } from './features/profile/YourData';
 import { ChooseLevel, DailyGoal, InputTrial, LevelCheck, Welcome } from './features/onboarding/Onboarding';
 import { StudyPage } from './features/study/Study';
-import { SavedWords, WordDetail, Words } from './features/words/Words';
+import { SavedWords, WordDetail, Words, WordsPreview } from './features/words/Words';
 
 const tabs = [
   { path: '/', label: 'Home' },
@@ -56,6 +58,14 @@ export function App() {
             <Route key={t.path} path={t.path} element={screens[t.path] ?? <Placeholder title={t.label} />} />
           ))}
           <Route path="/words/saved" element={<SavedWords />} />
+          <Route path="/words/mistakes" element={<WordsPreview kind="mistakes" />} />
+          <Route path="/words/topics" element={<WordsPreview kind="topics" />} />
+          <Route path="/profile/account" element={<Account />} />
+          <Route path="/profile/plans" element={<Plans />} />
+          <Route path="/profile/checkout" element={<Checkout />} />
+          <Route path="/profile/character" element={<Character />} />
+          <Route path="/profile/export" element={<ExportData />} />
+          <Route path="/profile/reset" element={<ResetData />} />
           <Route path="/words/:wordId" element={<WordDetail />} />
           <Route path="*" element={<Placeholder title="Not found" />} />
         </Routes>

@@ -121,7 +121,7 @@ beforeEach(() => {
   db = createDb(`growth-${n++}`);
   clock = new Date(2026, 11, 3, 12);
   study = createStudy(db, content, () => clock);
-  growth = createGrowth(db, () => clock);
+  growth = createGrowth(db, content, () => clock);
 });
 afterEach(() => db.delete());
 

@@ -1,5 +1,8 @@
 import { BADGES, currentStreak, earnedBadges, longestStreak, REGIONS, regionAt } from '../domain/growth/growth';
 import { localDate } from '../domain/learning/usage';
+import { wordRows } from '../domain/report/rows';
+import { calendar, completedWords, dailyCompleted, firstTryRate } from '../domain/report/stats';
+import type { Content } from './content';
 import { closeWeeks, elapsed, rivals, standings, weekOf, weekScore } from '../domain/league/league';
 import type { KorvocaDb } from './db';
 
@@ -27,7 +30,8 @@ export function awardBadges(db: KorvocaDb, at: number) {
 }
 
 /** Growth for Home, League and Report (Phase 6). Totals are computed from records, not stored. */
-export function createGrowth(db: KorvocaDb, now: () => Date = () => new Date()) {
+export function createGrowth(db: KorvocaDb, content: Content, now: () => Date = () => new Date()) {
+  const levelOf = (id: string) => content.vocabulary.find((v) => v.wordId === id)?.level;
   return {
     /** Stairs now, and where the climb not yet shown starts. */
     async stairs() {
@@ -48,8 +52,15 @@ export function createGrowth(db: KorvocaDb, now: () => Date = () => new Date()) 
       await awardBadges(db, now().getTime());
       const usages = await db.dailyUsage.toArray();
       const earned = new Map((await db.achievements.toArray()).map((a) => [a.badgeId, a.earnedAt]));
+      const today = localDate(now());
+      const rows = wordRows(await db.reviewLogs.toArray(), await db.sessions.toArray(), [], levelOf);
       return {
-        streak: currentStreak(usages, localDate(now())),
+        words: completedWords(await db.wordStates.toArray(), levelOf),
+        daily: dailyCompleted(usages, today),
+        firstTry: firstTryRate(rows),
+        answered: rows.length,
+        calendar: calendar(usages, today),
+        streak: currentStreak(usages, today),
         longest: longestStreak(usages),
         badges: BADGES.map((b) => ({ ...b, earnedAt: earned.get(b.id) ?? null })),
       };

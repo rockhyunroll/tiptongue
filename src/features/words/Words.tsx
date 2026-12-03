@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { Button, SampleNotice } from '../../components/ui';
+import { Button, SampleNotice, SimNotice } from '../../components/ui';
 import type { Vocabulary } from '../../data/content-schema';
 import type { Level } from '../../data/types';
 import { normalize } from '../../domain/grading/grade';
 import { study } from '../app-study';
+import { ReportProblem } from '../report/ReportProblem';
 import { LEVELS } from '../onboarding/Onboarding';
 import { speak, useKoreanVoice } from '../study/speech';
 
@@ -106,7 +107,12 @@ export function Words() {
       <Link to="/words/saved" className="block underline">
         My saved words
       </Link>
-      <p className="text-sm text-slate-600">Mistake notes and topic lists are not built yet.</p>
+      <Link to="/words/mistakes" className="block underline">
+        Mistake notes (paid, preview)
+      </Link>
+      <Link to="/words/topics" className="block underline">
+        Topic lists (preview)
+      </Link>
     </div>
   );
 }
@@ -198,6 +204,25 @@ export function WordDetail() {
           );
         })}
       </ul>
+      <ReportProblem wordId={v.wordId} questionId={null} />
+      <Link to="/words" className="block underline">
+        Back to Words
+      </Link>
+    </div>
+  );
+}
+
+/** Screen-only previews (docs/01): mistake notes (paid) and topic lists are not built. */
+export function WordsPreview({ kind }: { kind: 'mistakes' | 'topics' }) {
+  const [title, text] =
+    kind === 'mistakes'
+      ? ['Mistake notes', 'A list of the words you missed, to study again. A paid feature, not built in this version.']
+      : ['Topic lists', 'Words grouped by topic, such as food or travel. Not built in this version.'];
+  return (
+    <div className="space-y-3">
+      <h1 className="text-2xl font-bold">{title}</h1>
+      <SimNotice>Preview only: this screen shows a planned feature. Nothing here works yet.</SimNotice>
+      <p>{text}</p>
       <Link to="/words" className="block underline">
         Back to Words
       </Link>

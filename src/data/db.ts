@@ -8,6 +8,7 @@ import type {
   FsrsReview,
   InputMode,
   LeagueWeek,
+  ProblemReport,
   ModeSwitch,
   Reliability,
   ReviewLog,
@@ -30,6 +31,7 @@ export type KorvocaDb = Dexie & {
   rewards: EntityTable<Reward, 'rewardId'>;
   achievements: EntityTable<Achievement, 'badgeId'>;
   leagueWeeks: EntityTable<LeagueWeek, 'weekKey'>;
+  reports: EntityTable<ProblemReport, 'reportId'>;
 };
 
 export function createDb(name = 'korvoca'): KorvocaDb {
@@ -80,6 +82,8 @@ export function createDb(name = 'korvoca'): KorvocaDb {
     });
   // 4: level checks (Phase 5, docs/12 2). A new table only; nothing existing is touched.
   db.version(4).stores({ diagnoses: 'diagnosisId, status' });
+  // 5: problem reports (Phase 7, D-023). A new table only.
+  db.version(5).stores({ reports: 'reportId, at' });
   return db;
 }
 

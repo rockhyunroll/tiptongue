@@ -229,6 +229,16 @@ export interface Reward {
   shownAt: number | null;
 }
 
+/** A problem the learner reported (D-023). Kept on this device only; never sent. */
+export interface ProblemReport {
+  reportId: string;
+  at: number;
+  kind: 'sentence' | 'translation' | 'answer' | 'audio' | 'other';
+  wordId: string | null;
+  questionId: string | null;
+  note: string;
+}
+
 export interface Achievement {
   badgeId: string;
   earnedAt: number;

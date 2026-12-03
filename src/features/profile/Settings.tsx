@@ -11,6 +11,9 @@ const TOGGLES = [
   ['autoPlayAudio', 'Play audio on the result screen'],
 ] as const;
 
+/** Screen-only settings (docs/01): shown, switched off, not built. */
+const UNAVAILABLE = ['App language (English only)', 'Study reminders', 'Sync across devices', 'More voice options'];
+
 export function Settings() {
   const [settings, setSettings] = useState<UserSettings | null>(null);
   const [error, setError] = useState('');
@@ -45,6 +48,12 @@ export function Settings() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Profile</h1>
+      <p>
+        Guest learner · no account.{' '}
+        <Link to="/profile/account" className="underline">
+          Sign in (simulated)
+        </Link>
+      </p>
       <h2 className="font-bold">Study settings</h2>
       {select('level', 'Level', [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']])}
       {onboarding.available && (
@@ -76,11 +85,30 @@ export function Settings() {
       </label>
       <h2 className="font-bold">Demo plan switch (no payment)</h2>
       {select('plan', 'Plan', [['free', 'Free'], ['paid', 'Paid (simulated)']])}
+      <Link to="/profile/plans" className="block underline">
+        Plans and simulated checkout
+      </Link>
       {error && <p role="alert">{error}</p>}
+      <h2 className="font-bold">Not available in this version</h2>
+      {UNAVAILABLE.map((label) => (
+        <label key={label} className="flex min-h-11 items-center justify-between gap-2 text-slate-500">
+          {label}
+          <input type="checkbox" disabled />
+        </label>
+      ))}
+      <Link to="/profile/character" className="block underline">
+        Character (coming later)
+      </Link>
+      <h2 className="font-bold">Your data</h2>
       <p className="text-sm text-slate-600">
-        Progress is stored only in this browser. Clearing browser data or changing device loses it. Account, billing and data
-        reset are not built yet.
+        Progress is stored only in this browser. Clearing browser data or changing device loses it.
       </p>
+      <Link to="/profile/export" className="block underline">
+        Export study log
+      </Link>
+      <Link to="/profile/reset" className="block underline">
+        Reset all data
+      </Link>
     </div>
   );
 }

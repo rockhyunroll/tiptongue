@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ReportProblem } from '../report/ReportProblem';
 import { Link, useParams } from 'react-router';
 import { Button, SampleNotice } from '../../components/ui';
 import { StaleSessionError } from '../../data/repository';
@@ -324,6 +325,7 @@ function Study({ sessionId }: { sessionId: string }) {
                 ))}
             </ul>
           </details>
+          <ReportProblem wordId={word.wordId} questionId={question.questionId} />
           {schedule && (
             <p data-testid="next-review" className="text-sm text-slate-600">
               {schedule}
