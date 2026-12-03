@@ -1,12 +1,17 @@
-// Regenerates the human review table from the sample JSON.
+// Regenerates the human review table. `node scripts/review-sheet.mjs` for the sample, or a folder under content/
+// such as `draft/beginner`.
+const folder = process.argv[2] ?? 'sample';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const read = (f) => JSON.parse(readFileSync(new URL(`../content/sample/${f}`, import.meta.url), 'utf8'));
+const read = (f) => JSON.parse(readFileSync(new URL(`../content/${folder}/${f}`, import.meta.url), 'utf8'));
 const vocabulary = read('vocabulary.json');
 const questions = read('questions.json');
 const cell = (v) => (Array.isArray(v) ? v.join(', ') : v).replaceAll('\n', '<br>') || '-';
 
-let out = '# 샘플 검토표 (개발용 미검수)\n\n문장별로 한국어, 영어, 정답 목록, 오답 후보를 확인해 주세요.\n';
+let out =
+  folder === 'sample'
+    ? '# 샘플 검토표 (개발용 미검수)\n\n문장별로 한국어, 영어, 정답 목록, 오답 후보를 확인해 주세요.\n'
+    : `# 검토표: ${folder} (초안, 미검수)\n\n문장마다 OK / 고침 / 보류를 적어 주세요. 한국어 자연스러움, 영어 번역, 정답 목록, 오답 후보를 확인합니다.\n`;
 for (const v of vocabulary) {
   out += `\n## ${v.lemma} (${v.level}, ${v.pos}) - ${v.meaningsEn.join('; ')}\n`;
   for (const q of questions.filter((x) => x.wordId === v.wordId)) {
@@ -15,4 +20,4 @@ for (const v of vocabulary) {
     out += `| ${[q.expectedAnswer, q.acceptedAnswers, q.tenseErrors, q.inflectionErrors, q.synonymAnswers, q.distractors].map(cell).join(' | ')} |\n`;
   }
 }
-writeFileSync(new URL('../content/sample/REVIEW.md', import.meta.url), out);
+writeFileSync(new URL(`../content/${folder}/REVIEW.md`, import.meta.url), out);

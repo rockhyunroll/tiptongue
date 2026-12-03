@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
 import questions from '../../content/sample/questions.json';
 import vocabulary from '../../content/sample/vocabulary.json';
+import beginnerQ from '../../content/draft/beginner/questions.json';
+import beginnerV from '../../content/draft/beginner/vocabulary.json';
 import { validateContent } from '../../src/domain/content/validate';
 
 const copy = () => structuredClone(questions);
@@ -26,6 +28,14 @@ test.each<[string, (q: ReturnType<typeof copy>) => void, RegExp]>([
   const q = copy();
   breakIt(q);
   expect(validateContent(vocabulary, q, 'sample').join('\n')).toMatch(message);
+});
+
+test('beginner draft passes validation: 100 words, 300 sentences, all drafts with a source', () => {
+  expect(validateContent(beginnerV, beginnerQ, 'draft')).toEqual([]);
+  expect(beginnerV).toHaveLength(100);
+  expect(beginnerQ).toHaveLength(300);
+  expect(beginnerV.every((v) => v.level === 'beginner' && v.sourceRefs.some((r) => r.startsWith('nikl-2017')))).toBe(true);
+  expect(new Set(beginnerV.map((v) => v.lemma)).size).toBe(100);
 });
 
 test('sample content cannot sit in the reviewed folder', () => {

@@ -1,0 +1,3002 @@
+[
+ {
+  "source": "사람",
+  "lemma": "사람",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "사람과 동물",
+  "listNo": 316,
+  "freqRank": 12,
+  "level": "beginner"
+ },
+ {
+  "source": "집01",
+  "lemma": "집",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "집을 짓다",
+  "listNo": 626,
+  "freqRank": 49,
+  "level": "beginner"
+ },
+ {
+  "source": "문화",
+  "lemma": "문화",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "한국 문화",
+  "listNo": 245,
+  "freqRank": 73,
+  "level": "beginner"
+ },
+ {
+  "source": "생각",
+  "lemma": "생각",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "기억",
+  "listNo": 334,
+  "freqRank": 75,
+  "level": "beginner"
+ },
+ {
+  "source": "여자",
+  "lemma": "여자",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "예쁜 여자",
+  "listNo": 457,
+  "freqRank": 84,
+  "level": "beginner"
+ },
+ {
+  "source": "아이01",
+  "lemma": "아이",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "어린 아이",
+  "listNo": 405,
+  "freqRank": 96,
+  "level": "beginner"
+ },
+ {
+  "source": "어머니",
+  "lemma": "어머니",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "어머니와 아버지",
+  "listNo": 436,
+  "freqRank": 106,
+  "level": "beginner"
+ },
+ {
+  "source": "운동",
+  "lemma": "운동",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "운동 시설",
+  "listNo": 504,
+  "freqRank": 123,
+  "level": "beginner"
+ },
+ {
+  "source": "학교",
+  "lemma": "학교",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "학교에 다니다",
+  "listNo": 713,
+  "freqRank": 125,
+  "level": "beginner"
+ },
+ {
+  "source": "돈01",
+  "lemma": "돈",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "돈을 벌다",
+  "listNo": 173,
+  "freqRank": 140,
+  "level": "beginner"
+ },
+ {
+  "source": "친구",
+  "lemma": "친구",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "친구를 만나다",
+  "listNo": 655,
+  "freqRank": 147,
+  "level": "beginner"
+ },
+ {
+  "source": "마음",
+  "lemma": "마음",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "마음이 넓다",
+  "listNo": 203,
+  "freqRank": 148,
+  "level": "beginner"
+ },
+ {
+  "source": "아버지",
+  "lemma": "아버지",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "아버지와 어머니",
+  "listNo": 404,
+  "freqRank": 153,
+  "level": "beginner"
+ },
+ {
+  "source": "남자02",
+  "lemma": "남자",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "남자 친구",
+  "listNo": 119,
+  "freqRank": 154,
+  "level": "beginner"
+ },
+ {
+  "source": "몸",
+  "lemma": "몸",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "몸이 건강하다",
+  "listNo": 237,
+  "freqRank": 156,
+  "level": "beginner"
+ },
+ {
+  "source": "얼굴",
+  "lemma": "얼굴",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "갸름한 얼굴",
+  "listNo": 442,
+  "freqRank": 157,
+  "level": "beginner"
+ },
+ {
+  "source": "물01",
+  "lemma": "물",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "물을 마시다",
+  "listNo": 247,
+  "freqRank": 165,
+  "level": "beginner"
+ },
+ {
+  "source": "길01",
+  "lemma": "길",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "길이 막히다",
+  "listNo": 95,
+  "freqRank": 173,
+  "level": "beginner"
+ },
+ {
+  "source": "생활",
+  "lemma": "생활",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "직장 생활",
+  "listNo": 337,
+  "freqRank": 174,
+  "level": "beginner"
+ },
+ {
+  "source": "처음",
+  "lemma": "처음",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "처음과 끝",
+  "listNo": 637,
+  "freqRank": 184,
+  "level": "beginner"
+ },
+ {
+  "source": "손01",
+  "lemma": "손",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "손과 발",
+  "listNo": 350,
+  "freqRank": 185,
+  "level": "beginner"
+ },
+ {
+  "source": "이야기",
+  "lemma": "이야기",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "이야기를 들려주다",
+  "listNo": 532,
+  "freqRank": 197,
+  "level": "beginner"
+ },
+ {
+  "source": "선생님",
+  "lemma": "선생님",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "국어 선생님",
+  "listNo": 343,
+  "freqRank": 204,
+  "level": "beginner"
+ },
+ {
+  "source": "책",
+  "lemma": "책",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "책을 읽다",
+  "listNo": 635,
+  "freqRank": 215,
+  "level": "beginner"
+ },
+ {
+  "source": "나라",
+  "lemma": "나라",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "이웃 나라",
+  "listNo": 108,
+  "freqRank": 226,
+  "level": "beginner"
+ },
+ {
+  "source": "학생",
+  "lemma": "학생",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "학생을 가르치다",
+  "listNo": 714,
+  "freqRank": 238,
+  "level": "beginner"
+ },
+ {
+  "source": "이름",
+  "lemma": "이름",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "이름을 짓다",
+  "listNo": 529,
+  "freqRank": 241,
+  "level": "beginner"
+ },
+ {
+  "source": "이유",
+  "lemma": "이유",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "이유를 묻다",
+  "listNo": 534,
+  "freqRank": 249,
+  "level": "beginner"
+ },
+ {
+  "source": "글",
+  "lemma": "글",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "글을 쓰다",
+  "listNo": 86,
+  "freqRank": 252,
+  "level": "beginner"
+ },
+ {
+  "source": "남편",
+  "lemma": "남편",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "남편과 아내",
+  "listNo": 120,
+  "freqRank": 255,
+  "level": "beginner"
+ },
+ {
+  "source": "대학",
+  "lemma": "대학",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "대학에 들어가다",
+  "listNo": 163,
+  "freqRank": 261,
+  "level": "beginner"
+ },
+ {
+  "source": "컴퓨터",
+  "lemma": "컴퓨터",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "컴퓨터 게임",
+  "listNo": 668,
+  "freqRank": 282,
+  "level": "beginner"
+ },
+ {
+  "source": "머리",
+  "lemma": "머리",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "머리가 크다",
+  "listNo": 221,
+  "freqRank": 288,
+  "level": "beginner"
+ },
+ {
+  "source": "방01",
+  "lemma": "방",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "방을 청소하다",
+  "listNo": 270,
+  "freqRank": 318,
+  "level": "beginner"
+ },
+ {
+  "source": "아침",
+  "lemma": "아침",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "아침 햇살",
+  "listNo": 411,
+  "freqRank": 323,
+  "level": "beginner"
+ },
+ {
+  "source": "입",
+  "lemma": "입",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "입을 열다",
+  "listNo": 553,
+  "freqRank": 338,
+  "level": "beginner"
+ },
+ {
+  "source": "영화01",
+  "lemma": "영화",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "영화 감상",
+  "listNo": 471,
+  "freqRank": 341,
+  "level": "beginner"
+ },
+ {
+  "source": "필요",
+  "lemma": "필요",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "시간이 필요하다",
+  "listNo": 706,
+  "freqRank": 342,
+  "level": "beginner"
+ },
+ {
+  "source": "밥",
+  "lemma": "밥",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "밥을 짓다",
+  "listNo": 269,
+  "freqRank": 353,
+  "level": "beginner"
+ },
+ {
+  "source": "프로그램",
+  "lemma": "프로그램",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "행사 프로그램",
+  "listNo": 702,
+  "freqRank": 356,
+  "level": "beginner"
+ },
+ {
+  "source": "하루",
+  "lemma": "하루",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "하루가 걸리다",
+  "listNo": 710,
+  "freqRank": 361,
+  "level": "beginner"
+ },
+ {
+  "source": "그림",
+  "lemma": "그림",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "그림을 그리다",
+  "listNo": 81,
+  "freqRank": 362,
+  "level": "beginner"
+ },
+ {
+  "source": "술01",
+  "lemma": "술",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "술에 취하다",
+  "listNo": 360,
+  "freqRank": 372,
+  "level": "beginner"
+ },
+ {
+  "source": "사랑01",
+  "lemma": "사랑",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "사랑에 빠지다",
+  "listNo": 317,
+  "freqRank": 373,
+  "level": "beginner"
+ },
+ {
+  "source": "전화",
+  "lemma": "전화",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "전화를 걸다",
+  "listNo": 584,
+  "freqRank": 375,
+  "level": "beginner"
+ },
+ {
+  "source": "커피",
+  "lemma": "커피",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "커피를 마시다",
+  "listNo": 666,
+  "freqRank": 383,
+  "level": "beginner"
+ },
+ {
+  "source": "회사",
+  "lemma": "회사",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "회사에 다니다",
+  "listNo": 729,
+  "freqRank": 389,
+  "level": "beginner"
+ },
+ {
+  "source": "맛",
+  "lemma": "맛",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "맛이 달다",
+  "listNo": 215,
+  "freqRank": 390,
+  "level": "beginner"
+ },
+ {
+  "source": "음식",
+  "lemma": "음식",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "음식을 먹다",
+  "listNo": 521,
+  "freqRank": 395,
+  "level": "beginner"
+ },
+ {
+  "source": "요즘",
+  "lemma": "요즘",
+  "pos": "명사",
+  "grade": "1급",
+  "guide": "요즘 시대",
+  "listNo": 498,
+  "freqRank": 399,
+  "level": "beginner"
+ },
+ {
+  "source": "가다01",
+  "lemma": "가다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "학교에 가다",
+  "listNo": 5,
+  "freqRank": 25,
+  "level": "beginner"
+ },
+ {
+  "source": "오다01",
+  "lemma": "오다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "학교에 오다",
+  "listNo": 479,
+  "freqRank": 35,
+  "level": "beginner"
+ },
+ {
+  "source": "알다",
+  "lemma": "알다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "사실을 알다",
+  "listNo": 423,
+  "freqRank": 36,
+  "level": "beginner"
+ },
+ {
+  "source": "받다01",
+  "lemma": "받다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "선물을 받다",
+  "listNo": 266,
+  "freqRank": 47,
+  "level": "beginner"
+ },
+ {
+  "source": "나오다",
+  "lemma": "나오다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "밖에 나오다",
+  "listNo": 111,
+  "freqRank": 50,
+  "level": "beginner"
+ },
+ {
+  "source": "살다",
+  "lemma": "살다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "오래 살다",
+  "listNo": 329,
+  "freqRank": 55,
+  "level": "beginner"
+ },
+ {
+  "source": "모르다",
+  "lemma": "모르다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "규칙을 모르다",
+  "listNo": 232,
+  "freqRank": 59,
+  "level": "beginner"
+ },
+ {
+  "source": "만들다",
+  "lemma": "만들다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "음식을 만들다",
+  "listNo": 207,
+  "freqRank": 61,
+  "level": "beginner"
+ },
+ {
+  "source": "먹다02",
+  "lemma": "먹다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "아침을 먹다",
+  "listNo": 222,
+  "freqRank": 70,
+  "level": "beginner"
+ },
+ {
+  "source": "듣다01",
+  "lemma": "듣다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "음악을 듣다",
+  "listNo": 187,
+  "freqRank": 88,
+  "level": "beginner"
+ },
+ {
+  "source": "가지다01",
+  "lemma": "가지다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "돈을 가지다",
+  "listNo": 16,
+  "freqRank": 94,
+  "level": "beginner"
+ },
+ {
+  "source": "지나다",
+  "lemma": "지나다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "자정이 지나다",
+  "listNo": 615,
+  "freqRank": 97,
+  "level": "beginner"
+ },
+ {
+  "source": "주다01",
+  "lemma": "주다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "선물을 주다",
+  "listNo": 601,
+  "freqRank": 101,
+  "level": "beginner"
+ },
+ {
+  "source": "들어가다",
+  "lemma": "들어가다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "방으로 들어가다",
+  "listNo": 190,
+  "freqRank": 158,
+  "level": "beginner"
+ },
+ {
+  "source": "만나다",
+  "lemma": "만나다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "친구와 만나다",
+  "listNo": 206,
+  "freqRank": 166,
+  "level": "beginner"
+ },
+ {
+  "source": "앉다",
+  "lemma": "앉다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "의자에 앉다",
+  "listNo": 422,
+  "freqRank": 183,
+  "level": "beginner"
+ },
+ {
+  "source": "찾다",
+  "lemma": "찾다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "지갑을 찾다",
+  "listNo": 633,
+  "freqRank": 191,
+  "level": "beginner"
+ },
+ {
+  "source": "나가다01",
+  "lemma": "나가다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "밖으로 나가다",
+  "listNo": 106,
+  "freqRank": 196,
+  "level": "beginner"
+ },
+ {
+  "source": "사다",
+  "lemma": "사다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "물건을 사다",
+  "listNo": 315,
+  "freqRank": 199,
+  "level": "beginner"
+ },
+ {
+  "source": "읽다",
+  "lemma": "읽다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "큰 소리로 읽다",
+  "listNo": 552,
+  "freqRank": 209,
+  "level": "beginner"
+ },
+ {
+  "source": "일어나다",
+  "lemma": "일어나다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "일찍 일어나다",
+  "listNo": 546,
+  "freqRank": 216,
+  "level": "beginner"
+ },
+ {
+  "source": "넣다",
+  "lemma": "넣다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "책을 넣다",
+  "listNo": 131,
+  "freqRank": 219,
+  "level": "beginner"
+ },
+ {
+  "source": "내리다",
+  "lemma": "내리다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "비가 내리다",
+  "listNo": 125,
+  "freqRank": 243,
+  "level": "beginner"
+ },
+ {
+  "source": "들어오다",
+  "lemma": "들어오다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "일찍 들어오다",
+  "listNo": 191,
+  "freqRank": 256,
+  "level": "beginner"
+ },
+ {
+  "source": "보내다",
+  "lemma": "보내다",
+  "pos": "동사",
+  "grade": "1급",
+  "guide": "편지를 보내다",
+  "listNo": 288,
+  "freqRank": 265,
+  "level": "beginner"
+ },
+ {
+  "source": "없다",
+  "lemma": "없다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "돈이 없다",
+  "listNo": 445,
+  "freqRank": 10,
+  "level": "beginner"
+ },
+ {
+  "source": "같다",
+  "lemma": "같다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "서로 같다",
+  "listNo": 24,
+  "freqRank": 22,
+  "level": "beginner"
+ },
+ {
+  "source": "많다",
+  "lemma": "많다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "돈이 많다",
+  "listNo": 208,
+  "freqRank": 43,
+  "level": "beginner"
+ },
+ {
+  "source": "좋다",
+  "lemma": "좋다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "품질이 좋다",
+  "listNo": 597,
+  "freqRank": 45,
+  "level": "beginner"
+ },
+ {
+  "source": "다르다",
+  "lemma": "다르다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "모양이 다르다",
+  "listNo": 150,
+  "freqRank": 163,
+  "level": "beginner"
+ },
+ {
+  "source": "어렵다",
+  "lemma": "어렵다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "문제가 어렵다",
+  "listNo": 435,
+  "freqRank": 223,
+  "level": "beginner"
+ },
+ {
+  "source": "쉽다",
+  "lemma": "쉽다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "문제가 쉽다",
+  "listNo": 362,
+  "freqRank": 246,
+  "level": "beginner"
+ },
+ {
+  "source": "작다",
+  "lemma": "작다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "얼굴이 작다",
+  "listNo": 561,
+  "freqRank": 259,
+  "level": "beginner"
+ },
+ {
+  "source": "높다",
+  "lemma": "높다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "산이 높다",
+  "listNo": 140,
+  "freqRank": 277,
+  "level": "beginner"
+ },
+ {
+  "source": "아름답다",
+  "lemma": "아름답다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "아름다운 목소리",
+  "listNo": 403,
+  "freqRank": 332,
+  "level": "beginner"
+ },
+ {
+  "source": "힘들다",
+  "lemma": "힘들다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "일이 힘들다",
+  "listNo": 735,
+  "freqRank": 489,
+  "level": "beginner"
+ },
+ {
+  "source": "아프다",
+  "lemma": "아프다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "배가 아프다",
+  "listNo": 413,
+  "freqRank": 589,
+  "level": "beginner"
+ },
+ {
+  "source": "빠르다",
+  "lemma": "빠르다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "걸음이 빠르다",
+  "listNo": 309,
+  "freqRank": 613,
+  "level": "beginner"
+ },
+ {
+  "source": "넓다",
+  "lemma": "넓다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "집이 넓다",
+  "listNo": 130,
+  "freqRank": 638,
+  "level": "beginner"
+ },
+ {
+  "source": "가깝다",
+  "lemma": "가깝다",
+  "pos": "형용사",
+  "grade": "1급",
+  "guide": "거리가 가깝다",
+  "listNo": 4,
+  "freqRank": 648,
+  "level": "beginner"
+ },
+ {
+  "source": "또",
+  "lemma": "또",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "또 생기다",
+  "listNo": 198,
+  "freqRank": 40,
+  "level": "beginner"
+ },
+ {
+  "source": "더",
+  "lemma": "더",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "하나 더",
+  "listNo": 167,
+  "freqRank": 46,
+  "level": "beginner"
+ },
+ {
+  "source": "잘",
+  "lemma": "잘",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "잘 모르다",
+  "listNo": 563,
+  "freqRank": 68,
+  "level": "beginner"
+ },
+ {
+  "source": "다시",
+  "lemma": "다시",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "다시 시작하다",
+  "listNo": 154,
+  "freqRank": 81,
+  "level": "beginner"
+ },
+ {
+  "source": "좀",
+  "lemma": "좀",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "좀 비싸다",
+  "listNo": 595,
+  "freqRank": 90,
+  "level": "beginner"
+ },
+ {
+  "source": "함께",
+  "lemma": "함께",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "함께 놀다",
+  "listNo": 722,
+  "freqRank": 95,
+  "level": "beginner"
+ },
+ {
+  "source": "많이",
+  "lemma": "많이",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "많이 사다",
+  "listNo": 209,
+  "freqRank": 98,
+  "level": "beginner"
+ },
+ {
+  "source": "바로",
+  "lemma": "바로",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "바로 시작하다",
+  "listNo": 258,
+  "freqRank": 132,
+  "level": "beginner"
+ },
+ {
+  "source": "왜02",
+  "lemma": "왜",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "왜 그래?",
+  "listNo": 491,
+  "freqRank": 159,
+  "level": "beginner"
+ },
+ {
+  "source": "특히",
+  "lemma": "특히",
+  "pos": "부사",
+  "grade": "1급",
+  "guide": "특히 좋아하다",
+  "listNo": 689,
+  "freqRank": 192,
+  "level": "beginner"
+ },
+ {
+  "source": "시대",
+  "lemma": "시대",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "조선 시대",
+  "listNo": 2705,
+  "freqRank": 111,
+  "level": "intermediate"
+ },
+ {
+  "source": "대통령",
+  "lemma": "대통령",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "대통령을 선출하다",
+  "listNo": 2158,
+  "freqRank": 128,
+  "level": "intermediate"
+ },
+ {
+  "source": "국가01",
+  "lemma": "국가",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "민주 국가",
+  "listNo": 1973,
+  "freqRank": 141,
+  "level": "intermediate"
+ },
+ {
+  "source": "지역",
+  "lemma": "지역",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "서울 지역",
+  "listNo": 3236,
+  "freqRank": 162,
+  "level": "intermediate"
+ },
+ {
+  "source": "경제",
+  "lemma": "경제",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "경제 개발",
+  "listNo": 1896,
+  "freqRank": 200,
+  "level": "intermediate"
+ },
+ {
+  "source": "정치",
+  "lemma": "정치",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "정치 활동",
+  "listNo": 3161,
+  "freqRank": 234,
+  "level": "intermediate"
+ },
+ {
+  "source": "국민",
+  "lemma": "국민",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "국민 소득",
+  "listNo": 1978,
+  "freqRank": 235,
+  "level": "intermediate"
+ },
+ {
+  "source": "연구",
+  "lemma": "연구",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "연구 성과",
+  "listNo": 2870,
+  "freqRank": 239,
+  "level": "intermediate"
+ },
+ {
+  "source": "사건",
+  "lemma": "사건",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "사건이 발생하다",
+  "listNo": 2535,
+  "freqRank": 244,
+  "level": "intermediate"
+ },
+ {
+  "source": "상황",
+  "lemma": "상황",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "주변 상황",
+  "listNo": 2580,
+  "freqRank": 263,
+  "level": "intermediate"
+ },
+ {
+  "source": "상태",
+  "lemma": "상태",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "건강 상태",
+  "listNo": 2578,
+  "freqRank": 269,
+  "level": "intermediate"
+ },
+ {
+  "source": "문학",
+  "lemma": "문학",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "문학 작품",
+  "listNo": 2338,
+  "freqRank": 272,
+  "level": "intermediate"
+ },
+ {
+  "source": "기업",
+  "lemma": "기업",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "기업을 운영하다",
+  "listNo": 2020,
+  "freqRank": 292,
+  "level": "intermediate"
+ },
+ {
+  "source": "변화",
+  "lemma": "변화",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "온도 변화",
+  "listNo": 2441,
+  "freqRank": 294,
+  "level": "intermediate"
+ },
+ {
+  "source": "활동",
+  "lemma": "활동",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "야외 활동",
+  "listNo": 3470,
+  "freqRank": 309,
+  "level": "intermediate"
+ },
+ {
+  "source": "정신",
+  "lemma": "정신",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "절약 정신",
+  "listNo": 3154,
+  "freqRank": 319,
+  "level": "intermediate"
+ },
+ {
+  "source": "과학",
+  "lemma": "과학",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "과학 기술",
+  "listNo": 1946,
+  "freqRank": 346,
+  "level": "intermediate"
+ },
+ {
+  "source": "산업",
+  "lemma": "산업",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "자동차 산업",
+  "listNo": 2561,
+  "freqRank": 392,
+  "level": "intermediate"
+ },
+ {
+  "source": "표정",
+  "lemma": "표정",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "표정이 밝다",
+  "listNo": 3389,
+  "freqRank": 396,
+  "level": "intermediate"
+ },
+ {
+  "source": "형태",
+  "lemma": "형태",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "건물의 형태",
+  "listNo": 3448,
+  "freqRank": 421,
+  "level": "intermediate"
+ },
+ {
+  "source": "정보",
+  "lemma": "정보",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "여행 정보",
+  "listNo": 3152,
+  "freqRank": 435,
+  "level": "intermediate"
+ },
+ {
+  "source": "역할",
+  "lemma": "역할",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "역할을 맡다",
+  "listNo": 2867,
+  "freqRank": 443,
+  "level": "intermediate"
+ },
+ {
+  "source": "방식",
+  "lemma": "방식",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "생활 방식",
+  "listNo": 2407,
+  "freqRank": 454,
+  "level": "intermediate"
+ },
+ {
+  "source": "영향",
+  "lemma": "영향",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "영향을 미치다",
+  "listNo": 2890,
+  "freqRank": 455,
+  "level": "intermediate"
+ },
+ {
+  "source": "조건",
+  "lemma": "조건",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "성공 조건",
+  "listNo": 3173,
+  "freqRank": 468,
+  "level": "intermediate"
+ },
+ {
+  "source": "대표",
+  "lemma": "대표",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "대표 작품",
+  "listNo": 2159,
+  "freqRank": 482,
+  "level": "intermediate"
+ },
+ {
+  "source": "단체",
+  "lemma": "단체",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "단체에 가입하다",
+  "listNo": 2126,
+  "freqRank": 498,
+  "level": "intermediate"
+ },
+ {
+  "source": "주민",
+  "lemma": "주민",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "동네 주민",
+  "listNo": 3194,
+  "freqRank": 507,
+  "level": "intermediate"
+ },
+ {
+  "source": "자료",
+  "lemma": "자료",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "자료를 찾다",
+  "listNo": 3068,
+  "freqRank": 509,
+  "level": "intermediate"
+ },
+ {
+  "source": "제품",
+  "lemma": "제품",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "가죽 제품",
+  "listNo": 3172,
+  "freqRank": 516,
+  "level": "intermediate"
+ },
+ {
+  "source": "표현",
+  "lemma": "표현",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "감정 표현",
+  "listNo": 3391,
+  "freqRank": 524,
+  "level": "intermediate"
+ },
+ {
+  "source": "기능02",
+  "lemma": "기능",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "기능이 다양하다",
+  "listNo": 2010,
+  "freqRank": 531,
+  "level": "intermediate"
+ },
+ {
+  "source": "순간",
+  "lemma": "순간",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "위기의 순간",
+  "listNo": 2681,
+  "freqRank": 532,
+  "level": "intermediate"
+ },
+ {
+  "source": "전쟁",
+  "lemma": "전쟁",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "한국 전쟁",
+  "listNo": 3132,
+  "freqRank": 533,
+  "level": "intermediate"
+ },
+ {
+  "source": "현대",
+  "lemma": "현대",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "현대 문명",
+  "listNo": 3447,
+  "freqRank": 553,
+  "level": "intermediate"
+ },
+ {
+  "source": "차이",
+  "lemma": "차이",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "나이 차이",
+  "listNo": 3268,
+  "freqRank": 557,
+  "level": "intermediate"
+ },
+ {
+  "source": "개인",
+  "lemma": "개인",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "개인의 자유",
+  "listNo": 1872,
+  "freqRank": 562,
+  "level": "intermediate"
+ },
+ {
+  "source": "효과",
+  "lemma": "효과",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "약 효과",
+  "listNo": 3479,
+  "freqRank": 566,
+  "level": "intermediate"
+ },
+ {
+  "source": "우주",
+  "lemma": "우주",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "우주 만물",
+  "listNo": 2958,
+  "freqRank": 578,
+  "level": "intermediate"
+ },
+ {
+  "source": "회장01",
+  "lemma": "회장",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "회장을 뽑다",
+  "listNo": 3477,
+  "freqRank": 612,
+  "level": "intermediate"
+ },
+ {
+  "source": "공간",
+  "lemma": "공간",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "공간을 차지하다",
+  "listNo": 1924,
+  "freqRank": 623,
+  "level": "intermediate"
+ },
+ {
+  "source": "통일",
+  "lemma": "통일",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "남북의 통일",
+  "listNo": 3359,
+  "freqRank": 645,
+  "level": "intermediate"
+ },
+ {
+  "source": "시설",
+  "lemma": "시설",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "교육 시설",
+  "listNo": 2707,
+  "freqRank": 650,
+  "level": "intermediate"
+ },
+ {
+  "source": "대신",
+  "lemma": "대신",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "나 대신 너",
+  "listNo": 2151,
+  "freqRank": 655,
+  "level": "intermediate"
+ },
+ {
+  "source": "원인",
+  "lemma": "원인",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "원인을 밝히다",
+  "listNo": 2977,
+  "freqRank": 656,
+  "level": "intermediate"
+ },
+ {
+  "source": "부모",
+  "lemma": "부모",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "부모를 공경하다",
+  "listNo": 2481,
+  "freqRank": 665,
+  "level": "intermediate"
+ },
+ {
+  "source": "감독",
+  "lemma": "감독",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "감독을 강화하다",
+  "listNo": 1863,
+  "freqRank": 671,
+  "level": "intermediate"
+ },
+ {
+  "source": "전국",
+  "lemma": "전국",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "전국 대회",
+  "listNo": 3114,
+  "freqRank": 709,
+  "level": "intermediate"
+ },
+ {
+  "source": "의견",
+  "lemma": "의견",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "의견을 나누다",
+  "listNo": 3004,
+  "freqRank": 726,
+  "level": "intermediate"
+ },
+ {
+  "source": "무대",
+  "lemma": "무대",
+  "pos": "명사",
+  "grade": "3급",
+  "guide": "콘서트 무대",
+  "listNo": 2322,
+  "freqRank": 727,
+  "level": "intermediate"
+ },
+ {
+  "source": "밝히다",
+  "lemma": "밝히다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "전등을 밝히다",
+  "listNo": 2398,
+  "freqRank": 230,
+  "level": "intermediate"
+ },
+ {
+  "source": "이루다",
+  "lemma": "이루다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "꿈을 이루다",
+  "listNo": 3015,
+  "freqRank": 322,
+  "level": "intermediate"
+ },
+ {
+  "source": "이루어지다",
+  "lemma": "이루어지다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "소원이 이루어지다",
+  "listNo": 3016,
+  "freqRank": 359,
+  "level": "intermediate"
+ },
+ {
+  "source": "향하다",
+  "lemma": "향하다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "눈길이 향하다",
+  "listNo": 3442,
+  "freqRank": 419,
+  "level": "intermediate"
+ },
+ {
+  "source": "낳다01",
+  "lemma": "낳다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "아기를 낳다",
+  "listNo": 2066,
+  "freqRank": 433,
+  "level": "intermediate"
+ },
+ {
+  "source": "알려지다",
+  "lemma": "알려지다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "사실이 알려지다",
+  "listNo": 2798,
+  "freqRank": 500,
+  "level": "intermediate"
+ },
+ {
+  "source": "살펴보다",
+  "lemma": "살펴보다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "주위를 살펴보다",
+  "listNo": 2566,
+  "freqRank": 555,
+  "level": "intermediate"
+ },
+ {
+  "source": "끌다",
+  "lemma": "끌다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "신발을 끌다",
+  "listNo": 2045,
+  "freqRank": 568,
+  "level": "intermediate"
+ },
+ {
+  "source": "나타내다",
+  "lemma": "나타내다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "모습을 나타내다",
+  "listNo": 2055,
+  "freqRank": 588,
+  "level": "intermediate"
+ },
+ {
+  "source": "담다",
+  "lemma": "담다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "쌀을 담다",
+  "listNo": 2135,
+  "freqRank": 609,
+  "level": "intermediate"
+ },
+ {
+  "source": "들어서다",
+  "lemma": "들어서다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "집에 들어서다",
+  "listNo": 2212,
+  "freqRank": 646,
+  "level": "intermediate"
+ },
+ {
+  "source": "막다",
+  "lemma": "막다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "귀를 막다",
+  "listNo": 2265,
+  "freqRank": 700,
+  "level": "intermediate"
+ },
+ {
+  "source": "잇다",
+  "lemma": "잇다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "끈을 잇다",
+  "listNo": 3059,
+  "freqRank": 737,
+  "level": "intermediate"
+ },
+ {
+  "source": "옮기다",
+  "lemma": "옮기다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "숙소를 옮기다",
+  "listNo": 2923,
+  "freqRank": 753,
+  "level": "intermediate"
+ },
+ {
+  "source": "늘어나다",
+  "lemma": "늘어나다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "사람이 늘어나다",
+  "listNo": 2108,
+  "freqRank": 809,
+  "level": "intermediate"
+ },
+ {
+  "source": "피하다",
+  "lemma": "피하다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "책임을 피하다",
+  "listNo": 3402,
+  "freqRank": 818,
+  "level": "intermediate"
+ },
+ {
+  "source": "사라지다",
+  "lemma": "사라지다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "사람들이 사라지다",
+  "listNo": 2539,
+  "freqRank": 844,
+  "level": "intermediate"
+ },
+ {
+  "source": "달라지다",
+  "lemma": "달라지다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "장소가 달라지다",
+  "listNo": 2130,
+  "freqRank": 899,
+  "level": "intermediate"
+ },
+ {
+  "source": "없어지다",
+  "lemma": "없어지다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "말이 없어지다",
+  "listNo": 2846,
+  "freqRank": 1039,
+  "level": "intermediate"
+ },
+ {
+  "source": "떠오르다",
+  "lemma": "떠오르다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "하늘에 떠오르다",
+  "listNo": 2233,
+  "freqRank": 1042,
+  "level": "intermediate"
+ },
+ {
+  "source": "여기다",
+  "lemma": "여기다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "친구로 여기다",
+  "listNo": 2854,
+  "freqRank": 1063,
+  "level": "intermediate"
+ },
+ {
+  "source": "높이다",
+  "lemma": "높이다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "건물을 높이다",
+  "listNo": 2098,
+  "freqRank": 1153,
+  "level": "intermediate"
+ },
+ {
+  "source": "데리다",
+  "lemma": "데리다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "데리고 가다",
+  "listNo": 2171,
+  "freqRank": 1167,
+  "level": "intermediate"
+ },
+ {
+  "source": "죽이다01",
+  "lemma": "죽이다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "곤충을 죽이다",
+  "listNo": 3205,
+  "freqRank": 1215,
+  "level": "intermediate"
+ },
+ {
+  "source": "이끌다",
+  "lemma": "이끌다",
+  "pos": "동사",
+  "grade": "3급",
+  "guide": "단체를 이끌다",
+  "listNo": 3008,
+  "freqRank": 1265,
+  "level": "intermediate"
+ },
+ {
+  "source": "지나치다02",
+  "lemma": "지나치다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "지나친 운동",
+  "listNo": 3230,
+  "freqRank": 1059,
+  "level": "intermediate"
+ },
+ {
+  "source": "심각하다",
+  "lemma": "심각하다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "문제가 심각하다",
+  "listNo": 2751,
+  "freqRank": 1073,
+  "level": "intermediate"
+ },
+ {
+  "source": "자유롭다",
+  "lemma": "자유롭다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "자유로운 생각",
+  "listNo": 3073,
+  "freqRank": 1278,
+  "level": "intermediate"
+ },
+ {
+  "source": "당연하다",
+  "lemma": "당연하다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "당연한 결과",
+  "listNo": 2139,
+  "freqRank": 1311,
+  "level": "intermediate"
+ },
+ {
+  "source": "곱다01",
+  "lemma": "곱다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "고운 얼굴",
+  "listNo": 1920,
+  "freqRank": 1326,
+  "level": "intermediate"
+ },
+ {
+  "source": "희다00",
+  "lemma": "희다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "흰 종이",
+  "listNo": 3489,
+  "freqRank": 1366,
+  "level": "intermediate"
+ },
+ {
+  "source": "검다",
+  "lemma": "검다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "색깔이 검다",
+  "listNo": 1881,
+  "freqRank": 1585,
+  "level": "intermediate"
+ },
+ {
+  "source": "올바르다",
+  "lemma": "올바르다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "올바른 태도",
+  "listNo": 2921,
+  "freqRank": 1652,
+  "level": "intermediate"
+ },
+ {
+  "source": "뛰어나다",
+  "lemma": "뛰어나다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "솜씨가 뛰어나다",
+  "listNo": 2242,
+  "freqRank": 1661,
+  "level": "intermediate"
+ },
+ {
+  "source": "낡다",
+  "lemma": "낡다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "옷이 낡다",
+  "listNo": 2060,
+  "freqRank": 1940,
+  "level": "intermediate"
+ },
+ {
+  "source": "둥글다01",
+  "lemma": "둥글다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "지구가 둥글다",
+  "listNo": 2205,
+  "freqRank": 2155,
+  "level": "intermediate"
+ },
+ {
+  "source": "낯설다",
+  "lemma": "낯설다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "얼굴이 낯설다",
+  "listNo": 2065,
+  "freqRank": 2209,
+  "level": "intermediate"
+ },
+ {
+  "source": "대단하다",
+  "lemma": "대단하다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "추위가 대단하다",
+  "listNo": 2146,
+  "freqRank": 2248,
+  "level": "intermediate"
+ },
+ {
+  "source": "활발하다",
+  "lemma": "활발하다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "교류가 활발하다",
+  "listNo": 3471,
+  "freqRank": 2304,
+  "level": "intermediate"
+ },
+ {
+  "source": "환하다",
+  "lemma": "환하다",
+  "pos": "형용사",
+  "grade": "3급",
+  "guide": "불빛이 환하다",
+  "listNo": 3469,
+  "freqRank": 3341,
+  "level": "intermediate"
+ },
+ {
+  "source": "제대로",
+  "lemma": "제대로",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "제대로 갖추다",
+  "listNo": 3168,
+  "freqRank": 619,
+  "level": "intermediate"
+ },
+ {
+  "source": "실제로",
+  "lemma": "실제로",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "실제로 일어나다",
+  "listNo": 2746,
+  "freqRank": 855,
+  "level": "intermediate"
+ },
+ {
+  "source": "혹은",
+  "lemma": "혹은",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "아들 혹은 딸",
+  "listNo": 3452,
+  "freqRank": 936,
+  "level": "intermediate"
+ },
+ {
+  "source": "얼른",
+  "lemma": "얼른",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "얼른 일어나다",
+  "listNo": 2841,
+  "freqRank": 1047,
+  "level": "intermediate"
+ },
+ {
+  "source": "그저",
+  "lemma": "그저",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "그저 웃기만 하다",
+  "listNo": 1992,
+  "freqRank": 1197,
+  "level": "intermediate"
+ },
+ {
+  "source": "충분히",
+  "lemma": "충분히",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "충분히 쉬다",
+  "listNo": 3316,
+  "freqRank": 1207,
+  "level": "intermediate"
+ },
+ {
+  "source": "적어도",
+  "lemma": "적어도",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "",
+  "listNo": 3111,
+  "freqRank": 1447,
+  "level": "intermediate"
+ },
+ {
+  "source": "분명히",
+  "lemma": "분명히",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "분명히 기억하다",
+  "listNo": 2492,
+  "freqRank": 1462,
+  "level": "intermediate"
+ },
+ {
+  "source": "널리",
+  "lemma": "널리",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "널리 알려지다",
+  "listNo": 2080,
+  "freqRank": 1492,
+  "level": "intermediate"
+ },
+ {
+  "source": "꽤",
+  "lemma": "꽤",
+  "pos": "부사",
+  "grade": "3급",
+  "guide": "꽤 멀다",
+  "listNo": 2039,
+  "freqRank": 1608,
+  "level": "intermediate"
+ },
+ {
+  "source": "조직",
+  "lemma": "조직",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "조직을 구성하다",
+  "listNo": 7462,
+  "freqRank": 683,
+  "level": "advanced"
+ },
+ {
+  "source": "장군01",
+  "lemma": "장군",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "장군의 명령",
+  "listNo": 7342,
+  "freqRank": 1200,
+  "level": "advanced"
+ },
+ {
+  "source": "체육",
+  "lemma": "체육",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "체육 시설",
+  "listNo": 7645,
+  "freqRank": 1396,
+  "level": "advanced"
+ },
+ {
+  "source": "논문",
+  "lemma": "논문",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "논문을 쓰다",
+  "listNo": 6147,
+  "freqRank": 1417,
+  "level": "advanced"
+ },
+ {
+  "source": "시위02",
+  "lemma": "시위",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "집단 시위",
+  "listNo": 6913,
+  "freqRank": 1463,
+  "level": "advanced"
+ },
+ {
+  "source": "철학",
+  "lemma": "철학",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "동양 철학",
+  "listNo": 7627,
+  "freqRank": 1584,
+  "level": "advanced"
+ },
+ {
+  "source": "백성",
+  "lemma": "백성",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "백성을 다스리다",
+  "listNo": 6514,
+  "freqRank": 1601,
+  "level": "advanced"
+ },
+ {
+  "source": "총장",
+  "lemma": "총장",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "대학 총장",
+  "listNo": 7663,
+  "freqRank": 1801,
+  "level": "advanced"
+ },
+ {
+  "source": "중세",
+  "lemma": "중세",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "중세 시대",
+  "listNo": 7517,
+  "freqRank": 1823,
+  "level": "advanced"
+ },
+ {
+  "source": "통합",
+  "lemma": "통합",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "부서 통합",
+  "listNo": 7767,
+  "freqRank": 1825,
+  "level": "advanced"
+ },
+ {
+  "source": "예전",
+  "lemma": "예전",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "예전 모습",
+  "listNo": 7115,
+  "freqRank": 1832,
+  "level": "advanced"
+ },
+ {
+  "source": "상표",
+  "lemma": "상표",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "유명 상표",
+  "listNo": 6713,
+  "freqRank": 1843,
+  "level": "advanced"
+ },
+ {
+  "source": "수석02",
+  "lemma": "수석",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "수석 졸업",
+  "listNo": 6858,
+  "freqRank": 1922,
+  "level": "advanced"
+ },
+ {
+  "source": "참새",
+  "lemma": "참새",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "참새가 날다",
+  "listNo": 7602,
+  "freqRank": 1935,
+  "level": "advanced"
+ },
+ {
+  "source": "토대",
+  "lemma": "토대",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "토대를 마련하다",
+  "listNo": 7754,
+  "freqRank": 1967,
+  "level": "advanced"
+ },
+ {
+  "source": "여론",
+  "lemma": "여론",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "여론 조사",
+  "listNo": 7069,
+  "freqRank": 1979,
+  "level": "advanced"
+ },
+ {
+  "source": "증권",
+  "lemma": "증권",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "보험 증권",
+  "listNo": 7523,
+  "freqRank": 2014,
+  "level": "advanced"
+ },
+ {
+  "source": "태아",
+  "lemma": "태아",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "태아의 성별",
+  "listNo": 7746,
+  "freqRank": 2069,
+  "level": "advanced"
+ },
+ {
+  "source": "스승",
+  "lemma": "스승",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "스승의 은혜",
+  "listNo": 6883,
+  "freqRank": 2132,
+  "level": "advanced"
+ },
+ {
+  "source": "통제",
+  "lemma": "통제",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "출입 통제",
+  "listNo": 7764,
+  "freqRank": 2205,
+  "level": "advanced"
+ },
+ {
+  "source": "소속",
+  "lemma": "소속",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "소속을 밝히다",
+  "listNo": 6817,
+  "freqRank": 2218,
+  "level": "advanced"
+ },
+ {
+  "source": "세계관",
+  "lemma": "세계관",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "세계관이 뚜렷하다",
+  "listNo": 6803,
+  "freqRank": 2251,
+  "level": "advanced"
+ },
+ {
+  "source": "전환",
+  "lemma": "전환",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "기분 전환",
+  "listNo": 7411,
+  "freqRank": 2295,
+  "level": "advanced"
+ },
+ {
+  "source": "화학",
+  "lemma": "화학",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "화학 실험",
+  "listNo": 7989,
+  "freqRank": 2303,
+  "level": "advanced"
+ },
+ {
+  "source": "후기02",
+  "lemma": "후기",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "조선 후기",
+  "listNo": 8019,
+  "freqRank": 2518,
+  "level": "advanced"
+ },
+ {
+  "source": "품목",
+  "lemma": "품목",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "수출 품목",
+  "listNo": 7848,
+  "freqRank": 2673,
+  "level": "advanced"
+ },
+ {
+  "source": "지지02",
+  "lemma": "지지",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "지지를 얻다",
+  "listNo": 7544,
+  "freqRank": 2700,
+  "level": "advanced"
+ },
+ {
+  "source": "현지",
+  "lemma": "현지",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "현지 가이드",
+  "listNo": 7949,
+  "freqRank": 2756,
+  "level": "advanced"
+ },
+ {
+  "source": "의학",
+  "lemma": "의학",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "의학을 전공하다",
+  "listNo": 7233,
+  "freqRank": 2777,
+  "level": "advanced"
+ },
+ {
+  "source": "동행",
+  "lemma": "동행",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "동행을 청하다",
+  "listNo": 6283,
+  "freqRank": 2796,
+  "level": "advanced"
+ },
+ {
+  "source": "장비",
+  "lemma": "장비",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "촬영 장비",
+  "listNo": 7352,
+  "freqRank": 2842,
+  "level": "advanced"
+ },
+ {
+  "source": "콤플렉스",
+  "lemma": "콤플렉스",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "콤플렉스가 있다",
+  "listNo": 7726,
+  "freqRank": 2849,
+  "level": "advanced"
+ },
+ {
+  "source": "근원",
+  "lemma": "근원",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "만병의 근원",
+  "listNo": 5983,
+  "freqRank": 2918,
+  "level": "advanced"
+ },
+ {
+  "source": "소유자",
+  "lemma": "소유자",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "건물 소유자",
+  "listNo": 6822,
+  "freqRank": 2966,
+  "level": "advanced"
+ },
+ {
+  "source": "직전",
+  "lemma": "직전",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "퇴근 직전",
+  "listNo": 7550,
+  "freqRank": 2978,
+  "level": "advanced"
+ },
+ {
+  "source": "대륙01",
+  "lemma": "대륙",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "아프리카 대륙",
+  "listNo": 6224,
+  "freqRank": 2995,
+  "level": "advanced"
+ },
+ {
+  "source": "초원",
+  "lemma": "초원",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "초원을 달리다",
+  "listNo": 7659,
+  "freqRank": 3019,
+  "level": "advanced"
+ },
+ {
+  "source": "생물",
+  "lemma": "생물",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "동식물",
+  "listNo": 6730,
+  "freqRank": 3042,
+  "level": "advanced"
+ },
+ {
+  "source": "기원전",
+  "lemma": "기원전",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "기원전 1세기",
+  "listNo": 6021,
+  "freqRank": 3067,
+  "level": "advanced"
+ },
+ {
+  "source": "실태",
+  "lemma": "실태",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "실태를 고발하다",
+  "listNo": 6960,
+  "freqRank": 3076,
+  "level": "advanced"
+ },
+ {
+  "source": "저고리",
+  "lemma": "저고리",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "저고리를 입다",
+  "listNo": 7375,
+  "freqRank": 3201,
+  "level": "advanced"
+ },
+ {
+  "source": "형부",
+  "lemma": "형부",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "언니와 형부",
+  "listNo": 7959,
+  "freqRank": 3257,
+  "level": "advanced"
+ },
+ {
+  "source": "나침반",
+  "lemma": "나침반",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "나침반이 가리키다",
+  "listNo": 6074,
+  "freqRank": 3265,
+  "level": "advanced"
+ },
+ {
+  "source": "원장01",
+  "lemma": "원장",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "병원 원장",
+  "listNo": 7180,
+  "freqRank": 3324,
+  "level": "advanced"
+ },
+ {
+  "source": "광장",
+  "lemma": "광장",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "광장에 모이다",
+  "listNo": 5917,
+  "freqRank": 3392,
+  "level": "advanced"
+ },
+ {
+  "source": "청춘",
+  "lemma": "청춘",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "청춘을 즐기다",
+  "listNo": 7637,
+  "freqRank": 3442,
+  "level": "advanced"
+ },
+ {
+  "source": "학번",
+  "lemma": "학번",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "15 학번",
+  "listNo": 7878,
+  "freqRank": 3450,
+  "level": "advanced"
+ },
+ {
+  "source": "인근",
+  "lemma": "인근",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "인근 지역",
+  "listNo": 7258,
+  "freqRank": 3491,
+  "level": "advanced"
+ },
+ {
+  "source": "차림",
+  "lemma": "차림",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "정장 차림",
+  "listNo": 7591,
+  "freqRank": 3502,
+  "level": "advanced"
+ },
+ {
+  "source": "관습",
+  "lemma": "관습",
+  "pos": "명사",
+  "grade": "5급",
+  "guide": "관습을 따르다",
+  "listNo": 5910,
+  "freqRank": 3566,
+  "level": "advanced"
+ },
+ {
+  "source": "트이다",
+  "lemma": "트이다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "시야가 트이다",
+  "listNo": 7783,
+  "freqRank": 2640,
+  "level": "advanced"
+ },
+ {
+  "source": "닥치다01",
+  "lemma": "닥치다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "불행이 닥치다",
+  "listNo": 6191,
+  "freqRank": 3631,
+  "level": "advanced"
+ },
+ {
+  "source": "튀다",
+  "lemma": "튀다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "공이 튀다",
+  "listNo": 7780,
+  "freqRank": 3958,
+  "level": "advanced"
+ },
+ {
+  "source": "튀어나오다",
+  "lemma": "튀어나오다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "눈이 튀어나오다",
+  "listNo": 7781,
+  "freqRank": 4028,
+  "level": "advanced"
+ },
+ {
+  "source": "띄우다02",
+  "lemma": "띄우다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "물에 띄우다",
+  "listNo": 6344,
+  "freqRank": 4687,
+  "level": "advanced"
+ },
+ {
+  "source": "내쉬다",
+  "lemma": "내쉬다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "한숨을 내쉬다",
+  "listNo": 6120,
+  "freqRank": 4779,
+  "level": "advanced"
+ },
+ {
+  "source": "늘어지다",
+  "lemma": "늘어지다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "피부가 늘어지다",
+  "listNo": 6173,
+  "freqRank": 4781,
+  "level": "advanced"
+ },
+ {
+  "source": "삼가다",
+  "lemma": "삼가다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "말을 삼가다",
+  "listNo": 6697,
+  "freqRank": 5019,
+  "level": "advanced"
+ },
+ {
+  "source": "칠하다",
+  "lemma": "칠하다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "물감을 칠하다",
+  "listNo": 7714,
+  "freqRank": 5423,
+  "level": "advanced"
+ },
+ {
+  "source": "굳히다",
+  "lemma": "굳히다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "시멘트를 굳히다",
+  "listNo": 5962,
+  "freqRank": 5724,
+  "level": "advanced"
+ },
+ {
+  "source": "속삭이다",
+  "lemma": "속삭이다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "귀에 속삭이다",
+  "listNo": 6833,
+  "freqRank": 5932,
+  "level": "advanced"
+ },
+ {
+  "source": "함께하다",
+  "lemma": "함께하다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "평생을 함께하다",
+  "listNo": 7903,
+  "freqRank": 6508,
+  "level": "advanced"
+ },
+ {
+  "source": "되돌아보다",
+  "lemma": "되돌아보다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "뒤를  되돌아보다",
+  "listNo": 6286,
+  "freqRank": 8349,
+  "level": "advanced"
+ },
+ {
+  "source": "뛰어오다",
+  "lemma": "뛰어오다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "학교로 뛰어오다",
+  "listNo": 6338,
+  "freqRank": 9542,
+  "level": "advanced"
+ },
+ {
+  "source": "들락거리다",
+  "lemma": "들락거리다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "화장실을 들락거리다",
+  "listNo": 6304,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "무너뜨리다",
+  "lemma": "무너뜨리다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "성벽을 무너뜨리다",
+  "listNo": 6430,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "섬기다",
+  "lemma": "섬기다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "부모를 섬기다",
+  "listNo": 6778,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "어지르다",
+  "lemma": "어지르다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "어지르는 습관",
+  "listNo": 7048,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "읊다",
+  "lemma": "읊다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "시를 읊다",
+  "listNo": 7212,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "휘감다",
+  "lemma": "휘감다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "밧줄로 휘감다",
+  "listNo": 8032,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "주무르다",
+  "lemma": "주무르다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "어깨를 주무르다",
+  "listNo": 7494,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "밀려오다",
+  "lemma": "밀려오다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "파도가 밀려오다",
+  "listNo": 6473,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "어루만지다",
+  "lemma": "어루만지다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "볼을 어루만지다",
+  "listNo": 7039,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "흥얼거리다",
+  "lemma": "흥얼거리다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "노래를 흥얼거리다",
+  "listNo": 8048,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "잡아끌다",
+  "lemma": "잡아끌다",
+  "pos": "동사",
+  "grade": "5급",
+  "guide": "손목을 잡아끌다",
+  "listNo": 7330,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "불과하다",
+  "lemma": "불과하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "절반에 불과하다",
+  "listNo": 6603,
+  "freqRank": 934,
+  "level": "advanced"
+ },
+ {
+  "source": "뻔하다02",
+  "lemma": "뻔하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "뻔한 거짓말",
+  "listNo": 6658,
+  "freqRank": 3476,
+  "level": "advanced"
+ },
+ {
+  "source": "강렬하다",
+  "lemma": "강렬하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "빛이 강렬하다",
+  "listNo": 5749,
+  "freqRank": 3514,
+  "level": "advanced"
+ },
+ {
+  "source": "소박하다01",
+  "lemma": "소박하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "소박한 꿈",
+  "listNo": 6815,
+  "freqRank": 3589,
+  "level": "advanced"
+ },
+ {
+  "source": "잦다02",
+  "lemma": "잦다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "기침이 잦다",
+  "listNo": 7357,
+  "freqRank": 3655,
+  "level": "advanced"
+ },
+ {
+  "source": "선명하다",
+  "lemma": "선명하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "선명한 사진",
+  "listNo": 6757,
+  "freqRank": 4909,
+  "level": "advanced"
+ },
+ {
+  "source": "조그마하다",
+  "lemma": "조그마하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "조그마한 손",
+  "listNo": 7453,
+  "freqRank": 5142,
+  "level": "advanced"
+ },
+ {
+  "source": "기막히다",
+  "lemma": "기막히다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "경치가 기막히다",
+  "listNo": 6010,
+  "freqRank": 5326,
+  "level": "advanced"
+ },
+ {
+  "source": "분주하다02",
+  "lemma": "분주하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "분주한 아침",
+  "listNo": 6600,
+  "freqRank": 7258,
+  "level": "advanced"
+ },
+ {
+  "source": "여전하다",
+  "lemma": "여전하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "여전한 성격",
+  "listNo": 7072,
+  "freqRank": 7848,
+  "level": "advanced"
+ },
+ {
+  "source": "얄밉다",
+  "lemma": "얄밉다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "얄미운 사람",
+  "listNo": 7026,
+  "freqRank": 8458,
+  "level": "advanced"
+ },
+ {
+  "source": "머지않다",
+  "lemma": "머지않다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "승리가 머지 않다",
+  "listNo": 6384,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "정성스럽다",
+  "lemma": "정성스럽다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "정성스러운 기도",
+  "listNo": 7427,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "차분하다",
+  "lemma": "차분하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "성격이 차분하다",
+  "listNo": 7593,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "과도하다",
+  "lemma": "과도하다",
+  "pos": "형용사",
+  "grade": "5급",
+  "guide": "과도한 경쟁",
+  "listNo": 5898,
+  "freqRank": null,
+  "level": "advanced"
+ },
+ {
+  "source": "어찌",
+  "lemma": "어찌",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "",
+  "listNo": 7049,
+  "freqRank": 1558,
+  "level": "advanced"
+ },
+ {
+  "source": "홀로",
+  "lemma": "홀로",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "홀로 남다",
+  "listNo": 7980,
+  "freqRank": 3559,
+  "level": "advanced"
+ },
+ {
+  "source": "금세",
+  "lemma": "금세",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "금세 잠들다",
+  "listNo": 5990,
+  "freqRank": 3571,
+  "level": "advanced"
+ },
+ {
+  "source": "하필",
+  "lemma": "하필",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "왜 하필",
+  "listNo": 7876,
+  "freqRank": 3960,
+  "level": "advanced"
+ },
+ {
+  "source": "강력히",
+  "lemma": "강력히",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "강력히 주장하다",
+  "listNo": 5748,
+  "freqRank": 4757,
+  "level": "advanced"
+ },
+ {
+  "source": "의외로",
+  "lemma": "의외로",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "의외로 많다",
+  "listNo": 7229,
+  "freqRank": 4826,
+  "level": "advanced"
+ },
+ {
+  "source": "으레",
+  "lemma": "으레",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "",
+  "listNo": 7209,
+  "freqRank": 4930,
+  "level": "advanced"
+ },
+ {
+  "source": "소홀히",
+  "lemma": "소홀히",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "소홀히 대하다",
+  "listNo": 6830,
+  "freqRank": 5024,
+  "level": "advanced"
+ },
+ {
+  "source": "이어서",
+  "lemma": "이어서",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "이어서 시작되다",
+  "listNo": 7249,
+  "freqRank": 5046,
+  "level": "advanced"
+ },
+ {
+  "source": "모조리",
+  "lemma": "모조리",
+  "pos": "부사",
+  "grade": "5급",
+  "guide": "모조리 사라지다",
+  "listNo": 6415,
+  "freqRank": 5104,
+  "level": "advanced"
+ }
+]

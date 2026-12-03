@@ -3,7 +3,8 @@ import { z } from 'zod';
 // Shared, read-only content (docs/03). Personal data lives in types.ts.
 const text = z.string().trim().min(1);
 const level = z.enum(['beginner', 'intermediate', 'advanced']);
-const reviewStatus = z.enum(['sample', 'reviewed', 'hold']);
+// draft: Phase 8 content written but not yet reviewed by the user; never shipped.
+const reviewStatus = z.enum(['sample', 'draft', 'reviewed', 'hold']);
 
 export const vocabularySchema = z.strictObject({
   wordId: text,

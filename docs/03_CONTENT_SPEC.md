@@ -15,6 +15,11 @@
 
 ## 출처
 
+**2026-12-03 갱신 (D-025):** 주 출처는 국립국어원 「2017년 국제 통용 한국어 표준 교육과정 적용 연구(4단계)」의
+어휘·문법 등급 목록(xlsx, 1~6급, 공공누리 제1유형 표시 확인)이다. 아래 2003 목록은 교차 확인용이다.
+https://www.korean.go.kr/front/reportData/reportDataView.do?mn_id=45&report_seq=932
+2011 표준모형 2단계 어휘부록은 제4유형이라 쓰지 않는다. 아래는 기존 기록이다.
+
 국립국어원 2003 한국어 학습용 어휘 목록:
 https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=70
 

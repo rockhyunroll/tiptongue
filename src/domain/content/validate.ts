@@ -6,7 +6,7 @@ import { assemble, toJamo } from '../input/hangul';
 export const QUESTIONS_PER_WORD = 3;
 
 /** Returns human-readable problems; an empty list means the bundle passed. */
-export function validateContent(rawVocabulary: unknown, rawQuestions: unknown, folder: 'sample' | 'reviewed'): string[] {
+export function validateContent(rawVocabulary: unknown, rawQuestions: unknown, folder: 'sample' | 'draft' | 'reviewed'): string[] {
   const parsedV = z.array(vocabularySchema).safeParse(rawVocabulary);
   const parsedQ = z.array(questionSchema).safeParse(rawQuestions);
   if (!parsedV.success) return [`vocabulary: ${z.prettifyError(parsedV.error)}`];
@@ -51,6 +51,14 @@ export function validateContent(rawVocabulary: unknown, rawQuestions: unknown, f
       if (right.some((r) => normalize(message).includes(r))) fail('feedback reveals the answer');
     }
     if (grade(q.expectedAnswer, q, 'typing').verdict !== 'correct') fail('expected answer does not grade as correct');
+    const particle = particleAfterBlank(q.koreanText);
+    if (particle) {
+      for (const answer of [q.expectedAnswer, ...q.acceptedAnswers]) {
+        if (!fitsParticle(answer, particle)) fail(`${answer} does not fit the particle ${particle}`);
+      }
+      // A card that cannot take the particle gives the answer away.
+      for (const d of q.distractors) if (!fitsParticle(d, particle)) fail(`card ${d} does not fit the particle ${particle}`);
+    }
   }
   return errors;
 }
@@ -65,4 +73,29 @@ export function otherWords(wordId: string, vocabulary: Vocabulary[], questions: 
     ...questions.filter((q) => q.wordId !== wordId).flatMap((q) => [q.expectedAnswer, ...q.acceptedAnswers]),
   ].map(normalize);
   return new Set(others.filter((w) => !mine.has(w)));
+}
+
+/** Particles whose form depends on whether the word before ends in a consonant: [after a consonant, after a vowel]. */
+const PARTICLES: [string, string][] = [
+  ['을', '를'],
+  ['은', '는'],
+  ['과', '와'],
+  ['이', '가'],
+];
+
+/** The batchim-dependent particle right after the blank, if any ("{{blank}}을 ..."). */
+export function particleAfterBlank(koreanText: string): string | null {
+  const after = koreanText.split('{{blank}}')[1] ?? '';
+  for (const pair of PARTICLES) {
+    for (const p of pair) if (after.startsWith(p) && (after.length === p.length || /[\s.,?!~]/.test(after[p.length]!))) return p;
+  }
+  return null;
+}
+
+/** Whether `word` can take `particle`: 을/은/과/이 after a final consonant, 를/는/와/가 after a vowel. */
+export function fitsParticle(word: string, particle: string): boolean {
+  const last = word.at(-1)!.charCodeAt(0) - 0xac00;
+  if (last < 0 || last > 11171) return true; // not a Hangul syllable: not checked
+  const consonant = last % 28 !== 0;
+  return PARTICLES.some(([c, v]) => (particle === c && consonant) || (particle === v && !consonant));
 }
