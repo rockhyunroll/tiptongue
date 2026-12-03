@@ -10,13 +10,15 @@
     "expectedAnswer": "사람",
     "acceptedAnswers": [],
     "distractors": [
-      "가방",
-      "우산",
-      "연필"
+      "손님",
+      "형",
+      "학생"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "분"
+    ],
     "hintData": {
       "meaning": "person (noun)"
     },
@@ -39,7 +41,7 @@
     "distractors": [
       "음식",
       "선물",
-      "책상"
+      "학생"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -64,9 +66,9 @@
     "expectedAnswer": "사람",
     "acceptedAnswers": [],
     "distractors": [
-      "식당",
-      "시장",
-      "가방"
+      "학생",
+      "회사원",
+      "손님"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -147,7 +149,7 @@
     "distractors": [
       "교실",
       "식당",
-      "가방"
+      "방"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -228,7 +230,7 @@
     "distractors": [
       "노래",
       "요리",
-      "날씨"
+      "역사"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -260,7 +262,8 @@
     "tenseErrors": [],
     "inflectionErrors": [],
     "synonymAnswers": [
-      "의견"
+      "의견",
+      "아이디어"
     ],
     "hintData": {
       "meaning": "thought (noun)"
@@ -282,13 +285,15 @@
     "expectedAnswer": "생각",
     "acceptedAnswers": [],
     "distractors": [
-      "사진",
-      "음식",
-      "선물"
+      "운동",
+      "계획",
+      "경험"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "아이디어"
+    ],
     "hintData": {
       "meaning": "thought (noun)"
     },
@@ -309,9 +314,9 @@
     "expectedAnswer": "생각",
     "acceptedAnswers": [],
     "distractors": [
-      "사진",
+      "자랑",
       "음식",
-      "선물"
+      "걱정"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -449,8 +454,8 @@
     ],
     "distractors": [
       "친구",
-      "여자",
-      "의사"
+      "강아지",
+      "고양이"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -589,9 +594,9 @@
     "expectedAnswer": "운동",
     "acceptedAnswers": [],
     "distractors": [
-      "쇼핑",
-      "운전",
-      "계산"
+      "산책",
+      "등산",
+      "명상"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -644,7 +649,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "공부",
-      "요리",
+      "산책",
       "청소"
     ],
     "tenseErrors": [],
@@ -725,8 +730,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "회사",
-      "카페",
-      "바다"
+      "아파트",
+      "동네"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -751,9 +756,9 @@
     "expectedAnswer": "돈",
     "acceptedAnswers": [],
     "distractors": [
-      "물",
-      "책",
-      "옷"
+      "사진",
+      "명함",
+      "영수증"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -772,8 +777,8 @@
     "wordId": "don",
     "senseId": "don-1",
     "type": "dialogue",
-    "koreanText": "가: 주말에 뭐 해요?\n나: 아르바이트를 해요. {{blank}}을 벌어야 해요.",
-    "englishText": "A: What are you doing on the weekend?\nB: I work a part-time job. I need to earn money.",
+    "koreanText": "가: 주말에 뭐 해요?\n나: 아르바이트를 해요. {{blank}}이 필요해요.",
+    "englishText": "A: What are you doing on the weekend?\nB: I work a part-time job. I need money.",
     "targetHighlight": "money",
     "expectedAnswer": "돈",
     "acceptedAnswers": [],
@@ -805,7 +810,7 @@
     "expectedAnswer": "돈",
     "acceptedAnswers": [],
     "distractors": [
-      "물",
+      "사람",
       "책",
       "옷"
     ],
@@ -832,8 +837,8 @@
     "expectedAnswer": "친구",
     "acceptedAnswers": [],
     "distractors": [
-      "의사",
-      "가수",
+      "오빠",
+      "언니",
       "누나"
     ],
     "tenseErrors": [],
@@ -859,8 +864,8 @@
     "expectedAnswer": "친구",
     "acceptedAnswers": [],
     "distractors": [
-      "가수",
-      "의사",
+      "선배",
+      "후배",
       "누나"
     ],
     "tenseErrors": [],
@@ -886,8 +891,8 @@
     "expectedAnswer": "친구",
     "acceptedAnswers": [],
     "distractors": [
-      "의사",
-      "가수",
+      "동료",
+      "선배",
       "누나"
     ],
     "tenseErrors": [],
@@ -911,7 +916,9 @@
     "englishText": "That person has a really warm heart.",
     "targetHighlight": "heart",
     "expectedAnswer": "마음",
-    "acceptedAnswers": [],
+    "acceptedAnswers": [
+      "맘"
+    ],
     "distractors": [
       "손",
       "옷",
@@ -938,7 +945,9 @@
     "englishText": "A: How do you like this present?\nB: It is really pretty. I like it.",
     "targetHighlight": "like it",
     "expectedAnswer": "마음",
-    "acceptedAnswers": [],
+    "acceptedAnswers": [
+      "맘"
+    ],
     "distractors": [
       "발",
       "목",
@@ -965,7 +974,9 @@
     "englishText": "My friend left, so my heart aches.",
     "targetHighlight": "heart",
     "expectedAnswer": "마음",
-    "acceptedAnswers": [],
+    "acceptedAnswers": [
+      "맘"
+    ],
     "distractors": [
       "손",
       "발",
@@ -973,7 +984,9 @@
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "가슴"
+    ],
     "hintData": {
       "meaning": "heart (noun)"
     },
@@ -1024,8 +1037,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "어머니",
-      "친구",
-      "누나"
+      "할아버지",
+      "할머니"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1081,7 +1094,7 @@
     "expectedAnswer": "남자",
     "acceptedAnswers": [],
     "distractors": [
-      "여자",
+      "선수",
       "아이",
       "의사"
     ],
@@ -1137,7 +1150,7 @@
     "distractors": [
       "여자",
       "외국",
-      "대학"
+      "한국"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1162,13 +1175,17 @@
     "expectedAnswer": "몸",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "방",
-      "책"
+      "목",
+      "얼굴",
+      "밥맛"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "컨디션",
+      "기분",
+      "속"
+    ],
     "hintData": {
       "meaning": "body (noun)"
     },
@@ -1189,13 +1206,16 @@
     "expectedAnswer": "몸",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
+      "마음",
       "방",
-      "책"
+      "일"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "컨디션",
+      "기분"
+    ],
     "hintData": {
       "meaning": "body (noun)"
     },
@@ -1216,9 +1236,9 @@
     "expectedAnswer": "몸",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "방",
-      "옷"
+      "마음",
+      "생활",
+      "심장"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1243,8 +1263,8 @@
     "expectedAnswer": "얼굴",
     "acceptedAnswers": [],
     "distractors": [
-      "책",
-      "옷",
+      "발",
+      "몸",
       "손"
     ],
     "tenseErrors": [],
@@ -1299,7 +1319,7 @@
     "distractors": [
       "손",
       "발",
-      "목"
+      "입"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1324,9 +1344,9 @@
     "expectedAnswer": "물",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "책",
-      "옷"
+      "술",
+      "칵테일",
+      "국"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1351,9 +1371,9 @@
     "expectedAnswer": "물",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "책",
-      "옷"
+      "커피",
+      "주스",
+      "우유"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1378,9 +1398,9 @@
     "expectedAnswer": "물",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "책",
-      "옷"
+      "주변",
+      "길",
+      "공원"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1405,13 +1425,15 @@
     "expectedAnswer": "길",
     "acceptedAnswers": [],
     "distractors": [
-      "방",
+      "지하철",
       "문",
-      "책"
+      "터널"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "도로"
+    ],
     "hintData": {
       "meaning": "road (noun)"
     },
@@ -1432,13 +1454,15 @@
     "expectedAnswer": "길",
     "acceptedAnswers": [],
     "distractors": [
-      "방",
-      "문",
-      "책"
+      "버스",
+      "지하철",
+      "시간"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "방법"
+    ],
     "hintData": {
       "meaning": "road (noun)"
     },
@@ -1460,12 +1484,14 @@
     "acceptedAnswers": [],
     "distractors": [
       "버스",
-      "바다",
-      "의자"
+      "터널",
+      "다리"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "도로"
+    ],
     "hintData": {
       "meaning": "road (noun)"
     },
@@ -1486,9 +1512,9 @@
     "expectedAnswer": "생활",
     "acceptedAnswers": [],
     "distractors": [
-      "음식",
-      "시장",
-      "식당"
+      "모임",
+      "저녁",
+      "일"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1546,7 +1572,9 @@
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "자취"
+    ],
     "hintData": {
       "meaning": "life (noun)"
     },
@@ -1592,11 +1620,13 @@
     "englishText": "A: Have you tried kimchi?\nB: No, today is my first time trying it.",
     "targetHighlight": "first",
     "expectedAnswer": "처음",
-    "acceptedAnswers": [],
+    "acceptedAnswers": [
+      "처음으로"
+    ],
     "distractors": [
-      "자주",
-      "아직",
-      "마지막"
+      "다시",
+      "같이",
+      "또"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1621,9 +1651,9 @@
     "expectedAnswer": "처음",
     "acceptedAnswers": [],
     "distractors": [
-      "마지막",
-      "아침",
-      "오늘"
+      "중간",
+      "여기",
+      "지금"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1651,8 +1681,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "발",
-      "목",
-      "옷"
+      "그릇",
+      "과일"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1793,7 +1823,7 @@
     "distractors": [
       "노래",
       "드라마",
-      "숙제"
+      "영화"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1819,12 +1849,14 @@
     "acceptedAnswers": [],
     "distractors": [
       "학생",
-      "사장님",
-      "손님"
+      "반장",
+      "교수님"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "담임"
+    ],
     "hintData": {
       "meaning": "teacher (noun)"
     },
@@ -1870,11 +1902,13 @@
     "englishText": "I want to become a Korean teacher later.",
     "targetHighlight": "teacher",
     "expectedAnswer": "선생님",
-    "acceptedAnswers": [],
+    "acceptedAnswers": [
+      "선생"
+    ],
     "distractors": [
       "학생",
-      "손님",
-      "사장님"
+      "연구원",
+      "상담원"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1899,9 +1933,9 @@
     "expectedAnswer": "책",
     "acceptedAnswers": [],
     "distractors": [
-      "옷",
-      "물",
-      "빵"
+      "신문",
+      "웹툰",
+      "글"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -1953,9 +1987,9 @@
     "expectedAnswer": "책",
     "acceptedAnswers": [],
     "distractors": [
-      "옷",
-      "빵",
-      "물"
+      "사전",
+      "공책",
+      "앨범"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2036,7 +2070,7 @@
     "distractors": [
       "학교",
       "회사",
-      "바다"
+      "도시"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2062,8 +2096,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "선생님",
-      "손님",
-      "회사원"
+      "반장",
+      "회장"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2088,8 +2122,8 @@
     "expectedAnswer": "학생",
     "acceptedAnswers": [],
     "distractors": [
-      "책상",
-      "창문",
+      "외국인",
+      "손님",
       "선생님"
     ],
     "tenseErrors": [],
@@ -2200,7 +2234,7 @@
     "expectedAnswer": "이름",
     "acceptedAnswers": [],
     "distractors": [
-      "색깔",
+      "별명",
       "집",
       "밥"
     ],
@@ -2255,8 +2289,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "날짜",
-      "주소",
-      "숙제"
+      "교재",
+      "목표"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2282,7 +2316,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "날짜",
-      "주소",
+      "이야기",
       "숙제"
     ],
     "tenseErrors": [],
@@ -2308,9 +2342,9 @@
     "expectedAnswer": "글",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "꽃",
-      "물"
+      "책",
+      "신문",
+      "소설"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2337,9 +2371,9 @@
     "expectedAnswer": "글",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "꽃",
-      "물"
+      "사진",
+      "음악",
+      "소설"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2364,9 +2398,9 @@
     "expectedAnswer": "글",
     "acceptedAnswers": [],
     "distractors": [
-      "밥",
-      "꽃",
-      "물"
+      "소설",
+      "이름",
+      "답장"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2418,7 +2452,9 @@
     "englishText": "A: What does your husband do?\nB: He works at a bank.",
     "targetHighlight": "husband",
     "expectedAnswer": "남편",
-    "acceptedAnswers": [],
+    "acceptedAnswers": [
+      "남편분"
+    ],
     "distractors": [
       "아들",
       "동생",
@@ -2506,8 +2542,8 @@
     ],
     "distractors": [
       "회사",
-      "병원",
-      "식당"
+      "학원",
+      "도서관"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2559,9 +2595,9 @@
     "expectedAnswer": "컴퓨터",
     "acceptedAnswers": [],
     "distractors": [
-      "의자",
-      "시계",
-      "우유"
+      "연필",
+      "타자기",
+      "노트"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2588,7 +2624,7 @@
     "distractors": [
       "의자",
       "시계",
-      "우유"
+      "프린터"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2614,8 +2650,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "의자",
-      "시계",
-      "우유"
+      "카드",
+      "모바일"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2667,9 +2703,9 @@
     "expectedAnswer": "머리",
     "acceptedAnswers": [],
     "distractors": [
-      "다리",
+      "바지",
       "치마",
-      "우유"
+      "케이크"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2694,9 +2730,9 @@
     "expectedAnswer": "머리",
     "acceptedAnswers": [],
     "distractors": [
-      "다리",
-      "허리",
-      "키"
+      "친구",
+      "학교",
+      "과외"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2748,9 +2784,9 @@
     "expectedAnswer": "방",
     "acceptedAnswers": [],
     "distractors": [
-      "옷",
-      "책",
-      "손"
+      "집",
+      "부엌",
+      "화장실"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2776,12 +2812,14 @@
     "acceptedAnswers": [],
     "distractors": [
       "식당",
-      "옷",
-      "책"
+      "수영장",
+      "정원"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "객실"
+    ],
     "hintData": {
       "meaning": "room (noun)"
     },
@@ -2802,9 +2840,9 @@
     "expectedAnswer": "아침",
     "acceptedAnswers": [],
     "distractors": [
-      "저녁",
-      "오후",
-      "밤"
+      "주말",
+      "월요일",
+      "평일"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2859,8 +2897,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "저녁",
-      "주말",
-      "겨울"
+      "낮",
+      "밤"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2914,7 +2952,7 @@
     "distractors": [
       "손",
       "눈",
-      "발"
+      "속"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2966,9 +3004,9 @@
     "expectedAnswer": "영화",
     "acceptedAnswers": [],
     "distractors": [
-      "노래",
-      "숙제",
-      "요리"
+      "드라마",
+      "야구",
+      "콘서트"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -2993,9 +3031,9 @@
     "expectedAnswer": "영화",
     "acceptedAnswers": [],
     "distractors": [
-      "노래",
-      "숙제",
-      "요리"
+      "콘서트",
+      "야구",
+      "연극"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3022,7 +3060,7 @@
     "distractors": [
       "노래",
       "가수",
-      "의자"
+      "드라마"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3047,9 +3085,9 @@
     "expectedAnswer": "필요",
     "acceptedAnswers": [],
     "distractors": [
-      "의자",
-      "우유",
-      "노래"
+      "여유",
+      "친구",
+      "아이"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3076,9 +3114,9 @@
     "expectedAnswer": "필요",
     "acceptedAnswers": [],
     "distractors": [
-      "의자",
-      "우유",
-      "노래"
+      "문제",
+      "걱정",
+      "시간"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3103,9 +3141,9 @@
     "expectedAnswer": "필요",
     "acceptedAnswers": [],
     "distractors": [
-      "운동",
-      "공부",
-      "청소"
+      "중요",
+      "부족",
+      "충분"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3131,8 +3169,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "빵",
-      "책",
-      "옷"
+      "약",
+      "간식"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3158,8 +3196,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "빵",
-      "책",
-      "옷"
+      "고기",
+      "냉면"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3184,9 +3222,9 @@
     "expectedAnswer": "밥",
     "acceptedAnswers": [],
     "distractors": [
-      "빵",
+      "죽",
       "국",
-      "책"
+      "라면"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3211,9 +3249,9 @@
     "expectedAnswer": "프로그램",
     "acceptedAnswers": [],
     "distractors": [
-      "음악",
+      "책",
       "사진",
-      "그림"
+      "영상"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3240,7 +3278,7 @@
     "expectedAnswer": "프로그램",
     "acceptedAnswers": [],
     "distractors": [
-      "음악",
+      "영화",
       "사진",
       "그림"
     ],
@@ -3269,11 +3307,13 @@
     "distractors": [
       "음악",
       "사진",
-      "그림"
+      "시간"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "일정"
+    ],
     "hintData": {
       "meaning": "program (noun)"
     },
@@ -3296,7 +3336,7 @@
     "distractors": [
       "주말",
       "저녁",
-      "내일"
+      "아침"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3321,7 +3361,7 @@
     "expectedAnswer": "하루",
     "acceptedAnswers": [],
     "distractors": [
-      "주말",
+      "수업",
       "아침",
       "시간"
     ],
@@ -3348,9 +3388,9 @@
     "expectedAnswer": "하루",
     "acceptedAnswers": [],
     "distractors": [
-      "주말",
-      "아침",
-      "오후"
+      "이틀",
+      "일주일",
+      "한 시간"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3375,9 +3415,9 @@
     "expectedAnswer": "그림",
     "acceptedAnswers": [],
     "distractors": [
-      "사진",
-      "음식",
-      "달력"
+      "얼굴",
+      "동물",
+      "꽃"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3430,8 +3470,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "사진",
-      "달력",
-      "음식"
+      "조각",
+      "사람"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3457,8 +3497,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "물",
-      "밥",
-      "빵"
+      "국물",
+      "탄산"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3478,14 +3518,14 @@
     "senseId": "sul-1",
     "type": "dialogue",
     "koreanText": "가: 오늘 저녁에 {{blank}} 한잔할까요?\n나: 미안해요. 내일 일찍 일어나야 해요.",
-    "englishText": "A: Shall we go for a drink tonight?\nB: Sorry. I have to get up early tomorrow.",
+    "englishText": "A: Shall we have a drink of alcohol tonight?\nB: Sorry. I have to get up early tomorrow.",
     "targetHighlight": "drink",
     "expectedAnswer": "술",
     "acceptedAnswers": [],
     "distractors": [
       "물",
-      "밥",
-      "빵"
+      "커피",
+      "차"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3537,8 +3577,8 @@
     "expectedAnswer": "사랑",
     "acceptedAnswers": [],
     "distractors": [
-      "음식",
-      "생일",
+      "집",
+      "걱정",
       "사진"
     ],
     "tenseErrors": [],
@@ -3564,9 +3604,9 @@
     "expectedAnswer": "사랑",
     "acceptedAnswers": [],
     "distractors": [
-      "음식",
+      "만남",
       "생일",
-      "사진"
+      "눈"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3592,7 +3632,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "음식",
-      "생일",
+      "물",
       "사진"
     ],
     "tenseErrors": [],
@@ -3618,8 +3658,8 @@
     "expectedAnswer": "전화",
     "acceptedAnswers": [],
     "distractors": [
-      "운동",
-      "공부",
+      "문자",
+      "확인",
       "청소"
     ],
     "tenseErrors": [],
@@ -3705,7 +3745,7 @@
     "distractors": [
       "주스",
       "과자",
-      "피자"
+      "차"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3731,8 +3771,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "주스",
-      "과자",
-      "피자"
+      "차",
+      "우유"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3759,7 +3799,7 @@
     "distractors": [
       "주스",
       "우유",
-      "과자"
+      "녹차"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3814,7 +3854,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "학교",
-      "시장",
+      "학원",
       "병원"
     ],
     "tenseErrors": [],
@@ -3869,7 +3909,7 @@
     "distractors": [
       "값",
       "색",
-      "옷"
+      "향"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3895,8 +3935,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "색",
-      "값",
-      "옷"
+      "모양",
+      "브랜드"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -3923,11 +3963,13 @@
     "distractors": [
       "값",
       "색",
-      "옷"
+      "양"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "간"
+    ],
     "hintData": {
       "meaning": "taste (noun)"
     },
@@ -3948,13 +3990,15 @@
     "expectedAnswer": "음식",
     "acceptedAnswers": [],
     "distractors": [
-      "음악",
-      "사진",
-      "옷"
+      "반찬",
+      "라면",
+      "국"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "맛"
+    ],
     "hintData": {
       "meaning": "food (noun)"
     },
@@ -4002,9 +4046,9 @@
     "expectedAnswer": "음식",
     "acceptedAnswers": [],
     "distractors": [
-      "음악",
-      "사진",
-      "옷"
+      "반찬",
+      "김밥",
+      "점심"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -4029,9 +4073,9 @@
     "expectedAnswer": "요즘",
     "acceptedAnswers": [],
     "distractors": [
-      "어제",
+      "오늘",
       "내일",
-      "아까"
+      "지금"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -4058,9 +4102,9 @@
     "expectedAnswer": "요즘",
     "acceptedAnswers": [],
     "distractors": [
-      "어제",
-      "내일",
-      "아까"
+      "주말",
+      "방학",
+      "혼자"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -4087,9 +4131,9 @@
     "expectedAnswer": "요즘",
     "acceptedAnswers": [],
     "distractors": [
-      "어제",
-      "내일",
-      "아까"
+      "한국",
+      "미국",
+      "일본"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -4120,8 +4164,8 @@
     ],
     "distractors": [
       "와요",
-      "사요",
-      "자요"
+      "도착해요",
+      "전화해요"
     ],
     "tenseErrors": [
       "갔어요"
@@ -4154,8 +4198,8 @@
     ],
     "distractors": [
       "왔어요",
-      "샀어요",
-      "잤어요"
+      "있었어요",
+      "전화했어요"
     ],
     "tenseErrors": [
       "가요",
@@ -4189,8 +4233,8 @@
     ],
     "distractors": [
       "오세요",
-      "사세요",
-      "주세요"
+      "들어오세요",
+      "전화하세요"
     ],
     "tenseErrors": [
       "갔어요"
@@ -4224,7 +4268,7 @@
     "distractors": [
       "가세요",
       "사세요",
-      "주세요"
+      "계세요"
     ],
     "tenseErrors": [
       "오셨어요"
@@ -4254,8 +4298,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "갔어요",
-      "샀어요",
-      "잤어요"
+      "전화했어요",
+      "들어갔어요"
     ],
     "tenseErrors": [
       "와요",
@@ -4326,8 +4370,8 @@
     ],
     "distractors": [
       "몰라요",
-      "살아요",
-      "팔아요"
+      "불러요",
+      "물어봐요"
     ],
     "tenseErrors": [
       "알았어요"
@@ -4355,12 +4399,13 @@
     "targetHighlight": "got it",
     "expectedAnswer": "알겠어요",
     "acceptedAnswers": [
-      "알았어요"
+      "알았어요",
+      "알겠습니다"
     ],
     "distractors": [
-      "팔겠어요",
-      "살겠어요",
-      "놀겠어요"
+      "어렵겠어요",
+      "좋겠어요",
+      "바쁘겠어요"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -4390,8 +4435,8 @@
     ],
     "distractors": [
       "몰라요",
-      "살아요",
-      "팔아요"
+      "찾아요",
+      "예약해요"
     ],
     "tenseErrors": [
       "알았어요"
@@ -4455,8 +4500,8 @@
     "expectedAnswer": "받았어요",
     "acceptedAnswers": [],
     "distractors": [
-      "줬어요",
-      "샀어요",
+      "열었어요",
+      "보냈어요",
       "봤어요"
     ],
     "tenseErrors": [
@@ -4490,7 +4535,7 @@
     "distractors": [
       "줘요",
       "사요",
-      "봐요"
+      "팔아요"
     ],
     "tenseErrors": [
       "받았어요"
@@ -4617,8 +4662,8 @@
       "삽니다"
     ],
     "distractors": [
-      "알아요",
-      "팔아요",
+      "일해요",
+      "공부해요",
       "놀아요"
     ],
     "tenseErrors": [
@@ -4650,8 +4695,8 @@
       "사셨어요"
     ],
     "distractors": [
-      "알았어요",
-      "팔았어요",
+      "일했어요",
+      "기다렸어요",
       "놀았어요"
     ],
     "tenseErrors": [
@@ -4685,7 +4730,7 @@
     "distractors": [
       "파셨어요",
       "노셨어요",
-      "아셨어요"
+      "일하셨어요"
     ],
     "tenseErrors": [
       "사세요"
@@ -4718,7 +4763,7 @@
     ],
     "distractors": [
       "알아요",
-      "팔아요",
+      "물어봐요",
       "골라요"
     ],
     "tenseErrors": [
@@ -4752,8 +4797,8 @@
     ],
     "distractors": [
       "알겠어요",
-      "고르겠어요",
-      "부르겠어요"
+      "못하겠어요",
+      "하겠어요"
     ],
     "tenseErrors": [
       "몰랐어요"
@@ -4785,8 +4830,8 @@
     ],
     "distractors": [
       "알았어요",
-      "골랐어요",
-      "불렀어요"
+      "들었어요",
+      "잊어버렸어요"
     ],
     "tenseErrors": [
       "몰라요"
@@ -4820,7 +4865,7 @@
     "distractors": [
       "먹었어요",
       "팔았어요",
-      "열었어요"
+      "샀어요"
     ],
     "tenseErrors": [
       "만들어요"
@@ -4915,9 +4960,9 @@
       "먹습니다"
     ],
     "distractors": [
-      "마셔요",
-      "입어요",
-      "읽어요"
+      "사요",
+      "좋아해요",
+      "팔아요"
     ],
     "tenseErrors": [
       "먹었어요"
@@ -4951,8 +4996,8 @@
     ],
     "distractors": [
       "마실 거예요",
-      "입을 거예요",
-      "읽을 거예요"
+      "만들 거예요",
+      "살 거예요"
     ],
     "tenseErrors": [
       "먹었어요"
@@ -4983,9 +5028,9 @@
       "드세요"
     ],
     "distractors": [
-      "입으세요",
-      "읽으세요",
-      "앉으세요"
+      "사세요",
+      "바르세요",
+      "받으세요"
     ],
     "tenseErrors": [
       "먹었어요"
@@ -5016,9 +5061,9 @@
       "듣습니다"
     ],
     "distractors": [
-      "봐요",
+      "켜요",
       "불러요",
-      "읽어요"
+      "꺼요"
     ],
     "tenseErrors": [
       "들었어요"
@@ -5080,8 +5125,8 @@
       "들어요"
     ],
     "distractors": [
-      "보세요",
-      "읽으세요",
+      "기억하세요",
+      "따르세요",
       "쓰세요"
     ],
     "tenseErrors": [
@@ -5142,7 +5187,7 @@
     "expectedAnswer": "가지세요",
     "acceptedAnswers": [],
     "distractors": [
-      "파세요",
+      "고르세요",
       "사세요",
       "주세요"
     ],
@@ -5179,9 +5224,9 @@
       "가지었어요"
     ],
     "distractors": [
-      "샀어요",
-      "팔았어요",
-      "탔어요"
+      "받았어요",
+      "잃었어요",
+      "끊었어요"
     ],
     "tenseErrors": [
       "가져요"
@@ -5245,9 +5290,9 @@
     "expectedAnswer": "지났어요",
     "acceptedAnswers": [],
     "distractors": [
-      "나갔어요",
-      "내렸어요",
-      "들어갔어요"
+      "남았어요",
+      "바뀌었어요",
+      "틀렸어요"
     ],
     "tenseErrors": [
       "지나요"
@@ -5286,7 +5331,9 @@
     "inflectionErrors": [
       "지나으면서"
     ],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "흐르면서"
+    ],
     "hintData": {
       "meaning": "to pass (time) (verb)"
     },
@@ -5339,10 +5386,12 @@
     "englishText": "A: Please give me some water.\nB: Here you are.",
     "targetHighlight": "give",
     "expectedAnswer": "주세요",
-    "acceptedAnswers": [],
+    "acceptedAnswers": [
+      "줘요"
+    ],
     "distractors": [
       "사세요",
-      "파세요",
+      "드세요",
       "받으세요"
     ],
     "tenseErrors": [
@@ -5403,7 +5452,7 @@
     "distractors": [
       "나왔어요",
       "나갔어요",
-      "내렸어요"
+      "있었어요"
     ],
     "tenseErrors": [
       "들어가요"
@@ -5438,7 +5487,7 @@
     "distractors": [
       "나가세요",
       "나오세요",
-      "내리세요"
+      "들어오세요"
     ],
     "tenseErrors": [
       "들어갔어요"
@@ -5471,7 +5520,7 @@
     "distractors": [
       "나가고",
       "나오고",
-      "내리고"
+      "다니고"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -5573,9 +5622,9 @@
     "expectedAnswer": "만나서",
     "acceptedAnswers": [],
     "distractors": [
-      "앉아서",
-      "사서",
-      "팔아서"
+      "와서",
+      "전화해서",
+      "돌아와서"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -5606,7 +5655,7 @@
     "distractors": [
       "서세요",
       "누우세요",
-      "사세요"
+      "놓으세요"
     ],
     "tenseErrors": [
       "앉았어요"
@@ -5668,7 +5717,7 @@
     "distractors": [
       "서서",
       "누워서",
-      "자서"
+      "모여서"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -5698,7 +5747,7 @@
     ],
     "distractors": [
       "샀어요",
-      "팔았어요",
+      "받았어요",
       "봤어요"
     ],
     "tenseErrors": [
@@ -5762,8 +5811,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "냈어요",
-      "줬어요",
-      "팔았어요"
+      "바꿨어요",
+      "넣었어요"
     ],
     "tenseErrors": [
       "찾아요"
@@ -5771,7 +5820,9 @@
     "inflectionErrors": [
       "찾었어요"
     ],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "뺐어요"
+    ],
     "hintData": {
       "meaning": "to find (verb)"
     },
@@ -5795,8 +5846,8 @@
     ],
     "distractors": [
       "들어가요",
-      "내려요",
-      "앉아요"
+      "놀아요",
+      "먹어요"
     ],
     "tenseErrors": [
       "나갔어요"
@@ -5828,8 +5879,8 @@
     ],
     "distractors": [
       "들어가셨어요",
-      "내리셨어요",
-      "앉으셨어요"
+      "오셨어요",
+      "전화하셨어요"
     ],
     "tenseErrors": [
       "나가세요"
@@ -5861,8 +5912,8 @@
     ],
     "distractors": [
       "들어가세요",
-      "내리세요",
-      "앉으세요"
+      "들어오세요",
+      "보내세요"
     ],
     "tenseErrors": [
       "나갔어요"
@@ -5990,7 +6041,7 @@
     "distractors": [
       "써요",
       "사요",
-      "들어요"
+      "팔아요"
     ],
     "tenseErrors": [
       "읽었어요"
@@ -6059,9 +6110,9 @@
       "읽어요"
     ],
     "distractors": [
-      "쓰세요",
-      "들으세요",
-      "보세요"
+      "말하세요",
+      "외우세요",
+      "따라 하세요"
     ],
     "tenseErrors": [
       "읽었어요"
@@ -6093,7 +6144,7 @@
     ],
     "distractors": [
       "자요",
-      "앉아요",
+      "먹어요",
       "나가요"
     ],
     "tenseErrors": [
@@ -6127,7 +6178,7 @@
     "distractors": [
       "잤어요",
       "나갔어요",
-      "앉았어요"
+      "왔어요"
     ],
     "tenseErrors": [
       "일어나요"
@@ -6135,7 +6186,9 @@
     "inflectionErrors": [
       "일어나았어요"
     ],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "깼어요"
+    ],
     "hintData": {
       "meaning": "to get up (verb)"
     },
@@ -6157,7 +6210,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "자야",
-      "앉아야",
+      "와야",
       "나가야"
     ],
     "tenseErrors": [],
@@ -6186,8 +6239,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "놓을까요",
-      "먹을까요",
-      "살까요"
+      "뺄까요",
+      "줄일까요"
     ],
     "tenseErrors": [
       "넣었어요"
@@ -6286,7 +6339,7 @@
     ],
     "distractors": [
       "타세요",
-      "앉으세요",
+      "갈아타세요",
       "나가세요"
     ],
     "tenseErrors": [
@@ -6318,8 +6371,8 @@
       "내리어요"
     ],
     "distractors": [
-      "타요",
-      "앉아요",
+      "녹아요",
+      "쌓여요",
       "나가요"
     ],
     "tenseErrors": [
@@ -6379,8 +6432,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "나갔어요",
-      "내렸어요",
-      "앉았어요"
+      "전화했어요",
+      "있었어요"
     ],
     "tenseErrors": [
       "들어와요"
@@ -6415,7 +6468,7 @@
     ],
     "distractors": [
       "나가세요",
-      "내리세요",
+      "들어가세요",
       "앉으세요"
     ],
     "tenseErrors": [
@@ -6447,7 +6500,7 @@
     "distractors": [
       "나갈",
       "내릴",
-      "앉을"
+      "잘"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -6512,9 +6565,9 @@
     "expectedAnswer": "보냈어요",
     "acceptedAnswers": [],
     "distractors": [
-      "받았어요",
-      "만들었어요",
-      "읽었어요"
+      "쉬었어요",
+      "놀았어요",
+      "잤어요"
     ],
     "tenseErrors": [
       "보내요"
@@ -6548,8 +6601,8 @@
     ],
     "distractors": [
       "받아 주세요",
-      "읽어 주세요",
-      "써 주세요"
+      "보여 주세요",
+      "가져다 주세요"
     ],
     "tenseErrors": [
       "보냈어요"
@@ -6675,7 +6728,7 @@
     ],
     "distractors": [
       "달라요",
-      "많아요",
+      "커요",
       "작아요"
     ],
     "tenseErrors": [
@@ -6739,14 +6792,16 @@
     "acceptedAnswers": [],
     "distractors": [
       "다른",
-      "많은",
-      "작은"
+      "좋은",
+      "나쁜"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
       "같는"
     ],
-    "synonymAnswers": [],
+    "synonymAnswers": [
+      "비슷한"
+    ],
     "hintData": {
       "meaning": "to be the same (adjective)"
     },
@@ -6770,7 +6825,7 @@
     ],
     "distractors": [
       "적어요",
-      "높아요",
+      "없어요",
       "좋아요"
     ],
     "tenseErrors": [
@@ -6802,7 +6857,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "적었어요",
-      "높았어요",
+      "없었어요",
       "좋았어요"
     ],
     "tenseErrors": [
@@ -6833,7 +6888,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "적은",
-      "높은",
+      "젊은",
       "좋은"
     ],
     "tenseErrors": [],
@@ -6865,8 +6920,8 @@
     ],
     "distractors": [
       "나빠요",
-      "많아요",
-      "높아요"
+      "추워요",
+      "더워요"
     ],
     "tenseErrors": [
       "좋았어요"
@@ -6897,8 +6952,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "나빠요",
-      "많아요",
-      "높아요"
+      "바빠요",
+      "싫어요"
     ],
     "tenseErrors": [
       "좋았어요"
@@ -6928,8 +6983,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "나빴어요",
-      "많았어요",
-      "높았어요"
+      "슬펐어요",
+      "이상했어요"
     ],
     "tenseErrors": [
       "좋아요"
@@ -6961,8 +7016,8 @@
     ],
     "distractors": [
       "같아요",
-      "많아요",
-      "빨라요"
+      "좋아요",
+      "비슷해요"
     ],
     "tenseErrors": [
       "달랐어요"
@@ -6994,7 +7049,7 @@
     "distractors": [
       "같아요",
       "많아요",
-      "빨라요"
+      "예뻐요"
     ],
     "tenseErrors": [
       "달랐어요"
@@ -7025,7 +7080,7 @@
     "distractors": [
       "같은",
       "많은",
-      "빠른"
+      "좋은"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7055,8 +7110,8 @@
     ],
     "distractors": [
       "쉬워요",
-      "무거워요",
-      "가벼워요"
+      "재미있어요",
+      "이상해요"
     ],
     "tenseErrors": [
       "어려웠어요"
@@ -7086,8 +7141,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "쉬웠어요",
-      "무거웠어요",
-      "가벼웠어요"
+      "길었어요",
+      "짧았어요"
     ],
     "tenseErrors": [
       "어려워요"
@@ -7117,8 +7172,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "쉬워서",
-      "무거워서",
-      "가벼워서"
+      "길어서",
+      "이상해서"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7148,8 +7203,8 @@
     ],
     "distractors": [
       "어려워요",
-      "무거워요",
-      "추워요"
+      "좋아요",
+      "재미있어요"
     ],
     "tenseErrors": [
       "쉬웠어요"
@@ -7179,8 +7234,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "어려워요",
-      "무거워요",
-      "추워요"
+      "재미있어요",
+      "무서워요"
     ],
     "tenseErrors": [
       "쉬웠어요"
@@ -7210,8 +7265,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "어렵게",
-      "무겁게",
-      "춥게"
+      "자세하게",
+      "재미있게"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7241,8 +7296,8 @@
     ],
     "distractors": [
       "커요",
-      "높아요",
-      "많아요"
+      "길어요",
+      "짧아요"
     ],
     "tenseErrors": [
       "작았어요"
@@ -7272,8 +7327,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "크지만",
-      "높지만",
-      "많지만"
+      "비싸지만",
+      "오래됐지만"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7301,8 +7356,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "큰",
-      "높은",
-      "많은"
+      "아름다운",
+      "조용한"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7332,7 +7387,7 @@
     ],
     "distractors": [
       "낮아요",
-      "많아요",
+      "유명해요",
       "작아요"
     ],
     "tenseErrors": [
@@ -7398,7 +7453,7 @@
     "distractors": [
       "낮은",
       "많은",
-      "작은"
+      "나쁜"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7429,8 +7484,8 @@
       "아름답습니다"
     ],
     "distractors": [
-      "무거워요",
-      "어려워요",
+      "깨끗해요",
+      "차가워요",
       "가까워요"
     ],
     "tenseErrors": [
@@ -7462,9 +7517,9 @@
     "expectedAnswer": "아름다웠어요",
     "acceptedAnswers": [],
     "distractors": [
-      "무거웠어요",
+      "슬펐어요",
       "어려웠어요",
-      "가까웠어요"
+      "시끄러웠어요"
     ],
     "tenseErrors": [
       "아름다워요"
@@ -7496,8 +7551,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "무거운",
-      "어려운",
-      "가까운"
+      "큰",
+      "특별한"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7529,8 +7584,8 @@
     ],
     "distractors": [
       "쉬워요",
-      "작아요",
-      "많아요"
+      "바빠요",
+      "배고파요"
     ],
     "tenseErrors": [
       "힘들었어요"
@@ -7563,8 +7618,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "쉬워요",
-      "작아요",
-      "많아요"
+      "바빠요",
+      "무거워요"
     ],
     "tenseErrors": [
       "힘들었어요"
@@ -7596,8 +7651,8 @@
     ],
     "distractors": [
       "쉬웠지만",
-      "작았지만",
-      "많았지만"
+      "무서웠지만",
+      "멀었지만"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7627,8 +7682,8 @@
     ],
     "distractors": [
       "고파요",
-      "바빠요",
-      "예뻐요"
+      "불러요",
+      "나와요"
     ],
     "tenseErrors": [
       "아팠어요"
@@ -7661,8 +7716,8 @@
     ],
     "distractors": [
       "바빠요",
-      "예뻐요",
-      "고파요"
+      "가요",
+      "힘들어요"
     ],
     "tenseErrors": [
       "아팠어요"
@@ -7692,8 +7747,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "바빠서",
-      "예뻐서",
-      "고파서"
+      "늦어서",
+      "피곤해서"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7723,7 +7778,7 @@
     ],
     "distractors": [
       "느려요",
-      "달라요",
+      "싸요",
       "많아요"
     ],
     "tenseErrors": [
@@ -7757,7 +7812,7 @@
     ],
     "distractors": [
       "느려요",
-      "달라요",
+      "없어요",
       "많아요"
     ],
     "tenseErrors": [
@@ -7788,8 +7843,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "느리게",
-      "다르게",
-      "많게"
+      "힘들게",
+      "재미있게"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -7847,15 +7902,15 @@
     "senseId": "neolda-1",
     "type": "dialogue",
     "koreanText": "가: 이 공원 정말 {{blank}}.\n나: 네, 한 바퀴 도는 데 한 시간 걸려요.",
-    "englishText": "A: This park is really big.\nB: Yes, it takes an hour to walk around it.",
-    "targetHighlight": "big",
+    "englishText": "A: This park is really spacious.\nB: Yes, it takes an hour to walk around it.",
+    "targetHighlight": "spacious",
     "expectedAnswer": "넓네요",
     "acceptedAnswers": [
       "넓어요"
     ],
     "distractors": [
       "좁네요",
-      "높네요",
+      "예쁘네요",
       "작네요"
     ],
     "tenseErrors": [
@@ -7888,7 +7943,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "좁아요",
-      "높아요",
+      "따뜻해요",
       "작아요"
     ],
     "tenseErrors": [
@@ -7953,7 +8008,7 @@
     "distractors": [
       "멀어요",
       "넓어요",
-      "높아요"
+      "복잡해요"
     ],
     "tenseErrors": [
       "가까웠어요"
@@ -7984,7 +8039,7 @@
     "distractors": [
       "먼",
       "넓은",
-      "높은"
+      "좋은"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -8011,9 +8066,9 @@
     "expectedAnswer": "또",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "조금",
       "더",
-      "왜"
+      "많이"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8040,9 +8095,9 @@
     "expectedAnswer": "또",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
-      "더",
-      "왜"
+      "꼭",
+      "같이",
+      "일찍"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8069,9 +8124,9 @@
     "expectedAnswer": "또",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "같이",
       "더",
-      "왜"
+      "많이"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8098,8 +8153,8 @@
     "expectedAnswer": "더",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
-      "왜",
+      "빨리",
+      "많이",
       "꼭"
     ],
     "tenseErrors": [],
@@ -8125,9 +8180,9 @@
     "expectedAnswer": "더",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
-      "왜",
-      "꼭"
+      "늦게",
+      "빨리",
+      "천천히"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8152,9 +8207,9 @@
     "expectedAnswer": "더",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
-      "왜",
-      "꼭"
+      "덜",
+      "안",
+      "너무"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8180,7 +8235,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "더",
-      "왜",
+      "자주",
       "좀"
     ],
     "tenseErrors": [],
@@ -8207,7 +8262,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "더",
-      "왜",
+      "일찍",
       "또"
     ],
     "tenseErrors": [],
@@ -8233,8 +8288,8 @@
     "expectedAnswer": "잘",
     "acceptedAnswers": [],
     "distractors": [
-      "더",
-      "왜",
+      "전혀",
+      "아직",
       "또"
     ],
     "tenseErrors": [],
@@ -8261,8 +8316,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "잘",
-      "왜",
-      "많이"
+      "크게",
+      "천천히"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8291,7 +8346,7 @@
     "acceptedAnswers": [],
     "distractors": [
       "잘",
-      "왜",
+      "열심히",
       "많이"
     ],
     "tenseErrors": [],
@@ -8320,8 +8375,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "잘",
-      "왜",
-      "많이"
+      "천천히",
+      "같이"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8346,9 +8401,9 @@
     "expectedAnswer": "좀",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "빨리",
       "더",
-      "왜"
+      "다"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8375,9 +8430,9 @@
       "조금"
     ],
     "distractors": [
-      "잘",
-      "왜",
-      "또"
+      "너무",
+      "아주",
+      "더"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8402,8 +8457,8 @@
     "expectedAnswer": "좀",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
-      "왜",
+      "빨리",
+      "같이",
       "또"
     ],
     "tenseErrors": [],
@@ -8429,9 +8484,9 @@
     "expectedAnswer": "함께",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "일찍",
       "또",
-      "왜"
+      "맛있게"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8458,9 +8513,9 @@
     "expectedAnswer": "함께",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "혼자",
       "또",
-      "왜"
+      "일찍"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8487,9 +8542,9 @@
     "expectedAnswer": "함께",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "자주",
       "또",
-      "왜"
+      "매일"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8516,9 +8571,9 @@
     "expectedAnswer": "많이",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "또",
       "좀",
-      "다시"
+      "갑자기"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -8547,7 +8602,7 @@
     "distractors": [
       "잘",
       "좀",
-      "다시"
+      "천천히"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -8575,8 +8630,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "좀",
-      "다시",
-      "왜"
+      "벌써",
+      "빨리"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -8603,9 +8658,9 @@
     "expectedAnswer": "바로",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "일찍",
       "또",
-      "왜"
+      "혼자"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8632,9 +8687,9 @@
     "expectedAnswer": "바로",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
-      "또",
-      "왜"
+      "아마",
+      "아직",
+      "저기"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8659,9 +8714,9 @@
     "expectedAnswer": "바로",
     "acceptedAnswers": [],
     "distractors": [
-      "잘",
+      "언제든지",
       "또",
-      "왜"
+      "꼭"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8689,8 +8744,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "또",
-      "더",
-      "잘"
+      "오늘",
+      "정말"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8716,8 +8771,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "또",
-      "더",
-      "잘"
+      "지금",
+      "많이"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8743,8 +8798,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "또",
-      "더",
-      "잘"
+      "정말",
+      "많이"
     ],
     "tenseErrors": [],
     "inflectionErrors": [],
@@ -8770,8 +8825,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "또",
-      "왜",
-      "잘"
+      "그리고",
+      "그래서"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -8799,8 +8854,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "또",
-      "왜",
-      "잘"
+      "그런데",
+      "그리고"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
@@ -8828,8 +8883,8 @@
     "acceptedAnswers": [],
     "distractors": [
       "또",
-      "왜",
-      "잘"
+      "갑자기",
+      "계속"
     ],
     "tenseErrors": [],
     "inflectionErrors": [
