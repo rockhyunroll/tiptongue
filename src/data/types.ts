@@ -195,6 +195,27 @@ export interface DailyUsage {
   goalMetAt: number | null;
 }
 
+/**
+ * A level check (docs/12 4). Kept apart from study: it never writes usage, word states, logs, sessions,
+ * ratings, cues or rewards, so its questions do not count as shown, charged or studied.
+ */
+export interface Diagnosis {
+  diagnosisId: string;
+  /** 'sample': development check on unreviewed sample content, never recommends a level. */
+  mode: 'sample' | 'real';
+  startedAt: number;
+  finishedAt: number | null;
+  status: 'active' | 'finished' | 'abandoned';
+  /** The question on screen, kept so a reload shows the same one. */
+  pending: string | null;
+  items: { questionId: string; wordId: string; level: Level; choice: string | null; correct: boolean; at: number }[];
+  /** Questions this check asked that an earlier check had asked too (docs/02: exposure limit recorded). */
+  seenBefore: number;
+  result: Level | null;
+  /** The level the learner chose to apply after this check, if any. */
+  appliedLevel: Level | null;
+}
+
 export interface Favorite {
   wordId: string;
   savedAt: number;

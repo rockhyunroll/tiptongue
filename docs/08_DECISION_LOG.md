@@ -389,3 +389,24 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 영향을 받는 문서 및 코드: 02, 07, 11, src/data/{study,types}.ts, src/domain/learning/rating.ts, src/features/study/Study.tsx
 확인자: 사용자 (수정 지시), 구현은 미검토
 테스트 증거: tests/unit/legacy-sessions.test.ts(R-31), fsrs-study.test.ts(R-29, R-30), rating.test.ts(R-29), tests/e2e/regressions.spec.ts(R-29 화면). 수정 전 실패·수정 후 통과 확인 (docs/07). 실제 기기 미검증.
+
+날짜: 2026-12-03
+결정 ID: D-019
+상태: 합의, 구현 완료 (Phase 5, 2026-12-03. 사용자 검토 대기)
+결정 내용: Phase 5 온보딩 방향 (사용자 결정). 상세는 docs/12.
+- 수준 진단: 기능부터 구현한다. 현재 샘플은 개발 확인용으로만 쓰고 수준 추천은 하지 않는다. 실제 사용자에게 제공하기 전에 진단 전용 문항을 만들고 검수한다. 그 전까지 실제 사용자용 빌드는 수준 직접 선택만 제공한다.
+- 진단 규칙(초기안): 5문항 × 3단계, 중급 시작. 단계 정답 4~5개 상승, 3개 유지, 0~2개 하락(경계에서는 유지).
+- 최종 추천 기준(구체안, docs/12 4장): 3단계를 모두 마친 진단만 추천. 3단계 정답 3개 이상이면 그 수준, 2개 이하면 한 단계 아래(최저 초급). 시험하지 않은 수준은 추천하지 않음. 적용은 사용자가 선택. 실제 결과를 보고 조정.
+- 즐겨찾기: 유료 → 무료 전환 시 삭제하지 않고 잠근다 (G10 해결).
+- 온보딩의 관심사·학습 목적 질문은 이번 MVP에서 제외.
+- 최종 추천 기준 구체안은 사용자 확인 후 구현 착수 (2026-12-03).
+- 보완 (2026-12-03, 구현 보고 조건부 수용 후): 개발용 샘플 진단은 단어 반복 없이 최대 10문항으로 끝내고, 추천·적용을 하지 않는다(저장소도 적용 거부). 15문항 엔진은 실제 모드로 구분해 합성 풀로 검증. 실제 사용자 모드에서는 모든 진입점에서 진단을 숨기거나 차단. 유료 기능에 로컬 시뮬레이션임을 표시. 저장 단어 학습의 수준 무관 제공은 사용자 수용.
+구현 중 기술 결정 (docs/12 10장):
+- 저장 단어 학습은 수준 설정과 무관하게 저장한 단어 전체가 대상. 순서는 추가 학습 혼합과 같음.
+- 기존 학습 기록이 있으면 onboardingDone이 false여도 설정 화면으로 보내지 않음. 판정만 하고 설정에 쓰지 않음.
+- 진단은 diagnoses 테이블과 설정(사용자가 수준을 고를 때)만 쓴다. 학습 테이블 7개는 읽기만 한다.
+- 학습 화면 입력 방식 버튼은 저장 중 비활성화 (저장 중 전환 클릭이 무시되던 경쟁 조건).
+- E2E는 setup 프로젝트가 실제 화면으로 기본값 설정을 마친 브라우저 상태에서 시작 (기존 테스트 파일·기대값 불변).
+영향을 받는 문서 및 코드: 02, 06, 07, 12, src/data/{db,types,study,content,onboarding}.ts, src/domain/onboarding/diagnosis.ts, src/features/{onboarding,words}/*, src/features/{home/Home,profile/Settings,study/Study}.tsx, src/features/app-study.ts, src/App.tsx, content/sample/trial.json, playwright.config.ts, .gitignore
+확인자: 사용자 (방향, 초기안, 추천 기준), 구현은 미검토
+테스트 증거: tests/unit/onboarding.test.ts, tests/e2e/onboarding.spec.ts, words.spec.ts, onboarded.setup.ts (docs/07). 실제 기기 미검증.

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { Button, SampleNotice } from '../../components/ui';
 import type { StartResult } from '../../data/study';
 import { FREE_DAILY_WORDS, localDate } from '../../domain/learning/usage';
-import { study } from '../app-study';
+import { onboarding, study } from '../app-study';
 
 type Overview = Awaited<ReturnType<typeof study.overview>>;
 
@@ -11,14 +11,20 @@ const REASONS = {
   goalDone: 'Today’s goal is done. Use extra study for more.',
   limit: 'You have used today’s 5 free words.',
   nothing: 'There are no words available for this right now.',
+  locked: 'Studying saved words is a paid feature.',
 };
 
 export function Home() {
   const [data, setData] = useState<Overview | null>(null);
   const [notice, setNotice] = useState('');
-  const [type, setType] = useState<'extraAuto' | 'extraReview'>('extraAuto');
+  const [type, setType] = useState<'extraAuto' | 'extraReview' | 'favorites'>('extraAuto');
   const [count, setCount] = useState(3);
   const navigate = useNavigate();
+
+  // A first visit with nothing studied yet goes through setup first (docs/12 3).
+  useEffect(() => {
+    onboarding.firstRun().then((first) => first && navigate('/welcome', { replace: true }), console.error);
+  }, [navigate]);
 
   // Re-read when the app comes back to the front and when the local date turns over.
   useEffect(() => {
@@ -101,6 +107,7 @@ export function Home() {
               <select className="border" value={type} onChange={(e) => setType(e.target.value as typeof type)}>
                 <option value="extraAuto">Mixed</option>
                 <option value="extraReview">Review only</option>
+                {settings.plan === 'paid' && <option value="favorites">Saved words (simulated paid plan)</option>}
               </select>
             </label>
             <label className="block">
@@ -116,6 +123,11 @@ export function Home() {
         </>
       )}
       {notice && <p role="status">{notice}</p>}
+      {onboarding.available && (
+        <Link to="/welcome/check" className="block underline">
+          Level check (not a TOPIK grade)
+        </Link>
+      )}
       <p className="text-sm text-slate-600">
         The stair world is not built yet.
       </p>

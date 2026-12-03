@@ -349,7 +349,7 @@ function Study({ sessionId }: { sessionId: string }) {
           )}
           <div role="group" aria-label="Input method" className="grid grid-cols-4 gap-1">
             {MODES.map(([mode, label]) => (
-              <Button key={mode} aria-pressed={item.inputMode === mode} primary={item.inputMode === mode} onClick={() => setMode(mode)}>
+              <Button key={mode} disabled={busy} aria-pressed={item.inputMode === mode} primary={item.inputMode === mode} onClick={() => setMode(mode)}>
                 {label}
               </Button>
             ))}

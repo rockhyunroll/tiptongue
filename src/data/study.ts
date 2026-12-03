@@ -28,7 +28,7 @@ export const defaultSettings = (): UserSettings => ({
 
 export type Draft = Partial<Pick<ItemState, 'input' | 'tiles' | 'hints' | 'inputMode' | 'modesUsed' | 'switches'>>;
 
-export type StartResult = { session: Session } | { reason: 'goalDone' | 'limit' | 'nothing' };
+export type StartResult = { session: Session } | { reason: 'goalDone' | 'limit' | 'nothing' | 'locked' };
 
 /** Every method that changes progress runs in one transaction: all of it is saved, or none. */
 export function createStudy(db: KorvocaDb, content: Content, now: () => Date = () => new Date()) {
@@ -291,15 +291,41 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
       return review ? { review, dueAt: (await db.wordStates.get(wordId))?.dueAt ?? null } : null;
     },
 
+    /** Everything the word list shows about the learner: study state, shown words and saved words. */
+    async library() {
+      return {
+        settings: await settings(),
+        states: new Map((await db.wordStates.toArray()).map((w) => [w.wordId, w])),
+        shown: new Set((await db.dailyUsage.toArray()).flatMap((u) => u.countedWordIds)),
+        saved: new Set((await db.favorites.toArray()).map((f) => f.wordId)),
+      };
+    },
+
+    /** Saves or unsaves a word. Paid only, checked here and not just in the UI (docs/01). Returns whether it is saved. */
+    toggleFavorite(wordId: string): Promise<boolean> {
+      return db.transaction('rw', db.settings, db.favorites, async () => {
+        if ((await settings()).plan !== 'paid') throw new Error('Saving words is a paid feature');
+        if (await db.favorites.get(wordId)) {
+          await db.favorites.delete(wordId);
+          return false;
+        }
+        await db.favorites.add({ wordId, savedAt: now().getTime() });
+        return true;
+      });
+    },
+
     /** At most one unfinished session per date; asking again returns it. */
-    async start(type: 'daily' | 'extraAuto' | 'extraReview', count = 0): Promise<StartResult> {
+    async start(type: 'daily' | 'extraAuto' | 'extraReview' | 'favorites', count = 0): Promise<StartResult> {
       const s = await settings();
       const fsrs = await scheduler;
-      return db.transaction('rw', db.sessions, db.dailyUsage, db.wordStates, async (): Promise<StartResult> => {
+      return db.transaction('rw', [db.sessions, db.dailyUsage, db.wordStates, db.favorites], async (): Promise<StartResult> => {
         const date = localDate(now());
         const active = await repo.getActiveSessions();
         const open = active.find((x) => x.learningDate === date);
         if (open) return { session: open };
+        // Saved words stay stored on the free plan, but only paid study uses them (G10, D-019).
+        if (type === 'favorites' && s.plan !== 'paid') return { reason: 'locked' };
+        const saved = new Set((await db.favorites.toArray()).map((f) => f.wordId));
 
         const usage = await usageOf(date, s.dailyGoal);
         const wanted = type === 'daily' ? s.dailyGoal - usage.completedWordIds.length : count;
@@ -311,10 +337,12 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         const wordIds = selectWords({
           type,
           wanted,
-          vocabulary: content.vocabulary,
+          // Saved-word study: the mixed extra-study order, limited to saved words (docs/12 6).
+          vocabulary: type === 'favorites' ? content.vocabulary.filter((v) => saved.has(v.wordId)) : content.vocabulary,
           ...pool(states, await db.dailyUsage.toArray(), date, fsrs),
           excluded: new Set([...active.flatMap((x) => x.wordIds), ...(type === 'daily' ? usage.completedWordIds : [])]),
-          level: s.level,
+          // A word the learner saved on purpose is studied whatever its level.
+          level: type === 'favorites' ? 'advanced' : s.level,
           plan: s.plan,
           counted: usage.countedWordIds,
         });

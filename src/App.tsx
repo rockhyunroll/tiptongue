@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { Home } from './features/home/Home';
 import { Settings } from './features/profile/Settings';
+import { ChooseLevel, DailyGoal, InputTrial, LevelCheck, Welcome } from './features/onboarding/Onboarding';
 import { StudyPage } from './features/study/Study';
+import { SavedWords, WordDetail, Words } from './features/words/Words';
 
 const tabs = [
   { path: '/', label: 'Home' },
@@ -21,14 +23,20 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-const screens: Record<string, ReactNode> = { '/': <Home />, '/profile': <Settings /> };
+const screens: Record<string, ReactNode> = { '/': <Home />, '/words': <Words />, '/profile': <Settings /> };
 
 export function App() {
-  // No bottom menu while studying.
-  if (useLocation().pathname.startsWith('/study/')) {
+  // No bottom menu while studying or during setup.
+  const path = useLocation().pathname;
+  if (path.startsWith('/study/') || path.startsWith('/welcome')) {
     return (
       <Routes>
         <Route path="/study/:sessionId" element={<StudyPage />} />
+        <Route path="/welcome" element={<Welcome />} />
+        <Route path="/welcome/level" element={<ChooseLevel />} />
+        <Route path="/welcome/check" element={<LevelCheck />} />
+        <Route path="/welcome/input" element={<InputTrial />} />
+        <Route path="/welcome/goal" element={<DailyGoal />} />
       </Routes>
     );
   }
@@ -39,6 +47,8 @@ export function App() {
           {tabs.map((t) => (
             <Route key={t.path} path={t.path} element={screens[t.path] ?? <Placeholder title={t.label} />} />
           ))}
+          <Route path="/words/saved" element={<SavedWords />} />
+          <Route path="/words/:wordId" element={<WordDetail />} />
           <Route path="*" element={<Placeholder title="Not found" />} />
         </Routes>
       </main>
@@ -47,7 +57,7 @@ export function App() {
           <NavLink
             key={t.path}
             to={t.path}
-            end
+            end={t.path === '/'}
             className={({ isActive }) => `py-3 text-center text-sm ${isActive ? 'font-bold underline' : ''}`}
           >
             {t.label}

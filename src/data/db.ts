@@ -3,6 +3,7 @@ import type {
   Achievement,
   CueCarry,
   DailyUsage,
+  Diagnosis,
   Favorite,
   FsrsReview,
   InputMode,
@@ -19,6 +20,7 @@ import type {
 export type KorvocaDb = Dexie & {
   fsrsReviews: EntityTable<FsrsReview, 'id'>;
   cueCarries: EntityTable<CueCarry, 'cueId'>;
+  diagnoses: EntityTable<Diagnosis, 'diagnosisId'>;
   settings: EntityTable<UserSettings, 'id'>;
   wordStates: EntityTable<WordState, 'wordId'>;
   reviewLogs: EntityTable<ReviewLog, 'eventId'>;
@@ -76,6 +78,8 @@ export function createDb(name = 'korvoca'): KorvocaDb {
         ),
       );
     });
+  // 4: level checks (Phase 5, docs/12 2). A new table only; nothing existing is touched.
+  db.version(4).stores({ diagnoses: 'diagnosisId, status' });
   return db;
 }
 
