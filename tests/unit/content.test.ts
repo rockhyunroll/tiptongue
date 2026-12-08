@@ -1,8 +1,12 @@
 import { expect, test } from 'vitest';
 import questions from '../../content/sample/questions.json';
 import vocabulary from '../../content/sample/vocabulary.json';
+import advancedQ from '../../content/draft/advanced/questions.json';
+import advancedV from '../../content/draft/advanced/vocabulary.json';
 import beginnerQ from '../../content/draft/beginner/questions.json';
 import beginnerV from '../../content/draft/beginner/vocabulary.json';
+import intermediateQ from '../../content/draft/intermediate/questions.json';
+import intermediateV from '../../content/draft/intermediate/vocabulary.json';
 import { validateContent } from '../../src/domain/content/validate';
 
 const copy = () => structuredClone(questions);
@@ -36,6 +40,22 @@ test('beginner draft passes validation: 100 words, 300 sentences, all drafts wit
   expect(beginnerQ).toHaveLength(300);
   expect(beginnerV.every((v) => v.level === 'beginner' && v.sourceRefs.some((r) => r.startsWith('nikl-2017')))).toBe(true);
   expect(new Set(beginnerV.map((v) => v.lemma)).size).toBe(100);
+});
+
+test('intermediate draft passes validation: 100 words, 300 sentences, all drafts with a source', () => {
+  expect(validateContent(intermediateV, intermediateQ, 'draft')).toEqual([]);
+  expect(intermediateV).toHaveLength(100);
+  expect(intermediateQ).toHaveLength(300);
+  expect(intermediateV.every((v) => v.level === 'intermediate' && v.sourceRefs.some((r) => r.startsWith('nikl-2017')))).toBe(true);
+  expect(new Set(intermediateV.map((v) => v.lemma)).size).toBe(100);
+});
+
+test('advanced draft passes validation: 100 words, 300 sentences, all drafts with a source', () => {
+  expect(validateContent(advancedV, advancedQ, 'draft')).toEqual([]);
+  expect(advancedV).toHaveLength(100);
+  expect(advancedQ).toHaveLength(300);
+  expect(advancedV.every((v) => v.level === 'advanced' && v.sourceRefs.some((r) => r.startsWith('nikl-2017')))).toBe(true);
+  expect(new Set(advancedV.map((v) => v.lemma)).size).toBe(100);
 });
 
 test('particle check: a noun card that cannot take the particle fails; a verb stem before 는 is not checked', () => {

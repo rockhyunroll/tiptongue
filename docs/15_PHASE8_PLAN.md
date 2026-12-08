@@ -126,3 +126,35 @@
 - 영어와도 맞는 카드 정리 (D-027 3항): mom-1 기분·속→유의어(카드 얼굴·밥맛), mom-2 기분→유의어(카드 마음), eumsik-1 맛→유의어(카드 반찬), sul-2 영어를 "have a drink of alcohol"로.
 - npm test 252 passed (2026-12-04).
 - **남은 것:** 사용자 최종 확인(초안 상태 유지, 원어민 검수 아님), 그 뒤 중급.
+
+### 야간 작업 (2026-12-04 밤~, 사용자 승인 /loop)
+
+재시작 기준: 아래 마지막 항목의 "다음"부터 이어서 한다.
+
+- 02:15 0단계 완료. npm test 252 passed, npx tsc --noEmit 통과 → 커밋 `10e53f8`(초급 오답 카드 재검수·보류 정리), `c666f43`(D-028). Home.tsx는 따옴표 형식까지 바뀐 상태 그대로 커밋함(편집기 서식 변경으로 보임).
+- 02:30 중급 1묶음(1~20, 명사 시대~형태) `content/draft/intermediate.txt`. `tests/unit/content.test.ts`에 중급 검사 먼저 추가(검증·출처·표제어 중복만, 100단어·300문항 개수 검사는 다 쓴 뒤 추가) — 묶음마다 npm test가 중급을 실제로 검사하게 하려고. 명령: node scripts/build-draft.mjs intermediate (20 words, 60 questions), npm test → 1 failed(sageon-2 카드 행사가 조사 '이'와 안 맞음) → 공연으로 고침 → 253 passed. 다음: 중급 2묶음(21~40).
+- 02:45 중급 2묶음(21~40, 정보~회장) 추가. 명령: node scripts/build-draft.mjs intermediate (40 words, 120 questions), npm test → 253 passed. 다음: 중급 3묶음(41~60, 공간~담다).
+- 03:05 중급 3묶음(41~60, 공간~담다) 추가. 부모-2는 높임 '부모님이 찬성하셨어요'가 자연스러워 대표 정답을 부모님으로 둠. 명령: node scripts/build-draft.mjs intermediate (60 words, 180 questions), npm test → 253 passed. 다음: 중급 4묶음(61~80, 들어서다~곱다).
+- 03:25 중급 4묶음(61~80, 들어서다~곱다) 추가. 명령: node scripts/build-draft.mjs intermediate (80 words, 240 questions), npm test → 253 passed. 다음: 중급 5묶음(81~100, 희다~꽤), 그 뒤 review-sheet와 개수 검사.
+- 03:50 중급 5묶음(81~100, 희다~꽤) 추가 → 중급 초안 100단어·300문항 완료. 다시 읽고 고친 것: 꽤 카드 중 문법상 바로 걸러지는 것(별로·전혀·아직·방금)을 더·너무·벌써 등으로, 다른 단어인 하얘요·까맣게·바르게를 허용 답안에서 유의어로 옮김, 충분히-2 영어 definitely→easily. 표제어 100개가 selected-words.json 중급과 일치, 모든 단어에 대화 1개 이상, 품사 50·25·15·10 확인. 명령: node scripts/build-draft.mjs intermediate (100 words, 300 questions), npm run review-sheet -- draft/intermediate (`content/draft/intermediate/REVIEW.md`), content.test.ts 중급 검사에 100단어·300문항 개수 추가, npm test → 253 passed, npx tsc --noEmit 통과. 다음: 고급 1묶음(1~20, 조직~통제). content/draft/advanced.txt.
+- 04:10 고급 1묶음(1~20, 조직~통제) `content/draft/advanced.txt`. 중급과 같이 content.test.ts에 고급 검사 먼저 추가(개수 검사는 다 쓴 뒤). 쓰는 중 고친 것: 태아-1 카드 '위'(에게와 안 맞음)→남편, 통제-1 '통제이' 조사 오류라 문장 재작성. 명령: node scripts/build-draft.mjs advanced (20 words, 60 questions), npm test → 254 passed. 다음: 고급 2묶음(21~40, 소속~실태).
+- 04:30 고급 2묶음(21~40, 소속~실태) 추가. 후기는 동형이의어(후기 '감상 글')를 피해 '뒤 시기' 뜻으로만 씀. 명령: node scripts/build-draft.mjs advanced (40 words, 120 questions), npm test → 1 failed(segyegwan-3 카드 말투가 조사 '이'와 안 맞음) → 습관으로 고침 → 254 passed. 다음: 고급 3묶음(41~60, 저고리~굳히다).
+- 05:00 고급 3묶음(41~60, 저고리~굳히다) 추가. npm test → 1 failed(조사 불일치 9건: jeogori-3, hyeongbu-1·2, nachimban-1·2, gwangjang-3, hakbeon-3) → 카드 교체. 검사기가 보지 않는 조사(으로/로, 이에요/예요, 이세요, 이었/였, 이라서/라서)를 임시 스크립트(scratchpad, 저장소 밖)로 세 수준 모두 훑음: 초급 0건, 중급 6건(yeongu-1, sangtae-3, pyojeong-3, daepyo-1), 고급 26건 → 모두 카드 교체 또는 문장 재작성(sangtae-3 문장 새로 씀, hakbeon-2 대화 속 두 번째 빈칸 제거, charim-3 '잠옷 차림 그대로'). 다시 훑어 0건. 중급 REVIEW.md 다시 생성. 명령: node scripts/build-draft.mjs intermediate/advanced (중급 100·300, 고급 60·180), npm test → 254 passed. 다음: 고급 4묶음(61~80, 속삭이다~잦다).
+- 05:30 고급 4묶음(61~80, 속삭이다~잦다) 추가. 쓰면서 고친 것: 되돌아보다 wordId 오타, 섬기다-1 허용 칸에 잘못 들어간 '모셨어요?' 제거(유의어에만 둠), 불과하다-3이 부사 '불과'를 정답으로 써서 형용사 '불과한' 문장으로 다시 씀. 명령: node scripts/build-draft.mjs advanced (80 words, 240 questions), 임시 조사 검사 0건, npm test → 254 passed. 다음: 고급 5묶음(81~100, 선명하다~모조리), 그 뒤 review-sheet와 개수 검사.
+- 06:00 고급 5묶음(81~100, 선명하다~모조리) 추가 → 고급 초안 100단어·300문항 완료. 쓰면서 고친 것: 으레-1 허용 칸 '의례'(비표준 표기)를 활용 오류로, 여전하다-3이 부사 '여전히'를 정답으로 써서 형용사 문장으로 재작성, 이어서-3 문장에 '이어'가 들어가 답이 보여 재작성, 소홀히 wordId 로마자 soholhi. 표제어 100개가 selected-words.json 고급과 일치, 모든 단어에 대화 1개 이상, 품사 50·25·15·10 확인. 명령: node scripts/build-draft.mjs advanced (100 words, 300 questions), 임시 조사 검사 0건, npm run review-sheet -- draft/advanced, content.test.ts 고급 검사에 개수 추가, npm test → 254 passed, npx tsc --noEmit 통과. 다음: 3단계 자체 검수(중급 300문항부터 기준에 맞춰 다시 읽기 → content/draft/intermediate/SELF-REVIEW.md).
+- 06:30 중급 자체 검수 완료. 300문항 다시 읽고 7문항 고침(sangtae-3 영어와도 맞는 카드 처지→유의어, pyohyeon-1 고정관념 문장 재작성, 약한 카드 4개, 영어 1개). 기록 `content/draft/intermediate/SELF-REVIEW.md`. 명령: node scripts/build-draft.mjs intermediate, npm run review-sheet -- draft/intermediate, 임시 조사 검사 0건, npm test → 254 passed. 다음: 고급 자체 검수(300문항) → content/draft/advanced/SELF-REVIEW.md.
+- 06:50 고급 자체 검수 완료. 300문항 다시 읽고 3문항 고침(jumureuda-1·hapil-2 영어와 뜻이 가까운 카드, bulgwahada-2 문법상 걸러지는 카드). 기록 `content/draft/advanced/SELF-REVIEW.md`. 명령: node scripts/build-draft.mjs advanced, npm run review-sheet -- draft/advanced, 임시 조사 검사 0건, npm test → 254 passed, npx tsc --noEmit 통과.
+
+#### 야간 작업 결과 (2026-12-04 밤, 끝)
+
+- 완료: 0단계 커밋 2개(`10e53f8`, `c666f43`). 중급 초안 100단어·300문항(3급), 고급 초안 100단어·300문항(5급). 둘 다 `reviewStatus: draft`, 출처 `nikl-2017-grade-list:<등급>:<표제어>`, 모든 단어 문장 2 + 대화 1, 품사 50·25·15·10, 표제어가 selected-words.json과 일치.
+- 새 파일: `content/draft/{intermediate,advanced}.txt`, `content/draft/{intermediate,advanced}/{vocabulary,questions}.json`, `REVIEW.md`, `SELF-REVIEW.md`. 바뀐 파일: `tests/unit/content.test.ts`(중급·고급 검사 2개 추가, 초급과 같은 방식), 이 문서.
+- 마지막 검증: npm test 254 passed (17 files), npx tsc --noEmit 통과. Playwright는 화면 코드를 바꾸지 않아 돌리지 않음.
+- 커밋하지 않음: 0단계 뒤의 변경은 모두 작업 트리에만 있음(사용자 승인 범위: 0단계 커밋 2개만).
+- content/draft/beginner.txt는 건드리지 않음. 앱에 연결된 콘텐츠는 그대로(초안은 앱에서 쓰지 않음).
+- 남은 위험: 자체 검수는 쓴 사람이 다시 읽은 것이라 같은 실수를 못 볼 수 있음. 원어민·별도 검수(D-027 방식) 필요. 카드가 번역으로만 구별되는 문항이 남아 있음(사용자 결정 A). 조사 검사기가 으로/로·이에요/예요를 보지 않음(아래 확인 필요).
+- 다음(사용자): 초급 최종 확인, 중급·고급 REVIEW.md 검수 방법 결정, 이번 변경 커밋 승인.
+
+#### 사용자 확인 필요
+
+- 조사 검사 확대 제안: validate.ts의 조사 검사가 을/를·은/는·이/가·과/와만 봄. 으로/로(ㄹ 예외), 이에요/예요 등도 넣으면 위 같은 실수를 자동으로 잡음. 코드 변경이라 이번 야간 작업에서는 하지 않음(초급 초안은 임시 검사로 0건 확인).

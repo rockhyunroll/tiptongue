@@ -1,0 +1,1900 @@
+[
+  {
+    "wordId": "sidae",
+    "lemma": "시대",
+    "senseId": "sidae-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "era",
+      "age",
+      "period"
+    ],
+    "romanization": "sidae",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:시대",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "daetongnyeong",
+    "lemma": "대통령",
+    "senseId": "daetongnyeong-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "president"
+    ],
+    "romanization": "daetongnyeong",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:대통령",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gukga",
+    "lemma": "국가",
+    "senseId": "gukga-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "nation",
+      "state",
+      "country"
+    ],
+    "romanization": "gukga",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:국가",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jiyeok",
+    "lemma": "지역",
+    "senseId": "jiyeok-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "region",
+      "area"
+    ],
+    "romanization": "jiyeok",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:지역",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gyeongje",
+    "lemma": "경제",
+    "senseId": "gyeongje-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "economy"
+    ],
+    "romanization": "gyeongje",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:경제",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jeongchi",
+    "lemma": "정치",
+    "senseId": "jeongchi-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "politics"
+    ],
+    "romanization": "jeongchi",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:정치",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gungmin",
+    "lemma": "국민",
+    "senseId": "gungmin-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "the people (of a nation)",
+      "citizens"
+    ],
+    "romanization": "gungmin",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:국민",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "yeongu",
+    "lemma": "연구",
+    "senseId": "yeongu-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "research",
+      "study"
+    ],
+    "romanization": "yeongu",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:연구",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "sageon",
+    "lemma": "사건",
+    "senseId": "sageon-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "incident",
+      "event",
+      "case"
+    ],
+    "romanization": "sageon",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:사건",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "sanghwang",
+    "lemma": "상황",
+    "senseId": "sanghwang-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "situation"
+    ],
+    "romanization": "sanghwang",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:상황",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "sangtae",
+    "lemma": "상태",
+    "senseId": "sangtae-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "condition",
+      "state"
+    ],
+    "romanization": "sangtae",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:상태",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "munhak",
+    "lemma": "문학",
+    "senseId": "munhak-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "literature"
+    ],
+    "romanization": "munhak",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:문학",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gieop",
+    "lemma": "기업",
+    "senseId": "gieop-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "company",
+      "corporation",
+      "business"
+    ],
+    "romanization": "gieop",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:기업",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "byeonhwa",
+    "lemma": "변화",
+    "senseId": "byeonhwa-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "change"
+    ],
+    "romanization": "byeonhwa",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:변화",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hwaldong",
+    "lemma": "활동",
+    "senseId": "hwaldong-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "activity"
+    ],
+    "romanization": "hwaldong",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:활동",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jeongsin",
+    "lemma": "정신",
+    "senseId": "jeongsin-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "mind",
+      "spirit"
+    ],
+    "romanization": "jeongsin",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:정신",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gwahak",
+    "lemma": "과학",
+    "senseId": "gwahak-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "science"
+    ],
+    "romanization": "gwahak",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:과학",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "saneop",
+    "lemma": "산업",
+    "senseId": "saneop-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "industry"
+    ],
+    "romanization": "saneop",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:산업",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "pyojeong",
+    "lemma": "표정",
+    "senseId": "pyojeong-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "facial expression",
+      "look"
+    ],
+    "romanization": "pyojeong",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:표정",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hyeongtae",
+    "lemma": "형태",
+    "senseId": "hyeongtae-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "form",
+      "shape"
+    ],
+    "romanization": "hyeongtae",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:형태",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jeongbo",
+    "lemma": "정보",
+    "senseId": "jeongbo-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "information"
+    ],
+    "romanization": "jeongbo",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:정보",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "yeokhal",
+    "lemma": "역할",
+    "senseId": "yeokhal-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "role",
+      "part"
+    ],
+    "romanization": "yeokhal",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:역할",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "bangsik",
+    "lemma": "방식",
+    "senseId": "bangsik-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "way",
+      "method",
+      "manner"
+    ],
+    "romanization": "bangsik",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:방식",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "yeonghyang",
+    "lemma": "영향",
+    "senseId": "yeonghyang-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "influence",
+      "effect"
+    ],
+    "romanization": "yeonghyang",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:영향",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jogeon",
+    "lemma": "조건",
+    "senseId": "jogeon-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "condition",
+      "terms"
+    ],
+    "romanization": "jogeon",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:조건",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "daepyo",
+    "lemma": "대표",
+    "senseId": "daepyo-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "representative",
+      "head"
+    ],
+    "romanization": "daepyo",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:대표",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "danche",
+    "lemma": "단체",
+    "senseId": "danche-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "group",
+      "organization"
+    ],
+    "romanization": "danche",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:단체",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jumin",
+    "lemma": "주민",
+    "senseId": "jumin-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "resident"
+    ],
+    "romanization": "jumin",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:주민",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jaryo",
+    "lemma": "자료",
+    "senseId": "jaryo-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "material",
+      "data",
+      "resources"
+    ],
+    "romanization": "jaryo",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:자료",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jepum",
+    "lemma": "제품",
+    "senseId": "jepum-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "product"
+    ],
+    "romanization": "jepum",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:제품",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "pyohyeon",
+    "lemma": "표현",
+    "senseId": "pyohyeon-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "expression"
+    ],
+    "romanization": "pyohyeon",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:표현",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gineung",
+    "lemma": "기능",
+    "senseId": "gineung-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "function",
+      "feature"
+    ],
+    "romanization": "gineung",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:기능",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "sungan",
+    "lemma": "순간",
+    "senseId": "sungan-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "moment",
+      "instant"
+    ],
+    "romanization": "sungan",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:순간",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jeonjaeng",
+    "lemma": "전쟁",
+    "senseId": "jeonjaeng-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "war"
+    ],
+    "romanization": "jeonjaeng",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:전쟁",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hyeondae",
+    "lemma": "현대",
+    "senseId": "hyeondae-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "modern times",
+      "the present day"
+    ],
+    "romanization": "hyeondae",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:현대",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "chai",
+    "lemma": "차이",
+    "senseId": "chai-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "difference",
+      "gap"
+    ],
+    "romanization": "chai",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:차이",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gaein",
+    "lemma": "개인",
+    "senseId": "gaein-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "individual",
+      "personal"
+    ],
+    "romanization": "gaein",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:개인",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hyogwa",
+    "lemma": "효과",
+    "senseId": "hyogwa-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "effect"
+    ],
+    "romanization": "hyogwa",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:효과",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "uju",
+    "lemma": "우주",
+    "senseId": "uju-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "space",
+      "universe"
+    ],
+    "romanization": "uju",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:우주",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hoejang",
+    "lemma": "회장",
+    "senseId": "hoejang-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "chairman",
+      "president (of a group)"
+    ],
+    "romanization": "hoejang",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:회장",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gonggan",
+    "lemma": "공간",
+    "senseId": "gonggan-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "space",
+      "room"
+    ],
+    "romanization": "gonggan",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:공간",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "tongil",
+    "lemma": "통일",
+    "senseId": "tongil-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "unification"
+    ],
+    "romanization": "tongil",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:통일",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "siseol",
+    "lemma": "시설",
+    "senseId": "siseol-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "facilities"
+    ],
+    "romanization": "siseol",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:시설",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "daesin",
+    "lemma": "대신",
+    "senseId": "daesin-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "instead",
+      "in place of"
+    ],
+    "romanization": "daesin",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:대신",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "wonin",
+    "lemma": "원인",
+    "senseId": "wonin-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "cause"
+    ],
+    "romanization": "wonin",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:원인",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "bumo",
+    "lemma": "부모",
+    "senseId": "bumo-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "parents"
+    ],
+    "romanization": "bumo",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:부모",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gamdok",
+    "lemma": "감독",
+    "senseId": "gamdok-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "director",
+      "coach",
+      "supervision"
+    ],
+    "romanization": "gamdok",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:감독",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jeonguk",
+    "lemma": "전국",
+    "senseId": "jeonguk-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "the whole country",
+      "nationwide"
+    ],
+    "romanization": "jeonguk",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:전국",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "uigyeon",
+    "lemma": "의견",
+    "senseId": "uigyeon-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "opinion"
+    ],
+    "romanization": "uigyeon",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:의견",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mudae",
+    "lemma": "무대",
+    "senseId": "mudae-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "stage"
+    ],
+    "romanization": "mudae",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:무대",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "balkida",
+    "lemma": "밝히다",
+    "senseId": "balkida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to reveal",
+      "to make clear",
+      "to light up"
+    ],
+    "romanization": "balkida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:밝히다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "iruda",
+    "lemma": "이루다",
+    "senseId": "iruda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to achieve",
+      "to accomplish",
+      "to form"
+    ],
+    "romanization": "iruda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:이루다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "irueojida",
+    "lemma": "이루어지다",
+    "senseId": "irueojida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to come true",
+      "to be achieved",
+      "to take place"
+    ],
+    "romanization": "irueojida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:이루어지다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hyanghada",
+    "lemma": "향하다",
+    "senseId": "hyanghada-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to head for",
+      "to face"
+    ],
+    "romanization": "hyanghada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:향하다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "nata",
+    "lemma": "낳다",
+    "senseId": "nata-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to give birth to",
+      "to lay",
+      "to lead to"
+    ],
+    "romanization": "nata",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:낳다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "allyeojida",
+    "lemma": "알려지다",
+    "senseId": "allyeojida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to become known",
+      "to be known"
+    ],
+    "romanization": "allyeojida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:알려지다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "salpyeoboda",
+    "lemma": "살펴보다",
+    "senseId": "salpyeoboda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to look over",
+      "to examine"
+    ],
+    "romanization": "salpyeoboda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:살펴보다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kkeulda",
+    "lemma": "끌다",
+    "senseId": "kkeulda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to drag",
+      "to pull",
+      "to attract"
+    ],
+    "romanization": "kkeulda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:끌다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "natanaeda",
+    "lemma": "나타내다",
+    "senseId": "natanaeda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to show",
+      "to express",
+      "to represent"
+    ],
+    "romanization": "natanaeda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:나타내다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "damda",
+    "lemma": "담다",
+    "senseId": "damda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to put in",
+      "to fill"
+    ],
+    "romanization": "damda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:담다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "deureoseoda",
+    "lemma": "들어서다",
+    "senseId": "deureoseoda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to step into",
+      "to enter",
+      "to be built"
+    ],
+    "romanization": "deureoseoda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:들어서다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "makda",
+    "lemma": "막다",
+    "senseId": "makda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to block",
+      "to prevent"
+    ],
+    "romanization": "makda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:막다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "itda",
+    "lemma": "잇다",
+    "senseId": "itda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to connect",
+      "to join",
+      "to carry on"
+    ],
+    "romanization": "itda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:잇다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "omgida",
+    "lemma": "옮기다",
+    "senseId": "omgida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to move",
+      "to carry",
+      "to spread"
+    ],
+    "romanization": "omgida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:옮기다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "neureonada",
+    "lemma": "늘어나다",
+    "senseId": "neureonada-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to increase",
+      "to grow"
+    ],
+    "romanization": "neureonada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:늘어나다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "pihada",
+    "lemma": "피하다",
+    "senseId": "pihada-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to avoid",
+      "to take shelter from"
+    ],
+    "romanization": "pihada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:피하다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "sarajida",
+    "lemma": "사라지다",
+    "senseId": "sarajida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to disappear",
+      "to vanish"
+    ],
+    "romanization": "sarajida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:사라지다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "dallajida",
+    "lemma": "달라지다",
+    "senseId": "dallajida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to change",
+      "to become different"
+    ],
+    "romanization": "dallajida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:달라지다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "eopseojida",
+    "lemma": "없어지다",
+    "senseId": "eopseojida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to disappear",
+      "to be gone",
+      "to go away"
+    ],
+    "romanization": "eopseojida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:없어지다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "tteooreuda",
+    "lemma": "떠오르다",
+    "senseId": "tteooreuda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to rise",
+      "to come to mind"
+    ],
+    "romanization": "tteooreuda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:떠오르다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "yeogida",
+    "lemma": "여기다",
+    "senseId": "yeogida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to regard",
+      "to consider"
+    ],
+    "romanization": "yeogida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:여기다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "nopida",
+    "lemma": "높이다",
+    "senseId": "nopida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to raise",
+      "to increase",
+      "to improve"
+    ],
+    "romanization": "nopida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:높이다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "derida",
+    "lemma": "데리다",
+    "senseId": "derida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to take (a person or animal) along",
+      "to bring"
+    ],
+    "romanization": "derida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:데리다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jugida",
+    "lemma": "죽이다",
+    "senseId": "jugida-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to kill",
+      "to hold (one's breath)"
+    ],
+    "romanization": "jugida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:죽이다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "ikkeulda",
+    "lemma": "이끌다",
+    "senseId": "ikkeulda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to lead",
+      "to guide"
+    ],
+    "romanization": "ikkeulda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:이끌다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jinachida",
+    "lemma": "지나치다",
+    "senseId": "jinachida-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "excessive",
+      "too much"
+    ],
+    "romanization": "jinachida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:지나치다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "simgakada",
+    "lemma": "심각하다",
+    "senseId": "simgakada-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "serious",
+      "severe"
+    ],
+    "romanization": "simgakada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:심각하다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jayuropda",
+    "lemma": "자유롭다",
+    "senseId": "jayuropda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "free"
+    ],
+    "romanization": "jayuropda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:자유롭다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "dangyeonhada",
+    "lemma": "당연하다",
+    "senseId": "dangyeonhada-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "natural",
+      "obvious",
+      "only right"
+    ],
+    "romanization": "dangyeonhada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:당연하다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gopda",
+    "lemma": "곱다",
+    "senseId": "gopda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "lovely",
+      "pretty",
+      "kind (heart)"
+    ],
+    "romanization": "gopda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:곱다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "huida",
+    "lemma": "희다",
+    "senseId": "huida-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "white"
+    ],
+    "romanization": "huida",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:희다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "geomda",
+    "lemma": "검다",
+    "senseId": "geomda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "black",
+      "dark"
+    ],
+    "romanization": "geomda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:검다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "olbareuda",
+    "lemma": "올바르다",
+    "senseId": "olbareuda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "right",
+      "proper",
+      "correct"
+    ],
+    "romanization": "olbareuda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:올바르다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "ttwieonada",
+    "lemma": "뛰어나다",
+    "senseId": "ttwieonada-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "excellent",
+      "outstanding"
+    ],
+    "romanization": "ttwieonada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:뛰어나다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "nakda",
+    "lemma": "낡다",
+    "senseId": "nakda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "old",
+      "worn out"
+    ],
+    "romanization": "nakda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:낡다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "dunggeulda",
+    "lemma": "둥글다",
+    "senseId": "dunggeulda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "round"
+    ],
+    "romanization": "dunggeulda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:둥글다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "natseolda",
+    "lemma": "낯설다",
+    "senseId": "natseolda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "unfamiliar",
+      "strange"
+    ],
+    "romanization": "natseolda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:낯설다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "daedanhada",
+    "lemma": "대단하다",
+    "senseId": "daedanhada-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "amazing",
+      "great",
+      "impressive"
+    ],
+    "romanization": "daedanhada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:대단하다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hwalbalhada",
+    "lemma": "활발하다",
+    "senseId": "hwalbalhada-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "lively",
+      "active",
+      "outgoing"
+    ],
+    "romanization": "hwalbalhada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:활발하다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hwanhada",
+    "lemma": "환하다",
+    "senseId": "hwanhada-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "bright"
+    ],
+    "romanization": "hwanhada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:환하다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jedaero",
+    "lemma": "제대로",
+    "senseId": "jedaero-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "properly",
+      "right"
+    ],
+    "romanization": "jedaero",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:제대로",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "siljero",
+    "lemma": "실제로",
+    "senseId": "siljero-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "actually",
+      "in reality"
+    ],
+    "romanization": "siljero",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:실제로",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "hogeun",
+    "lemma": "혹은",
+    "senseId": "hogeun-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "or"
+    ],
+    "romanization": "hogeun",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:혹은",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "eolleun",
+    "lemma": "얼른",
+    "senseId": "eolleun-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "quickly",
+      "right away"
+    ],
+    "romanization": "eolleun",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:얼른",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "geujeo",
+    "lemma": "그저",
+    "senseId": "geujeo-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "just",
+      "simply",
+      "only"
+    ],
+    "romanization": "geujeo",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:그저",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "chungbunhi",
+    "lemma": "충분히",
+    "senseId": "chungbunhi-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "enough",
+      "sufficiently"
+    ],
+    "romanization": "chungbunhi",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:충분히",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "jeogeodo",
+    "lemma": "적어도",
+    "senseId": "jeogeodo-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "at least"
+    ],
+    "romanization": "jeogeodo",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:적어도",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "bunmyeonghi",
+    "lemma": "분명히",
+    "senseId": "bunmyeonghi-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "clearly",
+      "certainly",
+      "definitely"
+    ],
+    "romanization": "bunmyeonghi",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:분명히",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "neolli",
+    "lemma": "널리",
+    "senseId": "neolli-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "widely"
+    ],
+    "romanization": "neolli",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:널리",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kkwae",
+    "lemma": "꽤",
+    "senseId": "kkwae-1",
+    "level": "intermediate",
+    "pos": "adverb",
+    "meaningsEn": [
+      "quite",
+      "fairly",
+      "pretty"
+    ],
+    "romanization": "kkwae",
+    "sourceRefs": [
+      "nikl-2017-grade-list:3급:꽤",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  }
+]
