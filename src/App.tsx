@@ -7,7 +7,7 @@ import { Settings } from './features/profile/Settings';
 import { Sources } from './features/profile/Sources';
 import { Account, Character, Checkout, Plans } from './features/profile/Simulated';
 import { ExportData, ResetData } from './features/profile/YourData';
-import { ChooseLevel, DailyGoal, InputTrial, LevelCheck, Welcome } from './features/onboarding/Onboarding';
+import { ChooseLevel, DailyGoal, InputTrial, Welcome } from './features/onboarding/Onboarding';
 import { StudyPage } from './features/study/Study';
 import { SavedWords, WordDetail, Words, WordsPreview } from './features/words/Words';
 
@@ -45,7 +45,6 @@ export function App() {
         <Route path="/study/:sessionId" element={<StudyPage />} />
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/welcome/level" element={<ChooseLevel />} />
-        <Route path="/welcome/check" element={<LevelCheck />} />
         <Route path="/welcome/input" element={<InputTrial />} />
         <Route path="/welcome/goal" element={<DailyGoal />} />
       </Routes>

@@ -21,13 +21,13 @@ export function Account() {
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Sign in</h1>
       <SimNotice>Simulation: Korvoca has no accounts yet. You study as a guest; progress stays in this browser.</SimNotice>
-      {['Continue with Google', 'Continue with Apple', 'Continue with email'].map((label) => (
+      {['Continue with Apple', 'Continue with Google'].map((label) => (
         <Button key={label} className="w-full" onClick={simulate}>
           {label} (simulated)
         </Button>
       ))}
       {said && <p aria-live="polite">{said}</p>}
-      <Link to="/profile" className="flex min-h-11 items-center justify-center rounded-lg bg-slate-900 text-white">
+      <Link to="/profile" className="btn btn-primary block text-center">
         Continue as guest
       </Link>
     </div>
@@ -82,7 +82,7 @@ export function Plans() {
         Your plan: <b data-testid="plan">{settings.plan === 'paid' ? 'Paid (simulated)' : 'Free'}</b>
       </p>
       {settings.plan === 'free' ? (
-        <Link to="/profile/checkout" className="flex min-h-11 items-center justify-center rounded-lg bg-slate-900 text-white">
+        <Link to="/profile/checkout" className="btn btn-primary block text-center">
           Simulated checkout
         </Link>
       ) : (

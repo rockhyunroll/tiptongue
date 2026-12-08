@@ -2,24 +2,29 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Button, Mascot, SampleNotice, SimNotice } from '../../components/ui';
 import type { Draft } from '../../data/study';
-import type { Diagnosis, InputMode, ItemState, Level, UserSettings } from '../../data/types';
+import type { InputMode, ItemState, Level, UserSettings } from '../../data/types';
 import { newAttempts } from '../../domain/grading/attempts';
 import { grade } from '../../domain/grading/grade';
 import { FREE_DAILY_WORDS } from '../../domain/learning/usage';
-import { PER_STAGE, stages } from '../../domain/onboarding/diagnosis';
 import { onboarding, study } from '../app-study';
 import { AnswerArea } from '../study/AnswerArea';
 import { ModeTabs } from '../study/ModeTabs';
 import { Sentence, Translation } from '../study/Question';
 
-// Setup (docs/12 6): welcome → level (choose or check) → input methods → daily goal → Home.
-// Nothing here writes study records; only settings and level checks are saved.
+// Setup (docs/12 6): welcome → level → input methods → daily goal → Home.
+// Nothing here writes study records; only settings are saved.
 
 export const LEVELS: [Level, string][] = [
   ['beginner', 'Beginner'],
   ['intermediate', 'Intermediate'],
   ['advanced', 'Advanced'],
 ];
+/** What each level assumes, in the learner's words (D-032). The example is a sentence from that level. */
+export const LEVEL_INFO: Record<Level, { can: string[]; example: string }> = {
+  beginner: { can: ['I can read Hangul slowly', 'I know greetings and a few basic words'], example: '저 사람은 우리 반 선생님이에요.' },
+  intermediate: { can: ['I know basic Korean', 'I can talk about daily life'], example: '조선 시대에는 사람들이 한복을 매일 입었어요.' },
+  advanced: { can: ['I can follow news and work or school topics', 'I want more precise words'], example: '이 조직은 다섯 개의 부서로 이루어져 있어요.' },
+};
 export const goalOptions = (plan: UserSettings['plan']) =>
   plan === 'free' ? Array.from({ length: FREE_DAILY_WORDS }, (_, i) => i + 1) : [1, 2, 3, 4, 5, 10, 15, 20];
 
@@ -79,124 +84,20 @@ export function ChooseLevel() {
   const choose = (level: Level) =>
     onboarding.chooseLevel(level).then(() => navigate('/welcome/input'), () => setError('Could not save. Try again.'));
   return (
-    <Page title="Your level">
-      <p>Choose where to start. You can change it any time in Profile.</p>
+    <Page title="How much Korean do you know?">
       {LEVELS.map(([level, label]) => (
-        <Button key={level} className="w-full" onClick={() => choose(level)}>
-          {label}
+        <Button key={level} aria-labelledby={`${level}-name`} aria-describedby={`${level}-about`} className="w-full text-left" onClick={() => choose(level)}>
+          <span id={`${level}-name`} className="block text-lg text-green-800">{label}</span>
+          <span id={`${level}-about`} className="block font-normal">
+            {LEVEL_INFO[level].can.map((line) => (
+              <span key={line} className="block text-sm">✓ {line}</span>
+            ))}
+            <span lang="ko" className="mt-1 block text-sm text-slate-500">e.g. {LEVEL_INFO[level].example}</span>
+          </span>
         </Button>
       ))}
-      {onboarding.available && (
-        <Link to="/welcome/check" className="block underline">
-          Not sure? Take a level check
-        </Link>
-      )}
+      <p className="text-sm text-slate-600">You can change this any time in Profile.</p>
       {error && <p role="alert">{error}</p>}
-    </Page>
-  );
-}
-
-/** The level check. No hints, no second try, and no right/wrong shown per question (docs/12 4). */
-export function LevelCheck() {
-  const navigate = useNavigate();
-  const [d, setD] = useState<Diagnosis | null>(null);
-  const [settings, setSettings] = useState<UserSettings | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    study.settings().then(setSettings);
-    onboarding.start().then(setD, () => setError('The level check is not available.'));
-  }, []);
-
-  const run = (work: () => Promise<unknown>) => {
-    setBusy(true);
-    work()
-      .catch(() => setError('Could not save. Reload to continue where you left off.'))
-      .finally(() => setBusy(false));
-  };
-  const after = () => navigate(settings?.onboardingDone ? '/' : '/welcome/input');
-
-  if (error) {
-    return (
-      <Page title="Level check">
-        <p role="alert">{error}</p>
-        <Link to="/" className="block underline">Back to Home</Link>
-      </Page>
-    );
-  }
-  if (!d || !settings) return <p className="p-4">Loading…</p>;
-  const sampleNote = d.mode === 'sample' && (
-    <p className="rounded bg-amber-100 p-2 text-sm">
-      Development check on unreviewed draft words. It does not recommend a level.
-    </p>
-  );
-
-  if (d.status !== 'active') {
-    return (
-      <Page title="Level check finished">
-        {sampleNote}
-        <ul aria-label="Scores">
-          {stages(d.items).map((s, i) => (
-            <li key={i}>
-              Part {i + 1} ({LEVELS.find(([l]) => l === s.level)![1]}): {s.correct}/{s.count}
-            </li>
-          ))}
-        </ul>
-        {d.mode === 'sample' ? (
-          <>
-            <p>Development check only: no level is suggested or applied.</p>
-            <Link to={settings.onboardingDone ? '/profile' : '/welcome/level'} className="block rounded-lg bg-slate-900 py-3 text-center text-white">
-              Choose your level yourself
-            </Link>
-          </>
-        ) : (
-          <>
-            {d.result ? (
-              <p>
-                Suggested level: <b>{LEVELS.find(([l]) => l === d.result)![1]}</b>
-              </p>
-            ) : (
-              <p>No level is suggested. Choose one yourself.</p>
-            )}
-            {LEVELS.map(([level, label]) => (
-              <Button key={level} primary={level === d.result} className="w-full" disabled={busy} onClick={() => run(() => onboarding.chooseLevel(level, d).then(after))}>
-                Use {label}
-              </Button>
-            ))}
-          </>
-        )}
-        <p className="text-sm text-slate-600">This is not an official TOPIK grade.</p>
-        <p className="text-sm text-slate-600">After setup, the Words tab lists every word by level.</p>
-      </Page>
-    );
-  }
-
-  const shown = onboarding.question(d)!;
-  const answer = (choice: string | null) => run(async () => setD(await onboarding.answer(d, choice)));
-  return (
-    <Page title="Level check">
-      {sampleNote}
-      <p>
-        Question {d.items.length + 1} of {onboarding.total(d)} · part {Math.floor(d.items.length / PER_STAGE) + 1}
-      </p>
-      <Sentence question={shown.question} blank="    " />
-      <Translation question={shown.question} highlight={false} />
-      <div className="grid grid-cols-2 gap-2">
-        {shown.choices.map((choice) => (
-          <Button key={choice} className="text-lg" disabled={busy} onClick={() => answer(choice)}>
-            <span lang="ko">{choice}</span>
-          </Button>
-        ))}
-      </div>
-      <Button className="w-full" disabled={busy} onClick={() => answer(null)}>
-        I don’t know
-      </Button>
-      <Button
-        className="w-full"
-        disabled={busy}
-        onClick={() => run(() => onboarding.quit(d).then(() => navigate(settings.onboardingDone ? '/' : '/welcome/level')))}>
-        Stop the check
-      </Button>
     </Page>
   );
 }

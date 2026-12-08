@@ -556,3 +556,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 답하는 방식을 화면에서 3가지로 보인다: 단어 카드 / 조합 카드(Build) / 타이핑 (사용자 결정). 음절·자모 카드는 Build 안에서 전환한다. 저장 값(syllableCard, jamoCard), 채점, 평가 상한은 바꾸지 않는다. 앱 한글 키보드는 보조로 유지.
 영향을 받는 문서 및 코드: 02, 04, ModeTabs.tsx, Study.tsx, Onboarding.tsx, Settings.tsx
 확인자: 사용자
+
+날짜: 2026-12-08
+결정 ID: D-032
+상태: 합의
+결정 내용: 수준 진단(D-019)을 없애고, 학습자가 설명을 읽고 수준을 직접 고른다 (사용자 결정). 진단 화면·규칙·테스트를 삭제한다. DB의 diagnoses 테이블과 타입은 기존 기록 때문에 둔다. docs/15 4.4(진단 문항 45개)는 만들지 않는다.
+영향을 받는 문서 및 코드: 01, 12, 15, Onboarding.tsx, onboarding.ts, diagnosis.ts(삭제)
+확인자: 사용자

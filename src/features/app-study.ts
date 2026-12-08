@@ -7,6 +7,6 @@ import { createStudy } from '../data/study';
 
 const db = createDb();
 export const study = createStudy(db, content);
-export const onboarding = createOnboarding(db, content, study);
+export const onboarding = createOnboarding(db, study);
 export const growth = createGrowth(db, content);
 export const records = createRecords(db, content, study);

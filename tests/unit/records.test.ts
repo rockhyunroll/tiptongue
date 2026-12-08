@@ -57,7 +57,7 @@ test('reset deletes every record and setting; the app starts with setup again; c
 
   await records.reset();
   expect(Object.values(await counts()).every((c) => c === 0)).toBe(true);
-  expect(await createOnboarding(db, content, study, () => clock).firstRun()).toBe(true);
+  expect(await createOnboarding(db, study).firstRun()).toBe(true);
   expect((await study.settings()).plan).toBe('free');
   expect(content.vocabulary.length).toBe(words);
 });

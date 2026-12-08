@@ -89,7 +89,7 @@ export function ResetData() {
           <ul className="list-disc space-y-1 pl-5">
             <li>Study history and review schedule</li>
             <li>Stairs, streak, badges and league results</li>
-            <li>Saved words, level checks and problem reports</li>
+            <li>Saved words and problem reports</li>
             <li>Settings and your learner ID</li>
           </ul>
           <p className="font-bold">This cannot be undone.</p>

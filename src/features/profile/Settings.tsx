@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { UserSettings } from '../../data/types';
 import { Link } from 'react-router';
-import { onboarding, study } from '../app-study';
-import { goalOptions } from '../onboarding/Onboarding';
+import { study } from '../app-study';
+import { goalOptions, LEVEL_INFO } from '../onboarding/Onboarding';
 
 const TOGGLES = [
   ['highlightTarget', 'Highlight the target word in English'],
@@ -56,11 +56,7 @@ export function Settings() {
       </p>
       <h2 className="font-bold">Study settings</h2>
       {select('level', 'Level', [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']])}
-      {onboarding.available && (
-        <Link to="/welcome/check" className="block underline">
-          Take a level check again (your study history is kept)
-        </Link>
-      )}
+      <p className="text-sm text-slate-600">{LEVEL_INFO[settings.level].can.join(' · ')}</p>
       <label className="flex justify-between gap-2">
         Daily goal (from the next session)
         <select className="border" value={settings.dailyGoal} onChange={(e) => change({ dailyGoal: Number(e.target.value) })}>

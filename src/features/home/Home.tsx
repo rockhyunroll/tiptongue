@@ -213,11 +213,6 @@ export function Home() {
         </>
       )}
       {notice && <p role="status">{notice}</p>}
-      {onboarding.available && (
-        <Link to="/welcome/check" className="block underline">
-          Level check (not a TOPIK grade)
-        </Link>
-      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-// Placeholder icons (a plain staircase, drawn here, so no third-party rights). Replaced in Phase 6.
+// Temporary icons: a plain staircase drawn here, so no third-party rights.
 import { writeFileSync } from 'node:fs';
 import { crc32, deflateSync } from 'node:zlib';
 
@@ -21,7 +21,7 @@ for (const size of [192, 512]) {
     for (let x = 0; x < size; x++) {
       const step = Math.floor((x / size) * 6);
       const stair = step >= 1 && step <= 4 && y / size < 0.8 && y / size >= 0.8 - step * 0.15;
-      rows.set(stair ? [226, 232, 240] : [15, 23, 42], y * (size * 3 + 1) + 1 + x * 3);
+      rows.set(stair ? [250, 204, 21] : [21, 128, 61], y * (size * 3 + 1) + 1 + x * 3);
     }
   }
   writeFileSync(
