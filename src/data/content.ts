@@ -9,13 +9,12 @@ import trial from '../../content/sample/trial.json';
 import sampleV from '../../content/sample/vocabulary.json';
 import { questionSchema, vocabularySchema } from './content-schema';
 
-// Unreviewed drafts (D-029), and the UI says so. Tests set VITE_SAMPLE=1 to keep the small fixed sample.
+// Unreviewed drafts (D-029; the on-screen notice was removed in D-037). Tests set VITE_SAMPLE=1 for the small fixed sample.
 const useSample = import.meta.env.VITE_SAMPLE === '1';
 const vocabulary = useSample ? sampleV : [...beginnerV, ...intermediateV, ...advancedV];
 const questions = useSample ? sampleQ : [...beginnerQ, ...intermediateQ, ...advancedQ];
 
 export const content = {
-  isSample: true,
   vocabulary: vocabulary.map((v) => vocabularySchema.parse(v)),
   questions: questions.map((q) => questionSchema.parse(q)),
   // Input-method practice only: a word outside the study list, so trying the methods exposes no study answer.

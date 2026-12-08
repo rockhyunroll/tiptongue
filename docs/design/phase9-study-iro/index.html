@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Korvoca 학습 화면 시안 (이로이로 분위기)</title>
+<!-- Sketches only, not part of the app. Layout A + review badge, in the iroiro mood. No characters or art copied. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { --ink:#252527; --soft:#8b929a; --green:#169a5c; --blank:#dbe8ff; --ko:'Noto Serif KR', serif; padding: 24px; background: #d9dce1; color: var(--ink); font: 15px/1.5 Pretendard, system-ui, sans-serif; word-break: keep-all; }
+  main { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; }
+  h2 { font-size: 16px; margin-bottom: 8px; text-align: center; }
+  .phone { position: relative; width: 360px; height: 720px; overflow: hidden; display: flex; flex-direction: column; padding: 16px 18px 18px; background: linear-gradient(#d9eaf3, #eef6f8); }
+  .ko { font-family: var(--ko); }
+  .top { display: flex; align-items: center; justify-content: space-between; color: #6d7f8a; font-size: 20px; }
+  .count { display: flex; align-items: center; gap: 10px; background: #bdd3de; color: #fff; border-radius: 12px; padding: 5px 14px; font-size: 14px; font-weight: 700; }
+  .dots { display: flex; gap: 5px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: #ffffff80; } .dots i.on { background: #fff; }
+  .wrap { position: relative; margin-top: 42px; }
+  .badge { position: absolute; right: 8px; top: -19px; z-index: 1; padding: 7px 16px; border-radius: 99px; background: #448aff; color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 6px 14px #2a62c04d; }
+  .badge::after { content: ''; position: absolute; right: 24px; bottom: -6px; border: 7px solid transparent; border-bottom: 0; border-top-color: #448aff; }
+  .card { background: #fbfbfb; border-radius: 24px; padding: 34px 22px 30px; box-shadow: 0 5px 0 #e6eaec, 0 10px 26px #2b5b7a1f; }
+  .card.ok { background: #f1fdf7; box-shadow: 0 5px 0 #dcede3, 0 10px 26px #2b5b7a1f; }
+  .sentence { font-size: 24px; line-height: 2.1; min-height: 100px; }
+  .blank { display: inline-block; vertical-align: middle; min-width: 76px; height: 46px; margin: 0 2px; padding: 0 10px; border-radius: 12px; background: var(--blank); text-align: center; line-height: 44px; font-weight: 700; }
+  .ok .blank { color: var(--green); }
+  hr { border: 0; border-top: 2px dashed #e7e9ec; margin: 22px 0 18px; }
+  .en { font-size: 17px; font-weight: 500; color: #4d5056; } .en b { color: var(--green); }
+  .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+  .hint { align-self: center; background: #fff; color: var(--soft); border-radius: 99px; padding: 8px 20px; font-size: 14px; font-weight: 700; box-shadow: 0 2px 8px #2b5b7a14; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { background: #fff; border-radius: 18px; padding: 19px 0; text-align: center; font-size: 22px; font-weight: 700; box-shadow: 0 5px 0 #e1e5e8, 0 8px 18px #2b5b7a17; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #ffffffb0; border-radius: 99px; padding: 4px; text-align: center; font-size: 13px; font-weight: 700; color: var(--soft); }
+  .tabs span { padding: 7px; border-radius: 99px; } .tabs .on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px #2b5b7a1f; }
+  .keys { margin: 0 -18px -18px; background: #d1d4da; padding: 8px 4px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .keys div { display: flex; justify-content: center; gap: 5px; }
+  .keys span { background: #fff; border-radius: 6px; width: 30px; height: 42px; line-height: 42px; text-align: center; font-size: 19px; box-shadow: 0 1px 0 #8a8e96; }
+  .keys .wide { width: 44px; background: #aeb2bc; font-size: 14px; }
+  .pill { border-radius: 99px; padding: 16px; text-align: center; font-weight: 800; font-size: 16px; color: #fff; background: linear-gradient(#fb9f83, #fa845f); box-shadow: 0 4px 0 #e06d4a; }
+  .sheet { margin: auto -18px -18px; background: #fff; border-radius: 28px 28px 0 0; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 -8px 28px #2b5b7a24; }
+  .sheet strong { color: #1ac078; font-size: 21px; font-weight: 800; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 13px; color: #5d636a; }
+  .three span { background: #f7f8f9; border-radius: 14px; padding: 10px 0 12px; }
+  .three i { display: block; font-style: normal; font-size: 22px; color: #bcc3ca; }
+</style>
+<main></main>
+<script>
+const top_ = '<div class="top"><span>✕</span><span class="count"><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>2/5</span><span>⋯</span></div>';
+const card = (blank, badge) => `<div class="wrap">${badge ? `<span class="badge">${badge}</span>` : ''}<div class="card ${badge ? 'ok' : ''}">
+  <p class="sentence ko" lang="ko">저 <span class="blank">${blank}</span>은 우리 반 선생님이에요.</p><hr><p class="en">That <b>person</b> is our class teacher.</p></div></div>`;
+const tabs = (on) => `<div class="tabs">${['Words', 'Build', 'Type'].map((t) => `<span class="${t === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const row = (s) => `<div>${[...s].map((k) => `<span>${k}</span>`).join('')}</div>`;
+const sheet = (title, text) => `<div class="sheet"><strong>${title}</strong><p>${text}</p><div class="three"><span><i>▶</i>Listen</span><span><i>≡</i>Word details</span><span><i>⚑</i>Report</span></div><div class="pill">Continue</div></div>`;
+const phone = (title, body) => `<section><h2>${title}</h2><div class="phone">${top_}${body}</div></section>`;
+
+document.querySelector('main').innerHTML = [
+  phone('1. 문제', card('') + `<div class="bottom"><span class="hint">Hints</span><div class="choices ko" lang="ko">${['사람', '손님', '학생', '형'].map((w) => `<div class="tile">${w}</div>`).join('')}</div>${tabs('Words')}</div>`),
+  phone('2. 타이핑', card('사라') + `<div class="bottom"><span class="hint">Hints</span><div class="pill">Check</div>${tabs('Type')}<div class="keys" lang="ko">${row('ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ')}${row('ㅁㄴㅇㄹㅎㅗㅓㅏㅣ')}<div><span class="wide">⇧</span>${[...'ㅋㅌㅊㅍㅠㅜㅡ'].map((k) => `<span>${k}</span>`).join('')}<span class="wide">⌫</span></div></div></div>`),
+  phone('3. 바로 정답', card('사람', 'Review in 2 days') + sheet('✓ Well done!', '<b class="ko" lang="ko">사람</b> (saram) means “person; people”.')),
+  phone('4. 틀렸다가 정답', card('사람', 'Review tomorrow') + sheet('✓ You got it', 'You tried <b class="ko" lang="ko">손님</b> first, so this word comes back sooner.')),
+].join('');
+</script>
+</html>

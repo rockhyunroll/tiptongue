@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { Button, SampleNotice } from "../../components/ui";
+import { Button } from "../../components/ui";
 import type { StartResult } from "../../data/study";
 import { FREE_DAILY_WORDS, localDate } from "../../domain/learning/usage";
 import { growth, onboarding, study } from "../app-study";
@@ -25,7 +25,6 @@ export function Home() {
   const [stairs, setStairs] = useState<Awaited<
     ReturnType<typeof growth.stairs>
   > | null>(null);
-  const [tier, setTier] = useState("");
   const navigate = useNavigate();
 
   // A first visit with nothing studied yet goes through setup first (docs/12 3).
@@ -58,8 +57,7 @@ export function Home() {
     events.forEach((e) => window.addEventListener(e, refresh));
     document.addEventListener("visibilitychange", refresh);
     refresh();
-    growth.stairs().then(setStairs, console.error);
-    growth.league().then((l) => setTier(l.tier), console.error);
+    growth.stairs().then(setStairs, () => setNotice("Could not open local storage."));
     return () => {
       clearInterval(tick);
       events.forEach((e) => window.removeEventListener(e, refresh));
@@ -79,96 +77,59 @@ export function Home() {
     }
   }
 
-  if (!data) return <p>{notice || "Loading…"}</p>;
+  if (!data || !stairs) return <p>{notice || "Loading…"}</p>;
   const { settings, usage, active, date, goal } = data;
   const todayOpen = active.some((s) => s.learningDate === date);
   const done = usage.completedWordIds.length;
+  const resume = (s: Overview["active"][number]) => (
+    <Button key={s.sessionId} primary className="min-h-13 w-full flex-1" onClick={() => navigate(`/study/${s.sessionId}`)}>
+      Continue {s.learningDate === date ? "study" : `session from ${s.learningDate}`} ({Object.keys(s.completed).length}/{s.target})
+    </Button>
+  );
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold text-green-800">Korvoca</h1>
-        {stairs && (
-          <div className="flex gap-1 text-sm font-bold">
-            <p data-testid="home-streak" className="rounded-full bg-amber-100 px-3 py-1 text-amber-900">
-              🔥 {stairs.streak} day streak
-            </p>
-            <p aria-hidden="true" className="rounded-full bg-white px-3 py-1">
-              🪜 {stairs.total}
-            </p>
-          </div>
-        )}
-      </div>
-      {study.content.isSample && <SampleNotice />}
-      {stairs && (
-        <div className="relative">
-          <StairWorld
-            key={`${stairs.from}-${stairs.total}`}
-            from={stairs.from}
-            to={stairs.total}
-            onDone={() => void growth.markShown().catch(console.error)}
-          />
-          <p className="absolute top-2 left-2 rounded-2xl bg-white px-3 py-1 text-sm font-semibold shadow">
-            {usage.goalMetAt ? "Nice work today!" : "Ready to climb?"}
+    <div className="-m-4 flex flex-1 flex-col">
+      <StairWorld
+        key={`${stairs.from}-${stairs.total}`}
+        from={stairs.from}
+        to={stairs.total}
+        onDone={() => void growth.markShown().catch(console.error)}
+        topLeft={
+          <p data-testid="home-streak" className="hud">
+            🔥 {stairs.streak}<span className="sr-only"> day streak</span>
           </p>
-        </div>
-      )}
-
-      {active.map((s) => (
-        <Button
-          key={s.sessionId}
-          primary
-          className="w-full"
-          onClick={() => navigate(`/study/${s.sessionId}`)}
-        >
-          Resume{" "}
-          {s.learningDate === date
-            ? "today’s session"
-            : `session from ${s.learningDate}`}{" "}
-          ({Object.keys(s.completed).length}/{s.target})
-        </Button>
-      ))}
-      {!todayOpen && (
-          <Button
-            primary
-            className="w-full"
-            onClick={() => open(() => study.start("daily"))}
-          >
-            Start today’s study
-          </Button>
-      )}
-
-      <section className="card">
-        <p className="text-lg">
-          Today:{" "}
-          <b data-testid="today">
-            {done}/{goal}
-          </b>{" "}
-          words
-        </p>
-        <progress aria-label="Today’s goal" className="h-3 w-full" value={done} max={goal} />
-        {settings.plan === "free" && (
-          <p className="text-sm text-slate-600">
-            Free words used today: {usage.countedWordIds.length}/
-            {FREE_DAILY_WORDS}
-          </p>
-        )}
-        {usage.goalMetAt && (
+        }
+        topRight={<p data-testid="due" className="hud">Reviews due: {data.due}</p>}
+      >
+        <h1 className="sr-only">Korvoca</h1>
+        <div className="rounded-3xl bg-white/85 px-4 py-1.5 text-center text-xs font-bold">
           <p>
-            Daily goal reached.
-            {done < goal && " You finished every word that was available."}
+            Today: <span data-testid="today">{done}/{goal}</span> words
+            {settings.plan === "free" && (
+              <span> · Free words used today: {usage.countedWordIds.length}/{FREE_DAILY_WORDS}</span>
+            )}
           </p>
-        )}
-      </section>
-      <div className="grid grid-cols-2 gap-2 text-center">
-        <p data-testid="due" className="card">Reviews due: {data.due}</p>
-        <Link to="/league" className="card font-semibold">
-          🏆 {tier && tier[0]!.toUpperCase() + tier.slice(1)} tier
-          <span className="block text-xs font-normal text-slate-500">virtual ranking</span>
-        </Link>
-      </div>
+          {usage.goalMetAt && (
+            <p>
+              Daily goal reached.
+              {done < goal && " You finished every word that was available."}
+            </p>
+          )}
+        </div>
+        {notice && <p role="status" className="rounded-2xl bg-white px-4 py-2 text-center">{notice}</p>}
+        {active.filter((s) => s.learningDate !== date).map(resume)}
+        <div className="flex w-full gap-2">
+          <Link to="/profile" className="btn btn-plain flex min-h-13 items-center">Settings</Link>
+          {active.filter((s) => s.learningDate === date).map(resume)}
+          {!todayOpen && (
+            <Button primary className="min-h-13 flex-1" onClick={() => open(() => study.start("daily"))}>
+              Start study ({done}/{goal})
+            </Button>
+          )}
+        </div>
+      </StairWorld>
 
       {!todayOpen && (
-        <>
+        <div className="p-4">
           {settings.plan === "free" ? (
             <p className="text-sm text-slate-600">
               Extra study is part of the paid plan.{" "}
@@ -210,9 +171,8 @@ export function Home() {
               </Button>
             </fieldset>
           )}
-        </>
+        </div>
       )}
-      {notice && <p role="status">{notice}</p>}
     </div>
   );
 }

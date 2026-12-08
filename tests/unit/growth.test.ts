@@ -225,7 +225,7 @@ test('stair path: zigzag turns after 1–6 stairs, stays on screen, does not rep
   const runs: number[] = [];
   let run = 1;
   for (let i = 1; i < xs.length; i++) {
-    expect(Math.abs(xs[i]! - xs[i - 1]!)).toBe(9);
+    expect(Math.abs(xs[i]! - xs[i - 1]!)).toBe(16);
     expect(xs[i]! >= 10 && xs[i]! <= 140).toBe(true);
     if (i > 1 && Math.sign(xs[i]! - xs[i - 1]!) !== Math.sign(xs[i - 1]! - xs[i - 2]!)) {
       runs.push(run);

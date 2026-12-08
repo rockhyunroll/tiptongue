@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Mascot, SampleNotice, SimNotice } from '../../components/ui';
+import { Button, Mascot, SimNotice } from '../../components/ui';
 import type { Draft } from '../../data/study';
 import type { InputMode, ItemState, Level, UserSettings } from '../../data/types';
 import { newAttempts } from '../../domain/grading/attempts';
@@ -32,7 +32,6 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="mx-auto max-w-md space-y-4 p-4">
       <h1 className="text-2xl font-bold">{title}</h1>
-      {study.content.isSample && <SampleNotice />}
       {children}
     </div>
   );
@@ -73,7 +72,6 @@ export function Welcome() {
           <p className="text-xs text-slate-600">Apple and Google sign-in are simulated. Progress stays in this browser.</p>
         </>
       )}
-      {study.content.isSample && <SampleNotice />}
     </div>
   );
 }
@@ -86,7 +84,7 @@ export function ChooseLevel() {
   return (
     <Page title="How much Korean do you know?">
       {LEVELS.map(([level, label]) => (
-        <Button key={level} aria-labelledby={`${level}-name`} aria-describedby={`${level}-about`} className="w-full text-left" onClick={() => choose(level)}>
+        <Button key={level} aria-labelledby={`${level}-name`} aria-describedby={`${level}-about`} className="w-full rounded-3xl! p-4! text-left" onClick={() => choose(level)}>
           <span id={`${level}-name`} className="block text-lg text-green-800">{label}</span>
           <span id={`${level}-about`} className="block font-normal">
             {LEVEL_INFO[level].can.map((line) => (
@@ -145,8 +143,11 @@ export function InputTrial() {
         Suggested for your level: <b>{label(suggested)}</b>
       </p>
       <ModeTabs value={item.inputMode} labels={['Word cards', 'Build cards', 'Typing']} onChange={tryMode} />
-      <Sentence question={q} blank={result ? q.expectedAnswer : '    '} />
-      <Translation question={q} highlight={settings.highlightTarget} />
+      <div className={`study-card ${result ? 'ok' : ''}`}>
+        <Sentence question={q} blank={result ? q.expectedAnswer : '    '} />
+        <hr className="my-3 border-t-2 border-dashed border-slate-200" />
+        <Translation question={q} highlight={settings.highlightTarget} />
+      </div>
       {result === null ? (
         <AnswerArea
           key={item.inputMode}

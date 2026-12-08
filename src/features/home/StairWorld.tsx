@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '../../components/ui';
 import { REGIONS, regionAt } from '../../domain/growth/growth';
 import { drawWorld, H, W } from './stair-art';
@@ -15,7 +15,15 @@ const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce
  * The stair world on Home (docs/13 4). Climbs from `from` to `to` once, then calls onDone (also on Skip).
  * With reduced motion the result is shown at once. The rest of the screen stays usable meanwhile.
  */
-export function StairWorld({ from, to, onDone }: { from: number; to: number; onDone: () => void }) {
+export function StairWorld({ from, to, onDone, topLeft, topRight, children }: {
+  from: number;
+  to: number;
+  onDone: () => void;
+  topLeft: ReactNode;
+  topRight: ReactNode;
+  /** Floated at the bottom of the world (D-034). */
+  children: ReactNode;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [climbing, setClimbing] = useState(from < to && !reducedMotion());
   const done = useRef(onDone);
@@ -62,30 +70,40 @@ export function StairWorld({ from, to, onDone }: { from: number; to: number; onD
   const next = REGIONS[region + 1];
   const reached = regionAt(from) < regionAt(to) && !climbing;
   return (
-    <section aria-label="Stair world" className="space-y-1">
-      {/* Height capped so Start stays on a short phone screen; the sides crop and the traveler stays centred. */}
+    <section aria-label="Stair world" className="relative flex min-h-[32rem] flex-1 flex-col justify-between gap-3 overflow-hidden p-4">
       <canvas
         ref={canvas}
         width={W}
         height={H}
         aria-hidden="true"
-        className="h-[32dvh] w-full rounded-2xl shadow-md object-cover [image-rendering:pixelated]"
+        className="absolute inset-0 h-full w-full object-cover [image-rendering:pixelated]"
       />
-      <p className="text-xs text-slate-600">Temporary graphics</p>
-      <p className="flex justify-between">
-        <b data-testid="stairs">{shown} stairs</b>
-        <span>{REGIONS[region]!.name}</span>
-      </p>
+      <div className="relative grid grid-cols-[1fr_auto_1fr] items-start">
+        <div className="justify-self-start">{topLeft}</div>
+        <p data-testid="stairs" className="world-title text-3xl">
+          {shown}<span className="block text-sm"> stairs</span>
+        </p>
+        <div className="justify-self-end">{topRight}</div>
+      </div>
       {next && (
-        <div className="h-2 overflow-hidden rounded bg-slate-200" role="progressbar" aria-label="To the next region"
-          aria-valuemin={REGIONS[region]!.from} aria-valuemax={next.from} aria-valuenow={shown}>
-          <div className="h-full bg-green-600" style={{ width: `${((shown - REGIONS[region]!.from) / (next.from - REGIONS[region]!.from)) * 100}%` }} />
+        <div className="absolute top-28 right-3 bottom-52 flex w-9 flex-col items-center gap-1 rounded-full bg-white/85 py-2 text-xs font-extrabold text-slate-600">
+          <span aria-hidden="true">{next.from}</span>
+          <div className="flex w-2.5 flex-1 flex-col justify-end overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-label="To the next region"
+            aria-orientation="vertical" aria-valuemin={REGIONS[region]!.from} aria-valuemax={next.from} aria-valuenow={shown}>
+            <div className="w-full bg-[#2fae68]" style={{ height: `${((shown - REGIONS[region]!.from) / (next.from - REGIONS[region]!.from)) * 100}%` }} />
+          </div>
+          <span aria-hidden="true">{REGIONS[region]!.from}</span>
         </div>
       )}
-      <p className="text-sm text-slate-600">{next ? `${next.from - shown} stairs to ${next.name}` : 'The stairs go on.'}</p>
-      {climbing && <Button onClick={skip}>Skip</Button>}
-      {climbing && <p aria-live="polite" className="sr-only">Climbing {to - from} stairs</p>}
-      {reached && <p aria-live="polite">New region reached: {REGIONS[regionAt(to)]!.name}</p>}
+      <div className="relative flex flex-col items-center gap-2">
+        {climbing && <Button onClick={skip}>Skip</Button>}
+        {climbing && <p aria-live="polite" className="sr-only">Climbing {to - from} stairs</p>}
+        {reached && <p aria-live="polite" className="hud">New region reached: {REGIONS[regionAt(to)]!.name}</p>}
+        <p className="hud text-xs">
+          {REGIONS[region]!.name} · <span>{next ? `${next.from - shown} stairs to ${next.name}` : 'The stairs go on.'}</span>
+        </p>
+        {children}
+      </div>
     </section>
   );
 }

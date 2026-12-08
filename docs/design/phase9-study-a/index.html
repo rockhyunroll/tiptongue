@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Korvoca 학습 화면 시안 A</title>
+<!-- Sketches only, not part of the app. Layout A: Korean on top, English below. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { --ink:#202428; --soft:#69737d; --green:#12804a; --blue:#d9e8fb; --purple:#5b52d6; --ko:'Noto Serif KR', serif; padding: 24px; background: #d9dce1; color: var(--ink); font: 15px/1.5 Pretendard, system-ui, sans-serif; word-break: keep-all; }
+  main { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; }
+  h2 { font-size: 16px; margin-bottom: 8px; text-align: center; }
+  .gothic { --ko: Pretendard, sans-serif; }
+  .phone { width: 360px; height: 720px; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(#b9d9f6, #d5eaf8); }
+  .ko { font-family: var(--ko); }
+  .top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 0; color: #fff; font-size: 22px; }
+  .bar { position: relative; flex: 1; height: 16px; border-radius: 9px; background: #ffffff80; }
+  .bar i { display: block; width: 40%; height: 100%; border-radius: 9px; background: repeating-linear-gradient(115deg, #3f97e8 0 8px, #57a8f0 8px 16px); }
+  .bar b { position: absolute; left: 10px; top: -9px; font-size: 12px; text-shadow: 0 1px 2px #1e5f9c; }
+  .wrap { position: relative; padding: 46px 16px 0; }
+  .level { position: absolute; left: 16px; top: 24px; background: #8cc2ee; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 14px 8px; border-radius: 12px 12px 0 0; }
+  .badge { position: absolute; right: 22px; top: 12px; z-index: 1; padding: 6px 15px; border-radius: 99px; background: linear-gradient(100deg, #22b8c7, #5a9df0); border: 2px solid #fff; color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px #17607a40; }
+  .check { position: absolute; left: 24px; top: 6px; z-index: 1; font-size: 68px; line-height: 1; font-weight: 900; color: #3fa535; transform: rotate(-6deg); }
+  .card { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 24px #2b5b8a26; }
+  .upper { background: #f0f7fe; padding: 34px 20px 30px; font-size: 24px; line-height: 2.05; min-height: 170px; }
+  .lower { background: #fdfdfd; padding: 28px 20px 34px; font-size: 18px; }
+  .lower b { color: var(--green); }
+  .ok .upper { background: #e6fcb9; } .ok .lower { background: #f1fed6; }
+  .blank { display: inline-block; vertical-align: middle; min-width: 72px; height: 42px; margin: 0 2px; padding: 0 9px; border-radius: 9px; background: var(--blue); text-align: center; line-height: 40px; font-weight: 700; }
+  .ok .blank { color: var(--green); }
+  .note { margin: -8px 26px 0; position: relative; background: #ffd476; border-radius: 16px; padding: 12px 16px; font-size: 14px; box-shadow: 0 6px 14px #7a5a0030; }
+  .dock { margin-top: auto; background: #fff; }
+  .strip { display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: center; text-align: center; padding: 10px 0; font-size: 12px; font-weight: 700; color: #8580c9; }
+  .strip i { display: block; width: 26px; height: 26px; margin: 0 auto 2px; border-radius: 50%; background: #a8a3e0; color: #fff; font-style: normal; line-height: 26px; font-size: 14px; }
+  .bubble { position: relative; justify-self: center; min-width: 96px; padding: 8px 18px; border-radius: 10px; background: var(--purple); color: #fff; font-size: 22px; }
+  .bubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: var(--purple); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 14px 12px; background: #eef0f4; }
+  .tile { background: #fff; border-radius: 14px; padding: 17px 0; text-align: center; font-size: 21px; font-weight: 700; box-shadow: 0 3px 0 #cdd2da; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 14px 14px; background: #eef0f4; text-align: center; font-size: 13px; color: var(--soft); }
+  .tabs span { padding: 6px; border-radius: 9px; } .tabs .on { background: #dcdaf6; color: #37309e; font-weight: 800; }
+  .keys { background: #d1d4da; padding: 8px 4px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .keys div { display: flex; justify-content: center; gap: 5px; }
+  .keys span { background: #fff; border-radius: 5px; width: 30px; height: 42px; line-height: 42px; text-align: center; font-size: 19px; box-shadow: 0 1px 0 #8a8e96; }
+  .keys .wide { width: 44px; background: #aeb2bc; font-size: 14px; }
+  .keys .space { width: 180px; font-size: 14px; }
+  .small { display: flex; justify-content: space-around; padding: 12px 0; border-bottom: 1px solid #eceef2; font-size: 13px; font-weight: 700; color: #8580c9; }
+  .big { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; padding: 16px; }
+  .big span { border-radius: 24px; padding: 30px 0; text-align: center; font-weight: 800; color: #fff; background: #9a63ec; }
+  .big span + span { background: var(--purple); }
+</style>
+<main></main>
+<script>
+const top_ = '<div class="top"><span>‹</span><span class="bar"><i></i><b>2/5</b></span><span>⚙</span></div>';
+const en = '<div class="lower">That <b>person</b> is our class teacher.</div>';
+const card = (blank, { ok, badge, extra = '' } = {}) => `
+  <div class="wrap">${ok ? '<span class="check">✓</span>' : '<span class="level">Beginner</span>'}${badge ? `<span class="badge">${badge}</span>` : ''}
+    <div class="card ${ok ? 'ok' : ''}"><div class="upper ko" lang="ko">저 <span class="blank">${blank}</span>은 우리 반 선생님이에요.</div>${en}</div>
+  </div>${extra}`;
+const strip = (bubble) => `<div class="strip"><span><i>?</i>Hints</span>${bubble ? `<span class="bubble ko">${bubble}</span>` : '<span></span>'}<span><i>▶</i>Listen</span></div>`;
+const tabs = (on) => `<div class="tabs">${['Words', 'Build', 'Type'].map((t) => `<span class="${t === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const choices = `<div class="choices ko" lang="ko">${['사람', '손님', '학생', '형'].map((w) => `<div class="tile">${w}</div>`).join('')}</div>`;
+const row = (s) => `<div>${[...s].map((k) => `<span>${k}</span>`).join('')}</div>`;
+const keys = `<div class="keys" lang="ko">${row('ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ')}${row('ㅁㄴㅇㄹㅎㅗㅓㅏㅣ')}<div><span class="wide">⇧</span>${[...'ㅋㅌㅊㅍㅠㅜㅡ'].map((k) => `<span>${k}</span>`).join('')}<span class="wide">⌫</span></div><div><span class="space">space</span><span class="space" style="width:100px;background:#5b52d6;color:#fff">Check</span></div></div>`;
+const done = '<div class="small"><span>Word details</span><span>Other examples</span><span>Report</span></div><div class="big"><span>Listen again</span><span>Continue</span></div>';
+const phone = (title, body, cls = '') => `<section class="${cls}"><h2>${title}</h2><div class="phone">${top_}${body}</div></section>`;
+
+document.querySelector('main').innerHTML = [
+  phone('1. 문제 (명조)', card('') + `<div class="dock">${strip('')}${choices}${tabs('Words')}</div>`),
+  phone('2. 문제 (고딕)', card('') + `<div class="dock">${strip('')}${choices}${tabs('Words')}</div>`, 'gothic'),
+  phone('3. 타이핑', card('사라') + `<div class="dock">${strip('사라')}${tabs('Type')}${keys}</div>`),
+  phone('4. 바로 정답', card('사람', { ok: true, badge: 'Review in 2 days' }) + `<div class="dock">${done}</div>`),
+  phone('5. 틀렸다가 정답', card('사람', { ok: true, badge: 'Review tomorrow', extra: '<div class="note"><b class="ko" lang="ko">손님</b> means “guest”. The word here is <b class="ko" lang="ko">사람</b>, “person”.</div>' }) + `<div class="dock">${done}</div>`),
+].join('');
+</script>
+</html>

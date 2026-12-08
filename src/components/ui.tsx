@@ -8,19 +8,11 @@ export function Button({ primary, className = '', ...props }: ButtonHTMLAttribut
 /** The stair world's traveler, so every screen shows the same character. */
 export function Mascot({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 8 11" shapeRendering="crispEdges" aria-hidden="true" className={`mx-auto ${className}`}>
+    <svg viewBox="0 0 12 15" shapeRendering="crispEdges" aria-hidden="true" className={`mx-auto ${className}`}>
       {SPRITE.flatMap((row, y) =>
         [...row].map((c, x) => PALETTE[c] && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={PALETTE[c]} />),
       )}
     </svg>
-  );
-}
-
-export function SampleNotice() {
-  return (
-    <p className="rounded bg-amber-100 px-2 py-1 text-xs text-amber-900">
-      Draft content, not yet reviewed. Development build.
-    </p>
   );
 }
 

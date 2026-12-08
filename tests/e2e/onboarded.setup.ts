@@ -10,6 +10,6 @@ setup('finish setup with the default choices', async ({ page }) => {
   await page.getByRole('button', { name: 'Use Word cards' }).click();
   await expect(page.getByRole('button', { name: '5', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Start learning' }).click();
-  await expect(page.getByRole('button', { name: 'Start today’s study' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start study' })).toBeVisible();
   await page.context().storageState({ path: 'playwright/.auth/onboarded.json', indexedDB: true });
 });

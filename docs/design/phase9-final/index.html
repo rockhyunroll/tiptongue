@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Korvoca 홈·학습 통합 시안</title>
+<!-- Sketches only, not part of the app (D-033, D-034). World art is ours; nothing copied from other apps. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { --ink:#252527; --soft:#6f7a82; --green:#14804d; --deep:#0b5a35; --blank:#dbe8ff; --ko:'Noto Serif KR', serif; padding: 24px; background: #d9dce1; color: var(--ink); font: 15px/1.5 Pretendard, system-ui, sans-serif; word-break: keep-all; }
+  main { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; }
+  h2 { font-size: 16px; margin-bottom: 8px; text-align: center; }
+  .phone { position: relative; width: 360px; height: 720px; overflow: hidden; display: flex; flex-direction: column; }
+  .ko { font-family: var(--ko); }
+  /* home */
+  .world { position: relative; flex: 1; min-height: 0; }
+  .world > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .chip { position: absolute; background: #ffffffe6; border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: 14px; box-shadow: 0 3px 10px #1d5a7a2e; }
+  .height { position: absolute; top: 14px; width: 100%; text-align: center; font-size: 30px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 #2c6f8f; }
+  .height small { display: block; font-size: 13px; }
+  .gauge { position: absolute; right: 14px; top: 130px; bottom: 150px; width: 36px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #ffffffd9; border-radius: 99px; padding: 8px 0; font-size: 11px; font-weight: 800; color: var(--soft); }
+  .track { flex: 1; width: 10px; border-radius: 9px; background: #d5e5ea; display: flex; align-items: flex-end; overflow: hidden; }
+  .track i { width: 100%; background: #2fae68; }
+  .actions { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .actions .row { display: flex; gap: 10px; width: 100%; }
+  .pill { border-radius: 99px; padding: 16px; text-align: center; font-weight: 800; font-size: 16px; color: #fff; background: var(--green); box-shadow: 0 4px 0 var(--deep); }
+  .pill.white { background: #fff; color: var(--ink); box-shadow: 0 4px 0 #cfd8dc; padding-inline: 18px; }
+  .note { font-size: 12px; font-weight: 700; color: #234; background: #ffffffc9; border-radius: 99px; padding: 3px 12px; }
+  nav { display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; padding: 9px 4px 12px; text-align: center; font-size: 11px; font-weight: 700; color: #a3adb5; }
+  nav i { display: block; width: 20px; height: 20px; margin: 0 auto 3px; border-radius: 6px; background: currentColor; }
+  nav .on { color: var(--ink); }
+  /* study */
+  .study { padding: 16px 18px 18px; background: linear-gradient(#d9eaf3, #eef6f8); }
+  .top { display: flex; align-items: center; justify-content: space-between; color: #6d7f8a; font-size: 20px; }
+  .count { background: #bdd3de; color: #fff; border-radius: 12px; padding: 5px 16px; font-size: 14px; font-weight: 700; }
+  .wrap { position: relative; margin-top: 44px; }
+  .badge { position: absolute; right: 12px; top: -17px; z-index: 1; padding: 6px 16px; border-radius: 99px; background: linear-gradient(100deg, #1cadbd, #4b8fe8); border: 2px solid #fff; color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px #17607a40; }
+  .card { background: #fbfbfb; border-radius: 24px; padding: 34px 22px 30px; box-shadow: 0 5px 0 #e6eaec, 0 10px 26px #2b5b7a1f; }
+  .card.ok { background: #f1fdf7; box-shadow: 0 5px 0 #dcede3, 0 10px 26px #2b5b7a1f; }
+  .sentence { font-size: 23px; line-height: 2.15; min-height: 100px; }
+  .blank { display: inline-block; vertical-align: middle; min-width: 76px; height: 46px; margin: 0 2px; padding: 0 10px; border-radius: 12px; background: var(--blank); text-align: center; line-height: 44px; font-weight: 700; }
+  .ok .blank { color: var(--green); }
+  hr { border: 0; border-top: 2px dashed #e7e9ec; margin: 22px 0 18px; }
+  .en { font-size: 17px; font-weight: 500; color: #4d5056; } .en b { color: var(--green); }
+  .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+  .hint { align-self: center; background: #fff; color: var(--soft); border-radius: 99px; padding: 8px 20px; font-size: 14px; font-weight: 700; box-shadow: 0 2px 8px #2b5b7a14; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { background: #fff; border-radius: 18px; padding: 19px 0; text-align: center; font-size: 22px; font-weight: 700; box-shadow: 0 5px 0 #e1e5e8, 0 8px 18px #2b5b7a17; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #ffffffb0; border-radius: 99px; padding: 4px; text-align: center; font-size: 13px; font-weight: 700; color: var(--soft); }
+  .tabs span { padding: 7px; border-radius: 99px; } .tabs .on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px #2b5b7a1f; }
+  .sheet { margin: auto -18px -18px; background: #fff; border-radius: 28px 28px 0 0; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 -8px 28px #2b5b7a24; }
+  .sheet strong { color: var(--green); font-size: 21px; font-weight: 800; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 13px; font-weight: 600; color: #5d636a; }
+  .three span { background: #f5f7f8; border-radius: 14px; padding: 16px 0; }
+</style>
+<main></main>
+<script>
+const r = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+const sprite = ['....hhhh....','..hhhhhhhh..','.hhhhhhhhhh.','...kkkkkk...','..kffffffk..','..ffeffeff..','..fpffffpf..','...ffffff...','..yyyyyyyy..','.yyyywwyyyy.','ffyyyyyyyyff','..yyyyyyyy..','..yyyyyyyy..','...bb..bb...','..bbb..bbb..'];
+const pal = { h:'#1f6f5c', k:'#4a3326', f:'#fbd5b0', e:'#1d2330', p:'#f29b8a', y:'#ffcb2e', w:'#fff3bd', b:'#274b6d' };
+function world() {
+  let s = '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#74c9ee"/><stop offset="1" stop-color="#e4f6fb"/></linearGradient></defs>' + r(0, 0, 100, 180, 'url(#sky)');
+  for (const [x, y, w] of [[4,44,24],[66,30,26],[70,86,30],[-6,112,34],[56,150,38],[8,166,30]]) s += r(x+5, y-4, w-12, 4, '#fff') + r(x, y, w, 5, '#fff');
+  for (const [x, y] of [[12,30],[26,42],[40,54],[54,66],[40,78],[26,90],[38,102],[52,114],[38,126],[24,138],[36,150],[50,162]])
+    s += r(x, y, 21, 3, '#59c36a') + r(x+1, y+3, 19, 5, '#b9825a') + r(x+1, y+8, 19, 2, '#8d5d3d') + r(x+3, y+3, 2, 2, '#59c36a');
+  sprite.forEach((row, j) => [...row].forEach((c, i) => { if (pal[c]) s += r(30 + i * 1.15, 72.75 + j * 1.15, 1.2, 1.2, pal[c]); }));
+  return `<svg viewBox="0 0 100 180" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">${s}</svg>`;
+}
+const nav = `<nav>${['Home', 'Words', 'League', 'Report', 'Profile'].map((t, i) => `<span class="${i ? '' : 'on'}"><i></i>${t}</span>`).join('')}</nav>`;
+const home = (button, note) => `<div class="world">${world()}
+  <span class="chip" style="left:14px;top:18px">🔥 3</span>
+  <div class="height">12<small>stairs</small></div>
+  <span class="chip" style="right:14px;top:18px">5 to review</span>
+  <div class="gauge"><span>30</span><span class="track"><i style="height:40%"></i></span><span>12</span></div>
+  <div class="actions"><span class="note">${note}</span><div class="row"><span class="pill white">Settings</span><span class="pill" style="flex:1">${button}</span></div></div>
+</div>${nav}`;
+
+const top_ = '<div class="top"><span>✕</span><span class="count">2 / 5</span><span>⋯</span></div>';
+const card = (blank, badge) => `<div class="wrap">${badge ? `<span class="badge">${badge}</span>` : ''}<div class="card ${badge ? 'ok' : ''}">
+  <p class="sentence ko" lang="ko">저 <span class="blank">${blank}</span>은 우리 반 선생님이에요.</p><hr><p class="en">That <b>person</b> is our class teacher.</p></div></div>`;
+const question = top_ + card('') + `<div class="bottom"><span class="hint">Hints</span><div class="choices ko" lang="ko">${['사람', '손님', '학생', '형'].map((w) => `<div class="tile">${w}</div>`).join('')}</div><div class="tabs"><span class="on">Words</span><span>Build</span><span>Type</span></div></div>`;
+const correct = top_ + card('사람', 'Review in 2 days') + '<div class="sheet"><strong>✓ Well done!</strong><p><b class="ko" lang="ko">사람</b> (saram) means “person; people”.</p><div class="three"><span>Listen</span><span>Word details</span><span>Report</span></div><div class="pill">Continue</div></div>';
+
+const phone = (title, body, cls = '') => `<section><h2>${title}</h2><div class="phone ${cls}">${body}</div></section>`;
+document.querySelector('main').innerHTML = [
+  phone('1. 홈, 학습 전', home('Start study (0/5)', 'Cloud Garden · draft content')),
+  phone('2. 홈, 학습 중', home('Continue study (2/5)', 'Cloud Garden · draft content')),
+  phone('3. 문제', question, 'study'),
+  phone('4. 정답', correct, 'study'),
+].join('');
+</script>
+</html>

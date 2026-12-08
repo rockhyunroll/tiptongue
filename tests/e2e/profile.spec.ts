@@ -23,7 +23,7 @@ test.afterEach(() => {
 /** Today's session (4 sample beginner words), the first word missed once with `wrong`, then back to Home. */
 async function studyWithOneMiss(page: Page, wrong = 'zzz') {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start today’s study' }).click();
+  await page.getByRole('button', { name: 'Start study' }).click();
   const done = page.getByRole('heading', { name: 'Session complete' });
   const question = page.locator('[data-question]');
   let first = true;

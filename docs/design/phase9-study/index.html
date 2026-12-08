@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Korvoca 학습 화면 시안</title>
+<!-- Sketches only, not part of the app. Fonts come from public CDNs here; the app would bundle its own. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@500;700&family=Nanum+Myeongjo:wght@400;800&display=swap">
+<style>
+  :root { --ink:#222426; --soft:#6b7280; --line:#e5e7eb; --green:#12804a; --mint:#effbf4; --blank:#dde8ff; --serif:'Gowun Batang', serif; }
+  * { box-sizing: border-box; margin: 0; }
+  body { padding: 24px; background: #d9dce1; color: var(--ink); font: 15px/1.5 Pretendard, system-ui, sans-serif; word-break: keep-all; }
+  main { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+  h2 { font-size: 17px; margin-bottom: 8px; text-align: center; }
+  .phone { position: relative; width: 360px; height: 720px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 18px 16px; background: linear-gradient(#e6f2f8, #f6faf9); }
+  .ko { font-family: var(--serif); }
+  .top { display: flex; align-items: center; gap: 12px; color: var(--soft); }
+  .bar { flex: 1; height: 8px; border-radius: 9px; background: #d3e2e8; }
+  .bar i { display: block; width: 20%; height: 100%; border-radius: 9px; background: var(--green); }
+  .card { background: #fff; border-radius: 20px; padding: 28px 20px 22px; box-shadow: 0 3px 0 #e3e8ea, 0 8px 24px #1f3a4714; }
+  .card.ok { background: var(--mint); }
+  .sentence { font-size: 25px; line-height: 2.1; }
+  .blank { display: inline-block; vertical-align: middle; min-width: 74px; height: 44px; margin: 0 2px; padding: 0 10px; border-radius: 12px; background: var(--blank); text-align: center; line-height: 42px; font-weight: 700; }
+  .blank.ok { color: var(--green); }
+  .blank.no { background: #ffe4de; color: #b4321c; }
+  .card hr { border: 0; border-top: 2px dashed var(--line); margin: 20px 0 16px; }
+  .en { color: #4b5058; font-size: 16px; }
+  .en b { color: var(--green); }
+  .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: #fff; border-radius: 16px; padding: 18px 0; text-align: center; font: 700 22px var(--serif); box-shadow: 0 4px 0 #dde3e6, 0 6px 14px #1f3a4712; }
+  .tile.used { opacity: .3; }
+  .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .tiles .tile { width: 70px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #dbe7ec; border-radius: 12px; padding: 4px; text-align: center; font-size: 13px; }
+  .tabs span { padding: 6px; } .tabs .on { background: #fff; border-radius: 9px; font-weight: 700; }
+  .hint { text-align: center; color: var(--soft); font-size: 14px; }
+  .sheet { margin: auto -16px -18px; background: #fff; border-radius: 24px 24px 0 0; padding: 22px 20px 20px; box-shadow: 0 -8px 28px #1f3a4724; display: flex; flex-direction: column; gap: 12px; }
+  .sheet strong { font-size: 20px; color: var(--green); }
+  .sheet.no strong { color: #b4321c; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 13px; color: var(--soft); }
+  .three span { background: #f5f6f7; border-radius: 12px; padding: 12px 0; }
+  .btn { background: var(--green); color: #fff; border-radius: 99px; padding: 15px; text-align: center; font-weight: 700; box-shadow: 0 4px 0 #0b5a33; }
+  .tag { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 3px 8px; background: #dde8ff; color: #2c4a80; }
+  .tag.y { background: #fdf3d3; color: #7a5b00; }
+  .word { align-self: center; background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 14px 44px; text-align: center; }
+  .word small { display: block; color: var(--soft); }
+  .word b { font: 700 38px var(--serif); }
+  .ex { border-top: 1px solid var(--line); padding: 12px 0; }
+  .ex p.ko { font-size: 17px; line-height: 1.8; } .ex p.ko b { color: var(--green); }
+  .ex p + p { font-size: 13px; color: var(--soft); } .ex p + p b { color: var(--green); }
+  .fonts { width: 100%; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+  .fonts div { background: #fff; border-radius: 14px; padding: 16px 20px; font-size: 23px; }
+  .fonts small { display: block; font: 13px Pretendard; color: var(--soft); }
+</style>
+<main>
+  <section><h2>1. 문제</h2><div class="phone">
+    <div class="top"><span>✕</span><span class="bar"><i></i></span><span>1/5</span></div>
+    <div class="card"><p class="sentence ko" lang="ko">저 <span class="blank"></span>은 우리 반 선생님이에요.</p><hr><p class="en">That <b>person</b> is our class teacher.</p></div>
+    <p class="hint">Hints</p>
+    <div class="bottom">
+      <div class="choices" lang="ko"><div class="tile">사람</div><div class="tile">손님</div><div class="tile">학생</div><div class="tile">형</div></div>
+      <div class="tabs"><span class="on">Words</span><span>Build</span><span>Type</span></div>
+    </div>
+  </div></section>
+
+  <section><h2>2. 정답</h2><div class="phone">
+    <div class="top"><span>✕</span><span class="bar"><i></i></span><span>1/5</span></div>
+    <div class="card ok"><p class="sentence ko" lang="ko">저 <span class="blank ok">사람</span>은 우리 반 선생님이에요.</p><hr><p class="en">That <b>person</b> is our class teacher.</p></div>
+    <div class="sheet">
+      <strong>✓ Correct</strong>
+      <p><span class="ko" lang="ko"><b>사람</b></span> (saram) means “person; people”.</p>
+      <div class="three"><span>Listen</span><span>Word details</span><span>Report</span></div>
+      <div class="btn">Continue</div>
+    </div>
+  </div></section>
+
+  <section><h2>3. 오답, 다시 시도</h2><div class="phone">
+    <div class="top"><span>✕</span><span class="bar"><i></i></span><span>1/5</span></div>
+    <div class="card"><p class="sentence ko" lang="ko">저 <span class="blank no">손님</span>은 우리 반 선생님이에요.</p><hr><p class="en">That <b>person</b> is our class teacher.</p></div>
+    <div class="sheet no">
+      <strong>Not quite</strong>
+      <p><span class="ko" lang="ko"><b>손님</b></span> doesn’t fit here. Look at the green word and try again.</p>
+      <div class="btn">Try again</div>
+    </div>
+  </div></section>
+
+  <section><h2>4. 조합 카드</h2><div class="phone">
+    <div class="top"><span>✕</span><span class="bar"><i></i></span><span>1/5</span></div>
+    <div class="card"><p class="sentence ko" lang="ko">저 <span class="blank">사</span>은 우리 반 선생님이에요.</p><hr><p class="en">That <b>person</b> is our class teacher.</p></div>
+    <p class="hint">Hints</p>
+    <div class="bottom">
+      <div class="tiles" lang="ko"><div class="tile used">사</div><div class="tile">람</div><div class="tile">손</div><div class="tile">님</div><div class="tile">학</div><div class="tile">생</div></div>
+      <div class="hint">Delete</div>
+      <div class="tabs"><span>Words</span><span class="on">Build</span><span>Type</span></div>
+    </div>
+  </div></section>
+
+  <section><h2>5. 단어 상세</h2><div class="phone" style="background:#f8fafb">
+    <div class="top"><span>‹ Words</span></div>
+    <div style="display:flex;gap:6px"><span class="tag">Beginner</span><span class="tag y">noun</span></div>
+    <div class="word"><small>saram</small><b lang="ko">사람</b></div>
+    <p style="text-align:center;font-size:18px;font-weight:700">person; people</p>
+    <div class="card" style="padding:6px 18px">
+      <div class="ex" style="border:0"><p class="ko" lang="ko">저 <b>사람</b>은 우리 반 선생님이에요.</p><p>That <b>person</b> is our class teacher.</p></div>
+      <div class="ex"><p class="ko" lang="ko">가: 파티에 <b>사람</b>이 많이 왔어요?<br>나: 네, 서른 명쯤 왔어요.</p><p>A: Did a lot of <b>people</b> come to the party?<br>B: Yes, about thirty came.</p></div>
+      <div class="ex"><p class="ko" lang="ko">한국 <b>사람</b>은 김치를 자주 먹어요.</p><p>Korean <b>people</b> often eat kimchi.</p></div>
+    </div>
+  </div></section>
+
+  <div class="fonts" lang="ko">
+    <div style="font-family:'Gowun Batang'"><small>㉮ 고운바탕 (위 시안에 사용, 부드러움)</small>저 사람은 우리 반 선생님이에요.</div>
+    <div style="font-family:'Noto Serif KR';font-weight:500"><small>㉯ 본명조 Noto Serif KR (또렷함)</small>저 사람은 우리 반 선생님이에요.</div>
+    <div style="font-family:'Nanum Myeongjo'"><small>㉰ 나눔명조 (책 느낌)</small>저 사람은 우리 반 선생님이에요.</div>
+  </div>
+</main>
+</html>

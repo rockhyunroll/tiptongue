@@ -12,6 +12,12 @@ test.afterEach(() => expect(errors).toEqual([]));
 
 const heading = (page: Page, name: string) => expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 const choose = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+/** End session sits in the study screen's ⋯ menu; the free-limit screen shows the button directly. */
+async function endSession(page: Page) {
+  const button = page.getByRole('button', { name: 'End session', exact: true });
+  if (!(await button.isVisible())) await page.getByLabel('Session menu').click();
+  await button.click();
+}
 const nextReview = (page: Page) => page.getByTestId('next-review');
 
 /** The stored card of a word, read with plain IndexedDB in the page (no app code). */
@@ -42,10 +48,10 @@ const storedCard = (page: Page, wordId: string) =>
 async function learnFirstWord(page: Page) {
   await page.clock.install({ time: new Date(2026, 11, 3, 12) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start today’s study' }).click();
+  await page.getByRole('button', { name: 'Start study' }).click();
   await choose(page, '물'); // word cards: Hard, due in 2 days
   await heading(page, 'Correct');
-  await expect(nextReview(page)).toHaveText('Next review: Dec 5, 2026.');
+  await expect(nextReview(page)).toHaveText('Review in 2 days');
 }
 
 test('a word learned today is due on its date, reviewed from the stored card, and rescheduled', async ({ page }) => {
@@ -58,7 +64,7 @@ test('a word learned today is due on its date, reviewed from the stored card, an
   // Ended, so its words are free for later sessions (an open session keeps its words to itself).
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.locator('[data-question]')).toBeVisible();
-  await page.getByRole('button', { name: 'End session' }).click();
+  await endSession(page);
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByTestId('due')).toHaveText('Reviews due: 0');
 
@@ -66,11 +72,11 @@ test('a word learned today is due on its date, reviewed from the stored card, an
   await page.clock.setSystemTime(new Date(2026, 11, 5, 8));
   await page.reload();
   await expect(page.getByTestId('due')).toHaveText('Reviews due: 1');
-  await page.getByRole('button', { name: 'Start today’s study' }).click();
+  await page.getByRole('button', { name: 'Start study' }).click();
   await expect(page.locator('[data-question="mul-2"]')).toBeVisible(); // the review comes first, next sentence
   await choose(page, '물');
   await heading(page, 'Correct');
-  await expect(nextReview(page)).toHaveText(/^Next review: [A-Z][a-z]{2} \d+, 202\d\.$/);
+  await expect(nextReview(page)).toHaveText(/^Review in \d+ days$/);
   const second = await storedCard(page, 'mul');
   expect(second).toMatchObject({ dueIsDate: true, reps: 2, version: 2 });
   expect(second.due).toBeGreaterThan(new Date(2026, 11, 7).getTime());
@@ -80,7 +86,7 @@ test('studying a word before its review date keeps the schedule and says so', as
   await learnFirstWord(page);
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.locator('[data-question]')).toBeVisible();
-  await page.getByRole('button', { name: 'End session' }).click();
+  await endSession(page);
   await page.getByRole('link', { name: 'Back to Home' }).click();
 
   await page.clock.setSystemTime(new Date(2026, 11, 4, 12));
@@ -93,7 +99,8 @@ test('studying a word before its review date keeps the schedule and says so', as
   await page.getByRole('button', { name: 'Start extra study' }).click();
   await choose(page, '물');
   await heading(page, 'Correct');
-  await expect(nextReview(page)).toHaveText('Studied before its review date, so the schedule stays: next review Dec 5, 2026.');
+  await expect(nextReview(page)).toHaveText('Review tomorrow');
+  await expect(page.getByText('Studied before its review date, so the date stays.')).toBeVisible();
   const card = await storedCard(page, 'mul');
   expect(card).toMatchObject({ reps: 1, version: 1 });
   expect(card.due - new Date(2026, 11, 5, 12).getTime()).toBeLessThan(60_000);

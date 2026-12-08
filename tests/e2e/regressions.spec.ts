@@ -10,17 +10,8 @@ const answerOf = (id: string) => questions.find((q) => q.questionId === id)!.exp
 declare global {
   interface Window {
     speech: { log: string[]; speaking: string[] };
-    revealed: boolean;
   }
 }
-/** Notes whether the answer to the first question (물) was ever on screen as a hint. */
-const watchReveal = (page: Page) =>
-  page.addInitScript(() => {
-    window.revealed = false;
-    new MutationObserver(() => {
-      if (document.body?.innerText.includes('Answer: 물')) window.revealed = true;
-    }).observe(document, { subtree: true, childList: true, characterData: true });
-  });
 const fakeSpeech = (page: Page) =>
   page.addInitScript(() => {
     window.speech = { log: [], speaking: [] };
@@ -47,9 +38,15 @@ const speaking = (page: Page) => page.evaluate(() => window.speech.speaking);
 const spoken = (page: Page) => page.evaluate(() => window.speech.log);
 const SENTENCE = '목이 말라서 물을 마셨어요.';
 
-const startButton = (page: Page) => page.getByRole('button', { name: 'Start today’s study' });
+const startButton = (page: Page) => page.getByRole('button', { name: 'Start study' });
 const heading = (page: Page, name: string) => expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 const choose = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+/** End session sits in the study screen's ⋯ menu; the free-limit screen shows the button directly. */
+async function endSession(page: Page) {
+  const button = page.getByRole('button', { name: 'End session', exact: true });
+  if (!(await button.isVisible())) await page.getByLabel('Session menu').click();
+  await button.click();
+}
 async function start(page: Page) {
   await page.goto('/');
   await startButton(page).click();
@@ -106,15 +103,13 @@ test('audio stops when the screen is left by browser navigation', async ({ page 
   expect(await speaking(page)).toEqual([]);
 });
 
-test('hearing the answer as a hint never counts as a clean answer, even after reload', async ({ page }) => {
-  await fakeSpeech(page);
+test('seeing the answer never counts as a clean answer, even after reload', async ({ page }) => {
   await start(page);
-  await page.getByText('Hints (the word will come back)').click();
-  await choose(page, 'Listen');
-  // Phase 3.2: the answer plays only once the hint is saved, so wait for it.
-  await expect.poll(() => spoken(page)).toEqual(['물']);
+  await choose(page, 'Hint');
+  await choose(page, 'Show answer');
+  await expect(page.getByTestId('blank')).toHaveText('물');
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
+  await expect(page.getByTestId('blank')).not.toHaveText('물');
   await choose(page, '물');
   await heading(page, 'Correct, with a hint');
   await expect(page.getByText('You will see this sentence again')).toBeVisible();
@@ -133,7 +128,7 @@ test('Home moves to the new day without a reload', async ({ page }) => {
   await expect(page.getByTestId('today')).toHaveText('0/5');
   await expect(page.getByText('Free words used today: 0/5')).toBeVisible();
   await expect(startButton(page)).toBeVisible();
-  await expect(page.getByRole('button', { name: /Resume session from 2026-12-03/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Continue session from 2026-12-03/ })).toBeVisible();
 });
 
 test('Home refreshes when the app comes back to the foreground', async ({ page, context }) => {
@@ -145,42 +140,20 @@ test('Home refreshes when the app comes back to the foreground', async ({ page, 
   await heading(other, 'Correct');
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByTestId('today')).toHaveText('1/5');
-  await expect(page.getByRole('button', { name: /Resume/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Continue (study|session)/ })).toBeVisible();
 });
 
-test('a mode change cancels hint audio, and autoplay can be turned off', async ({ page }) => {
+test('autoplay can be turned off', async ({ page }) => {
   await fakeSpeech(page);
   await page.goto('/profile');
   await page.getByLabel('Play audio on the result screen').uncheck();
   await start(page);
-  await page.getByText('Hints (the word will come back)').click();
-  await choose(page, 'Listen');
-  await expect.poll(() => speaking(page)).toEqual(['물']); // Phase 3.2: plays once the hint is saved
-  await page.getByRole('button', { name: 'Build', exact: true }).click();
-  await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: 'Syllables' }).click();
-  expect(await speaking(page)).toEqual([]);
-  await page.getByTestId('tile').getByText('물', { exact: true }).click();
-  await heading(page, 'Correct, with a hint');
-  expect(await spoken(page)).toEqual(['물']);
+  await choose(page, '물');
+  await heading(page, 'Correct');
+  expect(await spoken(page)).toEqual([]);
   await choose(page, 'Play sentence');
   expect(await speaking(page)).toEqual([SENTENCE]);
 });
-
-for (const mode of ['Syllables', 'Jamo'] as const) {
-  test(`removing wrong cards leaves only the answer cards (${mode})`, async ({ page }) => {
-    await start(page);
-    await page.getByRole('button', { name: 'Build', exact: true }).click();
-    await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: mode }).click();
-    const parts = mode === 'Syllables' ? ['물'] : ['ㅁ', 'ㅜ', 'ㄹ'];
-    expect(await page.getByTestId('tile').count()).toBeGreaterThan(parts.length);
-    await page.getByText('Hints (the word will come back)').click();
-    await choose(page, 'Remove wrong cards');
-    await expect(page.getByTestId('tile')).toHaveCount(parts.length);
-    expect((await page.getByTestId('tile').allTextContents()).sort()).toEqual([...parts].sort());
-    for (const part of parts) await page.getByTestId('tile').getByText(part, { exact: true }).click();
-    await heading(page, 'Correct, with a hint');
-  });
-}
 
 test('End session asks first, keeps finished words and allows a new session', async ({ page }) => {
   await start(page);
@@ -188,16 +161,16 @@ test('End session asks first, keeps finished words and allows a new session', as
   await choose(page, 'Continue');
   await expect(page.locator('[data-question="hakgyo-1"]')).toBeVisible();
   page.once('dialog', (d) => d.dismiss());
-  await choose(page, 'End session');
+  await endSession(page);
   await expect(page.locator('[data-question="hakgyo-1"]')).toBeVisible();
   page.once('dialog', (d) => d.accept());
-  await choose(page, 'End session');
+  await endSession(page);
   await heading(page, 'Session ended');
   await expect(page.getByText('You finished 1 of 4 words.')).toBeVisible();
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByTestId('today')).toHaveText('1/5');
   await expect(page.getByText('Free words used today: 2/5')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Resume/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Continue (study|session)/ })).toHaveCount(0);
   await startButton(page).click();
   await expect(page.getByTestId('progress')).toHaveText('0/3');
 });
@@ -285,35 +258,18 @@ test('End session on the free-limit screen asks first', async ({ page, context }
   await choose(page, 'Continue');
   await expect(page.getByRole('alert')).toContainText('5 free words');
   page.once('dialog', (d) => d.dismiss());
-  await choose(page, 'End session');
+  await endSession(page);
   await expect(page.getByRole('alert')).toContainText('5 free words');
   await other.goto('/');
-  await expect(other.getByRole('button', { name: /Resume/ })).toBeVisible();
+  await expect(other.getByRole('button', { name: /Continue (study|session)/ })).toBeVisible();
   page.once('dialog', (d) => d.accept());
-  await choose(page, 'End session');
+  await endSession(page);
   await heading(page, 'Session ended');
   await expect(page.getByText('You finished 5 of 10 words.')).toBeVisible();
   await other.reload();
-  await expect(other.getByRole('button', { name: /Resume/ })).toHaveCount(0);
+  await expect(other.getByRole('button', { name: /Continue (study|session)/ })).toHaveCount(0);
   await expect(other.getByText('Free words used today: 5/5')).toBeVisible();
 });
-
-for (const hint of ['Listen', 'Show answer'] as const) {
-  test(`a hint from a stale tab neither plays nor shows the answer (${hint})`, async ({ page, context }) => {
-    await fakeSpeech(page);
-    await watchReveal(page);
-    await start(page);
-    const other = await context.newPage();
-    await other.goto(page.url());
-    await choose(other, '물');
-    await heading(other, 'Correct'); // shown only after the other tab's answer is saved
-    await page.getByText('Hints (the word will come back)').click();
-    await choose(page, hint);
-    await expect(page.getByRole('alert')).toContainText('another tab');
-    expect(await spoken(page)).toEqual([]);
-    expect(await page.evaluate(() => window.revealed)).toBe(false);
-  });
-}
 
 test('using up every word meets the goal at the last answer, before Continue', async ({ page }) => {
   await page.goto('/profile');
@@ -328,7 +284,7 @@ test('using up every word meets the goal at the last answer, before Continue', a
   await page.goto('/');
   await expect(page.getByTestId('today')).toHaveText('4/5');
   await expect(page.getByText('Daily goal reached.')).toBeVisible();
-  await page.getByRole('button', { name: /Resume/ }).click();
+  await page.getByRole('button', { name: /Continue (study|session)/ }).click();
   await choose(page, 'Continue');
   await heading(page, 'Session complete');
 });
@@ -343,9 +299,9 @@ test('Home shows the goal that applies today', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('today')).toHaveText('1/5'); // the open session's goal
   await expect(page.getByText('Daily goal reached.')).toHaveCount(0);
-  await page.getByRole('button', { name: /Resume/ }).click();
+  await page.getByRole('button', { name: /Continue (study|session)/ }).click();
   page.once('dialog', (d) => d.accept());
-  await choose(page, 'End session');
+  await endSession(page);
   await heading(page, 'Session ended');
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByTestId('today')).toHaveText('1/1'); // no open session: the setting applies
@@ -364,7 +320,7 @@ test('an ended session never autoplays when opened again', async ({ page }) => {
   await choose(page, '물');
   await heading(page, 'Correct');
   page.once('dialog', (d) => d.accept());
-  await choose(page, 'End session');
+  await endSession(page);
   await heading(page, 'Session ended');
   await page.reload();
   await heading(page, 'Session ended');
@@ -389,14 +345,14 @@ test('two tabs starting at once share one session and one charge', async ({ page
   await expect(startButton(other)).toBeVisible();
   // Clicked in the same instant: a Playwright click would wait for the other tab's Home to refresh first.
   const press = () =>
-    [...document.querySelectorAll('button')].find((b) => b.textContent === 'Start today’s study')!.click();
+    [...document.querySelectorAll('button')].find((b) => b.textContent!.startsWith('Start study'))!.click();
   await Promise.all([page.evaluate(press), other.evaluate(press)]);
   await expect(page).toHaveURL(/\/study\//);
   await expect(other).toHaveURL(/\/study\//);
   expect(page.url()).toBe(other.url());
   const home = await context.newPage();
   await home.goto('/');
-  await expect(home.getByRole('button', { name: /Resume/ })).toHaveCount(1);
+  await expect(home.getByRole('button', { name: /Continue (study|session)/ })).toHaveCount(1);
   await expect(home.getByText('Free words used today: 1/5')).toBeVisible();
 });
 
@@ -407,8 +363,11 @@ const watchHints = (page: Page) =>
     const w = window as unknown as { hintSeen: boolean; minTiles: number };
     w.hintSeen = false;
     w.minTiles = Infinity;
+    (w as { answerSeen?: boolean }).answerSeen = false;
     new MutationObserver(() => {
-      if (document.querySelector('[aria-label="Used hints"]')?.textContent?.trim()) w.hintSeen = true;
+      const said = document.querySelector('[aria-label="Used hints"]')?.textContent?.trim();
+      if (said) w.hintSeen = true;
+      (w as { answerSeen?: boolean }).answerSeen ||= Boolean(said?.includes('Answer:'));
       const tiles = document.querySelectorAll('[data-testid="tile"]').length;
       if (tiles) w.minTiles = Math.min(w.minTiles, tiles);
     }).observe(document, { subtree: true, childList: true, characterData: true });
@@ -444,19 +403,17 @@ const stored = (page: Page) =>
   );
 const storedHints = async (page: Page) => (await stored(page)).hints;
 
+/** Input method, question, and whether a hint was already taken (so the button reads "Show answer"). */
 const HINT_CASES = [
-  ['Meaning', 'mul-1'],
-  ['Initial consonants', 'mul-1'],
-  ['Reveal a syllable', 'hakgyo-1'],
-  ['Listen', 'mul-1'],
-  ['Remove wrong cards', 'mul-1'],
-  ['Show answer', 'mul-1'],
+  ['initials', 'Syllables', 'mul-1', false],
+  ['first syllable', 'Syllables', 'hakgyo-1', false],
+  ['remove cards', 'Words', 'mul-1', false],
+  ['show answer', 'Syllables', 'mul-1', true],
 ] as const;
 
-for (const [hint, questionId] of HINT_CASES) {
+for (const [name, method, questionId, hinted] of HINT_CASES) {
   for (const failure of ['stale tab', 'failed save'] as const) {
-    test(`an unrecorded hint is never shown or played: ${hint}, ${failure}`, async ({ page, context }) => {
-      await fakeSpeech(page);
+    test(`an unrecorded hint is never shown: ${name}, ${failure}`, async ({ page, context }) => {
       await watchHints(page);
       await start(page);
       if (questionId === 'hakgyo-1') {
@@ -464,17 +421,26 @@ for (const [hint, questionId] of HINT_CASES) {
         await choose(page, 'Continue');
       }
       await expect(page.locator(`[data-question="${questionId}"]`)).toBeVisible();
-      await modeButton(page, 'Build').click();
-      await modeButton(page, 'Syllables').click();
-      const tiles = await page.getByTestId('tile').count();
+      if (method === 'Syllables') {
+        await modeButton(page, 'Build').click();
+        await modeButton(page, 'Syllables').click();
+      }
+      const inputMode = method === 'Words' ? 'wordCard' : 'syllableCard';
       // Both saves of the mode change are done before anything is made to fail.
-      await expect.poll(() => stored(page)).toEqual({ hints: [], mode: 'syllableCard', preferred: 'syllableCard' });
+      await expect.poll(async () => (await stored(page)).mode).toBe(inputMode);
+      await expect.poll(async () => (await stored(page)).preferred).toBe(inputMode);
+      if (hinted) {
+        await choose(page, 'Hint');
+        await expect(page.getByTestId('blank')).toHaveText('ㅁ');
+        // What counts from here is whether the answer ever shows, not the clue already on record.
+        await page.evaluate(() => Object.assign(window, { hintSeen: false }));
+      }
+      const tiles = method === 'Words' ? await page.locator('.grid-cols-2 > button').count() : await page.getByTestId('tile').count();
       if (failure === 'stale tab') {
         const other = await context.newPage();
         await other.goto(page.url());
-        await other.getByText('Hints (the word will come back)').click();
-        await other.getByRole('button', { name: 'Meaning', exact: true }).click();
-        await expect(other.getByText(/^Meaning:/)).toBeVisible(); // saved there first
+        await choose(other, hinted ? 'Show answer' : 'Hint');
+        await expect.poll(async () => (await storedHints(other)).length).toBe(hinted ? 2 : 1); // saved there first
       } else {
         await page.evaluate(() => {
           IDBObjectStore.prototype.put = () => {
@@ -482,12 +448,14 @@ for (const [hint, questionId] of HINT_CASES) {
           };
         });
       }
-      const heard = (await spoken(page)).length; // earlier result-screen audio does not count
-      await page.getByText('Hints (the word will come back)').click();
-      await choose(page, hint);
+      await choose(page, hinted ? 'Show answer' : 'Hint');
       await expect(page.getByRole('alert')).toContainText(failure === 'stale tab' ? 'another tab' : 'could not be saved');
-      expect((await spoken(page)).slice(heard)).toEqual([]);
-      expect(await hintTrace(page)).toEqual({ hintSeen: false, minTiles: tiles });
+      const trace = await hintTrace(page);
+      // The clue recorded earlier may be re-rendered, but "Answer:" must never appear.
+      if (hinted) expect(await page.evaluate(() => (window as unknown as { answerSeen: boolean }).answerSeen)).toBe(false);
+      else expect(trace.hintSeen).toBe(false);
+      if (method === 'Syllables') expect(trace.minTiles).toBe(tiles);
+      else expect(tiles).toBe(4);
     });
   }
 }
@@ -515,8 +483,7 @@ for (const failure of [false, true]) {
     await watchHints(page);
     await start(page);
     await modeButton(page, 'Words').click();
-    await page.getByText('Hints (the word will come back)').click();
-    await choose(page, 'Remove wrong cards');
+    await choose(page, 'Hint');
     await expect.poll(() => storedHints(page)).toEqual(['removeCards']);
     if (failure) {
       await page.evaluate(() => {
@@ -536,14 +503,12 @@ for (const failure of [false, true]) {
   });
 }
 
-test('a quick double click on a hint records and plays it once', async ({ page }) => {
-  await fakeSpeech(page);
+test('a quick double click on a hint records it once and does not reveal the answer', async ({ page }) => {
   await start(page);
-  await page.getByText('Hints (the word will come back)').click();
-  await page.getByRole('button', { name: 'Listen', exact: true }).dblclick();
-  await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
-  await expect.poll(() => storedHints(page)).toEqual(['audio']);
-  expect(await spoken(page)).toEqual(['물']);
+  await page.getByRole('button', { name: 'Hint', exact: true }).dblclick();
+  await expect(page.getByRole('button', { name: 'Show answer' })).toBeEnabled();
+  await expect.poll(() => storedHints(page)).toEqual(['removeCards']);
+  await expect(page.getByTestId('blank')).not.toHaveText('물');
 });
 
 // ---- Phase 3 final: a held Enter must not spend correction tries ----

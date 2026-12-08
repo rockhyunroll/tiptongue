@@ -67,16 +67,14 @@ export function revealed(answer: string, count: number): string {
   return [...answer].map((c) => (c === ' ' ? ' ' : shown++ < count ? c : '○')).join('');
 }
 
-export function availableHints(q: Question, mode: InputMode, used: HintKind[]): HintKind[] {
-  const spelled = mode !== 'wordCard';
+/**
+ * What the single Hint button records (D-036): the first syllable (two from four syllables up).
+ * Word cards drop two wrong cards instead, as a first syllable would pick the card; a one-syllable
+ * answer gets its initial consonant, as its first syllable is the answer.
+ */
+export function hintFor(q: Question, mode: InputMode): HintKind[] {
+  if (mode === 'wordCard') return ['removeCards'];
   const syllables = normalize(q.expectedAnswer).length;
-  const all: [HintKind, boolean][] = [
-    ['meaning', !used.includes('meaning')],
-    ['initials', spelled && !used.includes('initials')],
-    ['syllable', spelled && used.filter((u) => u === 'syllable').length < syllables - 1], // never the last one
-    ['audio', true],
-    ['removeCards', mode !== 'typing' && !used.includes('removeCards')],
-    ['reveal', !used.includes('reveal')],
-  ];
-  return all.filter(([, ok]) => ok).map(([kind]) => kind);
+  if (syllables === 1) return ['initials'];
+  return syllables < 4 ? ['syllable'] : ['syllable', 'syllable'];
 }

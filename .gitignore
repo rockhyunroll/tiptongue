@@ -8,3 +8,6 @@ playwright-report/
 *.tsbuildinfo
 playwright/.auth/
 .playwright-mcp/
+
+# 참고용 타사 앱 스크린샷 (저작권, 커밋 금지)
+docs/design/reference/

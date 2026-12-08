@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { Button, SampleNotice, SimNotice } from '../../components/ui';
+import { Button, SimNotice } from '../../components/ui';
 import type { Vocabulary } from '../../data/content-schema';
 import type { Level } from '../../data/types';
 import { normalize } from '../../domain/grading/grade';
 import { study } from '../app-study';
 import { ReportProblem } from '../report/ReportProblem';
 import { LEVELS } from '../onboarding/Onboarding';
+import { Translation } from '../study/Question';
 import { speak, useKoreanVoice } from '../study/speech';
 
 type Library = Awaited<ReturnType<typeof study.library>>;
@@ -59,9 +60,9 @@ function Star({ lib, wordId, onChange }: { lib: Library; wordId: string; onChang
 function WordRow({ v, lib }: { v: Vocabulary; lib: Library }) {
   return (
     <li>
-      <Link to={`/words/${v.wordId}`} className="flex min-h-11 items-center justify-between gap-2 border-b py-2">
+      <Link to={`/words/${v.wordId}`} className="flex min-h-14 items-center justify-between gap-2 rounded-2xl bg-white px-4 py-2 shadow-sm">
         <span>
-          <b lang="ko">{v.lemma}</b> {v.meaningsEn.join(', ')}
+          <b lang="ko" className="mr-2 font-serif text-lg">{v.lemma}</b> <span className="text-slate-600">{v.meaningsEn.join(', ')}</span>
           {lib.saved.has(v.wordId) && <span aria-label="saved"> ★</span>}
         </span>
         <span className="shrink-0 text-sm text-slate-600">{status(lib, v.wordId)}</span>
@@ -80,7 +81,6 @@ export function Words() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Words</h1>
-      {study.content.isSample && <SampleNotice />}
       <input
         type="search"
         aria-label="Search words"
@@ -92,13 +92,13 @@ export function Words() {
       {!query.trim() && (
         <div role="group" aria-label="Level" className="grid grid-cols-3 gap-1">
           {LEVELS.map(([l, label]) => (
-            <Button key={l} aria-pressed={level === l} primary={level === l} onClick={() => setLevel(l)}>
+            <Button key={l} className="px-1! text-sm" aria-pressed={level === l} primary={level === l} onClick={() => setLevel(l)}>
               {label}
             </Button>
           ))}
         </div>
       )}
-      <ul aria-label="Word list">
+      <ul aria-label="Word list" className="space-y-2">
         {list.map((v) => (
           <WordRow key={v.wordId} v={v} lib={lib} />
         ))}
@@ -128,7 +128,7 @@ export function SavedWords() {
       {lib.settings.plan !== 'paid' ? (
         <p>Saved words are a paid feature.{list.length ? ' Your saved words are kept and come back with the paid plan.' : ''}</p>
       ) : list.length ? (
-        <ul aria-label="Saved word list">
+        <ul aria-label="Saved word list" className="space-y-2">
           {list.map((v) => (
             <WordRow key={v.wordId} v={v} lib={lib} />
           ))}
@@ -154,7 +154,6 @@ export function WordDetail() {
   const examples = study.content.questions.filter((q) => q.wordId === v.wordId);
   // Only what the content has; nothing is filled in (docs/03).
   const extra: [string, string | undefined][] = [
-    ['Romanization', v.romanization],
     ['Other meanings', v.otherMeanings?.join(', ')],
     ['Forms', v.inflections?.join(', ')],
     ['Similar words', v.synonyms?.join(', ')],
@@ -163,13 +162,18 @@ export function WordDetail() {
   ];
   return (
     <div className="space-y-3">
-      <h1 className="text-3xl font-bold" lang="ko">
-        {v.lemma}
-      </h1>
-      {study.content.isSample && <SampleNotice />}
-      <p>
-        {v.pos} · {v.meaningsEn.join(', ')} · {LEVELS.find(([l]) => l === v.level)![1]} · {status(lib, v.wordId)}
+      <p className="flex flex-wrap gap-1.5 text-xs font-bold">
+        <span className="rounded-md bg-[#dbe8ff] px-2 py-1 text-[#2c4a80]">{LEVELS.find(([l]) => l === v.level)![1]}</span>
+        <span className="rounded-md bg-[#fff6d2] px-2 py-1 text-[#7a5b00]">{v.pos}</span>
+        <span className="rounded-md bg-white px-2 py-1 text-slate-600">{status(lib, v.wordId)}</span>
       </p>
+      <div className="study-card text-center">
+        {v.romanization && <p className="text-sm text-slate-500">{v.romanization}</p>}
+        <h1 className="font-serif text-4xl font-bold" lang="ko">
+          {v.lemma}
+        </h1>
+        <p className="mt-2 text-lg font-bold">{v.meaningsEn.join(', ')}</p>
+      </div>
       <dl className="space-y-1">
         {extra
           .filter(([, value]) => value)
@@ -187,16 +191,20 @@ export function WordDetail() {
       )}
       <Star lib={lib} wordId={v.wordId} onChange={() => void reload()} />
       <h2 className="font-bold">Examples</h2>
-      <ul aria-label="Examples" className="space-y-3">
-        {examples.map((q) => {
+      <ul aria-label="Examples" className="space-y-2">
+        {examples.map((q, i) => {
           const sentence = q.koreanText.replace('{{blank}}', q.expectedAnswer);
+          const [before, after] = q.koreanText.split('{{blank}}');
           return (
-            <li key={q.questionId} className="whitespace-pre-line">
-              <span lang="ko">{sentence}</span>
-              <br />
-              <span className="text-slate-600">{q.englishText}</span>
+            <li key={q.questionId} className="rounded-2xl bg-white p-4 shadow-sm">
+              <p lang="ko" className="font-serif text-lg leading-relaxed whitespace-pre-line">
+                {before}
+                <b className="text-[#14804d]">{q.expectedAnswer}</b>
+                {after}
+              </p>
+              <Translation question={q} highlight />
               {hasVoice && (
-                <Button className="mt-1 block" aria-label={`Play example ${examples.indexOf(q) + 1}`} onClick={() => speak(sentence, rate)}>
+                <Button className="mt-2" aria-label={`Play example ${i + 1}`} onClick={() => speak(sentence, rate)}>
                   Play
                 </Button>
               )}

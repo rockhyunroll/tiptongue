@@ -1,26 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ReportProblem } from '../report/ReportProblem';
 import { Link, useParams } from 'react-router';
-import { Button, Mascot, SampleNotice } from '../../components/ui';
+import { Button, Mascot } from '../../components/ui';
 import { StaleSessionError } from '../../data/repository';
 import type { Draft } from '../../data/study';
 import type { HintKind, InputMode, Session, UserSettings } from '../../data/types';
 import { MAX_CORRECTIONS } from '../../domain/grading/attempts';
-import { availableHints, initials, revealed } from '../../domain/learning/cards';
+import { hintFor, initials, revealed } from '../../domain/learning/cards';
+import { localDate } from '../../domain/learning/usage';
 import { study, growth } from '../app-study';
 import { AnswerArea, onScreen } from './AnswerArea';
 import { ModeTabs } from './ModeTabs';
 import { emptyBlank, Sentence, Translation } from './Question';
 import { speak, stopSpeech, useKoreanVoice } from './speech';
-
-const HINTS: Record<HintKind, string> = {
-  meaning: 'Meaning',
-  initials: 'Initial consonants',
-  syllable: 'Reveal a syllable',
-  audio: 'Listen',
-  reveal: 'Show answer',
-  removeCards: 'Remove wrong cards',
-};
 
 type Problem = 'stale' | 'save' | 'limit' | 'missing' | null;
 
@@ -52,12 +44,8 @@ function Study({ sessionId }: { sessionId: string }) {
       alive.current = false;
     };
   }, []);
-  // Bumped whenever audio is stopped, so a hint saved afterwards does not start playing.
-  const audioEpoch = useRef(0);
-  const silence = useCallback(() => {
-    audioEpoch.current++;
-    stopSpeech();
-  }, []);
+  // The answer shown in grey by "Show answer"; any further input takes it away (D-036).
+  const [peek, setPeek] = useState(false);
 
   const enqueue = useCallback((work: () => Promise<void>) => {
     queue.current = queue.current.then(async () => {
@@ -107,29 +95,28 @@ function Study({ sessionId }: { sessionId: string }) {
 
   // Nothing keeps playing past the screen it belongs to: a new question, a new result, or leaving.
   // Declared before autoplay so the old audio is cancelled first.
-  useEffect(() => silence, [item?.questionId, session?.logSeq, session?.current === null, silence]);
+  useEffect(() => stopSpeech, [item?.questionId, session?.logSeq, session?.current === null]);
 
-  // Autoplay happens only on the result screen; before that, listening is a hint.
+  // Autoplay happens only on the result screen.
   const resultKey = finished && session?.status === 'active' ? `${item!.questionId}:${session!.logSeq}` : null;
   const fullSentence = question?.koreanText.replace('{{blank}}', question.expectedAnswer);
   useEffect(() => {
     if (resultKey && settings?.autoPlayAudio) speak(fullSentence!, settings.speechRate);
   }, [resultKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The word's review date as stored after this answer (docs/11 7: shown on the result screen).
-  const [schedule, setSchedule] = useState<string | null>(null);
+  // The word's review date as stored after this answer (docs/11 7), shown as a badge on the card (D-033).
+  const [schedule, setSchedule] = useState<{ badge: string; early: boolean } | null>(null);
   useEffect(() => {
     setSchedule(null);
     if (!resultKey) return;
     let current = true;
     void study.reviewOf(sessionId, item!.wordId).then((found) => {
       if (!current || !found?.dueAt) return;
-      const date = new Date(found.dueAt).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' });
-      setSchedule(
-        found.review.notAppliedReason === 'notDue'
-          ? `Studied before its review date, so the schedule stays: next review ${date}.`
-          : `Next review: ${date}.`,
-      );
+      const days = Math.round((Date.parse(localDate(new Date(found.dueAt))) - Date.parse(localDate(new Date()))) / 86_400_000);
+      setSchedule({
+        badge: days <= 0 ? 'Review today' : days === 1 ? 'Review tomorrow' : `Review in ${days} days`,
+        early: found.review.notAppliedReason === 'notDue',
+      });
     });
     return () => {
       current = false;
@@ -144,7 +131,7 @@ function Study({ sessionId }: { sessionId: string }) {
   };
   const act = (work: () => Promise<Session>) => {
     if (acting.current) return;
-    silence();
+    stopSpeech();
     acting.current = true;
     setBusy(true);
     void enqueue(async () => show(await work())).finally(() => {
@@ -194,16 +181,20 @@ function Study({ sessionId }: { sessionId: string }) {
   }
   if (session.status === 'completed') {
     return (
-      <div className="mx-auto max-w-md space-y-4 p-6 text-center">
-        <Mascot className="h-36" />
-        <h1 className="text-3xl font-bold">Session complete</h1>
-        <p>You completed {session.target} {session.target === 1 ? 'word' : 'words'}.</p>
-        {steps > 0 && (
-          <p data-testid="reward" className="card text-2xl font-bold text-green-800">
-            +{steps} {steps === 1 ? 'stair' : 'stairs'} 🎉
-          </p>
-        )}
-        <Link to="/" className="btn btn-primary block">Back to Home</Link>
+      <div className="study-bg min-h-dvh">
+        <div className="mx-auto flex min-h-[inherit] max-w-md flex-col justify-center gap-5 p-6 text-center">
+          <Mascot className="h-36" />
+          <h1 className="text-3xl font-extrabold">Session complete</h1>
+          <div className="study-card space-y-1">
+            {steps > 0 && (
+              <p data-testid="reward" className="text-4xl font-extrabold text-[#14804d]">
+                +{steps} {steps === 1 ? 'stair' : 'stairs'} 🎉
+              </p>
+            )}
+            <p className="text-slate-600">You completed {session.target} {session.target === 1 ? 'word' : 'words'}.</p>
+          </div>
+          <Link to="/" className="btn btn-primary block">Back to Home</Link>
+        </div>
       </div>
     );
   }
@@ -224,12 +215,16 @@ function Study({ sessionId }: { sessionId: string }) {
   /** Shows a draft at once and saves it behind the UI, so typing and IME never wait. */
   const draft = (patch: Draft) => {
     if (acting.current) return;
+    setPeek(false);
     setSession({ ...session, current: { ...item, ...patch } });
     void enqueue(async () => {
       saved.current = await study.update(saved.current!, patch);
     });
   };
-  const submit = (answer: string) => act(() => study.answer(saved.current!, answer));
+  const submit = (answer: string) => {
+    setPeek(false);
+    act(() => study.answer(saved.current!, answer));
+  };
   /** Applies one setting change on top of whatever is stored now. */
   const prefer = (patch: Partial<UserSettings>) => {
     setSettings({ ...settings, ...patch });
@@ -237,7 +232,8 @@ function Study({ sessionId }: { sessionId: string }) {
   };
   const setMode = (inputMode: InputMode) => {
     if (acting.current || inputMode === item.inputMode) return;
-    silence();
+    stopSpeech();
+    setPeek(false);
     const exposed = onScreen(item, question, word.level, seed);
     const patch: Draft = {
       inputMode,
@@ -261,22 +257,21 @@ function Study({ sessionId }: { sessionId: string }) {
     } else draft(patch);
     prefer({ inputMode });
   };
-  const takeHint = (kind: HintKind) => {
+  const takeHint = (kinds: HintKind[]) => {
     if (acting.current) return;
-    // Every hint reaches the screen (or the speaker) only once it is on record for this very question.
+    // A hint reaches the screen only once it is on record for this very question (D-013).
     // Until then the screen is busy, so a second click or a draft cannot slip in between.
     acting.current = true;
     setBusy(true);
-    const epoch = audioEpoch.current;
     const { questionId } = item;
     const { logSeq } = session;
     void enqueue(async () => {
       const at = saved.current!;
       if (at.current?.questionId !== questionId || at.logSeq !== logSeq || at.current.attempts.outcome) return;
-      saved.current = await study.hint(at, kind);
+      for (const kind of kinds) saved.current = await study.hint(saved.current!, kind);
       if (!alive.current) return;
       setSession(saved.current);
-      if (kind === 'audio' && audioEpoch.current === epoch) speak(question.expectedAnswer, settings.speechRate);
+      if (kinds.includes('reveal')) setPeek(true);
     }).finally(() => {
       acting.current = false;
       setBusy(false);
@@ -288,131 +283,141 @@ function Study({ sessionId }: { sessionId: string }) {
   const right = last?.verdict === 'correct' || last?.verdict === 'accepted';
   const syllablesShown = item.hints.filter((h) => h === 'syllable').length;
   const seed = `${session.sessionId}:${item.questionId}`;
-  const blank = finished ? question.expectedAnswer : emptyBlank(question.expectedAnswer, settings.showSyllableCount);
+  const answer = question.expectedAnswer;
+  // The clue stays in the blank; the full answer is there only while peeking.
+  const blank =
+    finished || peek
+      ? answer
+      : syllablesShown
+        ? revealed(answer, syllablesShown)
+        : item.hints.includes('initials')
+          ? initials(answer)
+          : emptyBlank(answer, settings.showSyllableCount);
+  const showAnswer = () => (item.hints.includes('reveal') ? setPeek(true) : takeHint(['reveal']));
 
   return (
-    <div className="mx-auto max-w-md space-y-4 p-4" data-question={item.questionId}>
-      <header className="flex items-center gap-3">
-        <Link to="/" className="flex min-h-11 min-w-11 items-center underline">Pause</Link>
-        <progress aria-label="Session progress" className="h-3 flex-1" value={done} max={session.target} />
-        <span data-testid="progress">{done}/{session.target}</span>
-        <button type="button" disabled={busy} className="min-h-11 text-sm underline" onClick={endSession}>
-          End session
-        </button>
-      </header>
-      {study.content.isSample && <SampleNotice />}
-
-      <div className="card space-y-3">
-        <Sentence question={question} blank={blank} />
-        <Translation question={question} highlight={settings.highlightTarget} />
-      </div>
-
-      {finished ? (
-        <section aria-live="polite" className="space-y-3">
-          <h2 className={`rounded-2xl p-3 text-center text-xl font-bold ${right ? 'bg-green-100 text-green-900' : 'bg-orange-100 text-orange-900'}`}>
-            {right ? (item.hints.length ? 'Correct, with a hint' : 'Correct') : 'Not this time'}
-          </h2>
-          {!right && (
-            <p>
-              Your answer: <span lang="ko">{last!.answer}</span> · Answer: <b lang="ko">{question.expectedAnswer}</b>
-            </p>
-          )}
-          {!right && <p>{item.feedback}</p>}
-          {item.attempts.outcome === 'requeue' && <p>You will see this sentence again at the end.</p>}
-          <p>
-            <b lang="ko">{word.lemma}</b> · {word.pos} · {word.meaningsEn.join(', ')}
-          </p>
-          {hasVoice ? (
-            <div className="flex gap-2">
-              <Button onClick={() => speak(word.lemma, settings.speechRate)}>Play word</Button>
-              <Button onClick={() => speak(fullSentence!, settings.speechRate)}>Play sentence</Button>
+    <div className="study-bg min-h-dvh">
+      <div className="mx-auto flex min-h-[inherit] max-w-md flex-col gap-4 p-4" data-question={item.questionId}>
+        <header className="flex items-start justify-between gap-3 text-slate-600">
+          <Link to="/" aria-label="Pause" className="flex size-11 items-center justify-center text-2xl">✕</Link>
+          <span data-testid="progress" className="mt-2 rounded-xl bg-[#5d7f91] px-4 py-1 text-sm font-bold text-white">
+            {done}/{session.target}
+          </span>
+          <progress aria-label="Session progress" className="sr-only" value={done} max={session.target} />
+          <details className="relative">
+            <summary aria-label="Session menu" className="flex size-11 list-none items-center justify-center text-2xl">⋯</summary>
+            <div className="absolute right-0 z-10 w-56 space-y-2 rounded-2xl bg-white p-3 shadow-lg">
+              <Button className="w-full" disabled={busy} onClick={endSession}>
+                End session
+              </Button>
+              <button type="button" disabled className="min-h-11 w-full text-sm text-slate-500">
+                🎤 Voice input (not available)
+              </button>
             </div>
-          ) : (
-            <p className="text-sm text-slate-600">No Korean voice on this device.</p>
-          )}
-          <details>
-            <summary>More about this word</summary>
-            <ul className="mt-2 space-y-2">
-              {study.content.questions
-                .filter((q) => q.wordId === word.wordId)
-                .map((q) => (
-                  <li key={q.questionId} className="whitespace-pre-line">
-                    <span lang="ko">{q.koreanText.replace('{{blank}}', q.expectedAnswer)}</span>
-                    <br />
-                    <span className="text-slate-600">{q.englishText}</span>
-                  </li>
-                ))}
-            </ul>
           </details>
-          <ReportProblem wordId={word.wordId} questionId={question.questionId} />
-          {schedule && (
-            <p data-testid="next-review" className="text-sm text-slate-600">
-              {schedule}
+        </header>
+
+        <div className={`study-card mt-3 py-5! ${finished && right ? 'ok' : ''}`}>
+          {finished && schedule && (
+            <p data-testid="next-review" className="review-badge">
+              {schedule.badge}
             </p>
           )}
-          <Button
-            primary
-            className="w-full"
-            disabled={busy}
-            autoFocus
-            // A held-down Enter from submitting must not skip past the feedback.
-            onKeyDown={(e) => e.repeat && e.preventDefault()}
-            onClick={() => act(() => study.next(saved.current!))}>
-            Continue
-          </Button>
-        </section>
-      ) : (
-        <>
-          {last && (
-            <p role="status" className="rounded bg-sky-100 p-2">
-              {item.feedback} Tries left: {MAX_CORRECTIONS + 1 - attempts.length}
-            </p>
-          )}
-          <ModeTabs value={item.inputMode} labels={['Words', 'Build', 'Type']} disabled={busy} onChange={setMode} />
-          <AnswerArea
-            key={item.inputMode}
-            item={item}
-            question={question}
-            level={word.level}
-            seed={seed}
-            showSyllableCount={settings.showSyllableCount}
-            useAppKeyboard={settings.useAppKeyboard}
-            busy={busy}
-            onDraft={draft}
-            onSubmit={submit}
-            onToggleKeyboard={() => prefer({ useAppKeyboard: !settings.useAppKeyboard })}
-          />
-          <button type="button" disabled className="min-h-11 text-sm text-slate-500">
-            🎤 Voice input (not available)
-          </button>
-          {settings.showHints && (
-            <details className="card py-1">
-              <summary>Hints (the word will come back)</summary>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {availableHints(question, item.inputMode, item.hints).map((kind) => (
-                  <Button key={kind} disabled={kind === 'audio' && !hasVoice} onClick={() => takeHint(kind)}>
-                    {HINTS[kind]}
-                  </Button>
-                ))}
-              </div>
-              {!hasVoice && <p className="mt-1 text-sm">Listening needs a Korean voice, which this device does not have.</p>}
-            </details>
-          )}
-          <ul aria-label="Used hints" className="space-y-1">
-            {item.hints.includes('meaning') && <li>Meaning: {question.hintData?.meaning}</li>}
-            {item.hints.includes('initials') && <li lang="ko">Initials: {initials(question.expectedAnswer)}</li>}
-            {syllablesShown > 0 && <li lang="ko">Syllables: {revealed(question.expectedAnswer, syllablesShown)}</li>}
-            {item.hints.includes('reveal') && <li lang="ko">Answer: {question.expectedAnswer}</li>}
-            {item.hints.includes('audio') && (
-              <li>
-                <Button disabled={!hasVoice} onClick={() => speak(question.expectedAnswer, settings.speechRate)}>
-                  Play again
-                </Button>
-              </li>
+          <Sentence question={question} blank={blank} peek={!finished && peek} />
+          <hr className="my-4 border-t-2 border-dashed border-slate-200" />
+          <Translation question={question} highlight={settings.highlightTarget} />
+        </div>
+
+        {finished ? (
+          <section aria-live="polite" className="sheet">
+            <h2 className={`text-xl font-extrabold ${right ? 'text-[#14804d]' : 'text-orange-700'}`}>
+              {right ? (item.hints.length ? 'Correct, with a hint' : 'Correct') : 'Not this time'}
+            </h2>
+            {!right && (
+              <p>
+                Your answer: <span lang="ko">{last!.answer}</span> · Answer: <b lang="ko">{question.expectedAnswer}</b>
+              </p>
             )}
-          </ul>
-        </>
-      )}
+            {!right && <p>{item.feedback}</p>}
+            {item.attempts.outcome === 'requeue' && <p>You will see this sentence again at the end.</p>}
+            {schedule?.early && <p className="text-sm text-slate-600">Studied before its review date, so the date stays.</p>}
+            <p>
+              <b lang="ko" className="font-serif">{word.lemma}</b> · {word.pos} · {word.meaningsEn.join(', ')}
+            </p>
+            {hasVoice ? (
+              <div className="grid grid-cols-2 gap-2">
+                <Button onClick={() => speak(word.lemma, settings.speechRate)}>Play word</Button>
+                <Button onClick={() => speak(fullSentence!, settings.speechRate)}>Play sentence</Button>
+              </div>
+            ) : (
+              <p className="text-sm text-slate-600">No Korean voice on this device.</p>
+            )}
+            <details>
+              <summary>More about this word</summary>
+              <ul className="mt-2 space-y-2">
+                {study.content.questions
+                  .filter((q) => q.wordId === word.wordId)
+                  .map((q) => (
+                    <li key={q.questionId} className="whitespace-pre-line">
+                      <span lang="ko" className="font-serif">{q.koreanText.replace('{{blank}}', q.expectedAnswer)}</span>
+                      <br />
+                      <span className="text-slate-600">{q.englishText}</span>
+                    </li>
+                  ))}
+              </ul>
+            </details>
+            <ReportProblem wordId={word.wordId} questionId={question.questionId} />
+            <Button
+              primary
+              className="min-h-13 w-full"
+              disabled={busy}
+              autoFocus
+              // A held-down Enter from submitting must not skip past the feedback.
+              onKeyDown={(e) => e.repeat && e.preventDefault()}
+              onClick={() => act(() => study.next(saved.current!))}>
+              Continue
+            </Button>
+          </section>
+        ) : (
+          <div className="mt-auto space-y-3">
+            {last && (
+              <p role="status" className="rounded-2xl bg-[#ffe3a6] p-3">
+                {item.feedback} Tries left: {MAX_CORRECTIONS + 1 - attempts.length}
+              </p>
+            )}
+            {/* The blank shows these; the list says them to screen readers. */}
+            <ul aria-label="Used hints" aria-live="polite" className="sr-only">
+              {item.hints.includes('initials') && <li lang="ko">Initials: {initials(answer)}</li>}
+              {syllablesShown > 0 && <li lang="ko">Syllables: {revealed(answer, syllablesShown)}</li>}
+              {peek && <li lang="ko">Answer: {answer}</li>}
+            </ul>
+            {settings.showHints && (
+              <div className="text-center">
+                <Button
+                  className="text-sm text-slate-600"
+                  disabled={busy}
+                  onClick={() => (item.hints.length ? showAnswer() : takeHint(hintFor(question, item.inputMode)))}>
+                  {item.hints.length ? 'Show answer' : 'Hint'}
+                </Button>
+              </div>
+            )}
+            <AnswerArea
+              key={item.inputMode}
+              item={item}
+              question={question}
+              level={word.level}
+              seed={seed}
+              showSyllableCount={settings.showSyllableCount}
+              useAppKeyboard={settings.useAppKeyboard}
+              busy={busy}
+              onDraft={draft}
+              onSubmit={submit}
+              onToggleKeyboard={() => prefer({ useAppKeyboard: !settings.useAppKeyboard })}
+            />
+            <ModeTabs value={item.inputMode} labels={['Words', 'Build', 'Type']} disabled={busy} onChange={setMode} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

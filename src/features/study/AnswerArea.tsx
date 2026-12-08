@@ -49,9 +49,9 @@ export function AnswerArea(props: Props) {
   if (item.inputMode === 'wordCard') {
     const tried = item.attempts.attempts.map((a) => a.answer);
     return (
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-3">
         {shownChoices(item, question, level, seed).map((choice) => (
-          <Button key={choice} className="text-lg" disabled={busy || tried.includes(choice)} onClick={() => props.onSubmit(choice)}>
+          <Button key={choice} className="tile" disabled={busy || tried.includes(choice)} onClick={() => props.onSubmit(choice)}>
             {choice}
           </Button>
         ))}
@@ -79,7 +79,7 @@ export function AnswerArea(props: Props) {
           autoCapitalize="off"
           spellCheck={false}
           inputMode={props.useAppKeyboard ? 'none' : 'text'}
-          className="w-full rounded-lg border border-slate-400 p-3 text-xl"
+          className="w-full rounded-2xl border border-slate-300 bg-white p-3 font-serif text-xl"
           value={item.input}
           onChange={(e) => type(e.target.value)}
           onKeyDown={(e) => {
@@ -113,7 +113,7 @@ export function AnswerArea(props: Props) {
   };
   return (
     <div className="space-y-2">
-      <output aria-label="Your answer" className="block min-h-14 rounded-lg border border-slate-400 p-3 text-xl">
+      <output aria-label="Your answer" className="block min-h-14 rounded-2xl border border-slate-300 bg-white p-3 text-center font-serif text-xl font-bold">
         {text}
       </output>
       <div className="flex flex-wrap justify-center gap-2">
@@ -122,7 +122,7 @@ export function AnswerArea(props: Props) {
             <Button
               key={i}
               data-testid="tile"
-              className="min-w-11 text-lg"
+              className="tile min-h-14! min-w-14"
               disabled={busy || item.tiles.includes(i) || (auto !== null && item.tiles.length >= auto)}
               onClick={() => pick(i)}
             >

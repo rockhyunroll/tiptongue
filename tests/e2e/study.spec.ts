@@ -22,7 +22,7 @@ const field = (page: Page) => page.getByLabel('Your answer in Korean');
 
 async function start(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start today’s study' }).click();
+  await page.getByRole('button', { name: 'Start study' }).click();
   await expect(page.locator('[data-question]')).toBeVisible();
 }
 
@@ -137,22 +137,19 @@ test('correction, hints, requeue, pause, reload and completion', async ({ page }
   await next(page);
 
   // hakgyo-1 with hints, left half-done
-  await page.getByText('Hints (the word will come back)').click();
-  for (const name of ['Meaning', 'Initial consonants', 'Reveal a syllable']) {
-    await page.getByRole('button', { name, exact: true }).click();
-  }
-  await expect(page.getByText('Initials: ㅎㄱ')).toBeVisible();
-  await expect(page.getByText('Syllables: 학○')).toBeVisible();
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+  await expect(page.getByTestId('blank')).toHaveText('학○');
+  await expect(page.getByRole('button', { name: 'Show answer' })).toBeVisible();
   await field(page).fill('학');
   await shot(page, '09-hints');
   const second = await current(page);
   await page.getByRole('link', { name: 'Pause' }).click();
-  await expect(page.getByRole('button', { name: /Resume today’s session \(0\/4\)/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Continue study \(0\/4\)/ })).toBeVisible();
   await page.reload();
   await shot(page, '12-home-resume');
-  await page.getByRole('button', { name: /Resume/ }).click();
+  await page.getByRole('button', { name: /Continue (study|session)/ }).click();
   await expect(field(page)).toHaveValue('학');
-  await expect(page.getByText('Syllables: 학○')).toBeVisible();
+  await expect(page.getByTestId('blank')).toHaveText('학○');
   expect(await current(page)).toBe(second);
   await shot(page, '13-resumed');
   await field(page).fill('학교');
@@ -175,20 +172,22 @@ test('correction, hints, requeue, pause, reload and completion', async ({ page }
   expect(seen.slice(-2)).toEqual([first, second]); // same sentences, back at the end
 });
 
-test('word cards: removing wrong cards, switching mode keeps the hint, show answer', async ({ page }) => {
+test('word cards: hint removes wrong cards; the shown answer goes away when answering', async ({ page }) => {
   await start(page);
-  await page.getByText('Hints (the word will come back)').click();
-  await page.getByRole('button', { name: 'Remove wrong cards' }).click();
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
   const answer = answerOf(await current(page));
   await expect(page.getByRole('button', { name: answer, exact: true })).toBeVisible();
   await expect(page.locator('.grid-cols-2 > button')).toHaveCount(2);
   await page.getByRole('button', { name: 'Show answer' }).click();
-  await mode(page, 'Syllables');
-  await expect(page.getByText(`Answer: ${answer}`)).toBeVisible();
-  // Listen is offered only where the browser has a Korean voice.
-  const hasVoice = await page.evaluate(() => speechSynthesis.getVoices().some((v) => v.lang.startsWith('ko')));
-  await expect(page.getByRole('button', { name: 'Listen' })).toBeEnabled({ enabled: hasVoice });
-  await tapCards(page, [...answer]);
+  await expect(page.getByTestId('blank')).toHaveText(answer);
+  await mode(page, 'Type'); // switching takes the answer away and keeps the used hints
+  await expect(page.getByTestId('blank')).not.toHaveText(answer);
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await expect(page.getByTestId('blank')).toHaveText(answer);
+  await field(page).fill('가'); // typing takes it away too
+  await expect(page.getByTestId('blank')).not.toHaveText(answer);
+  await field(page).fill(answer);
+  await field(page).press('Enter');
   await heading(page, 'Correct, with a hint');
 });
 
@@ -214,14 +213,6 @@ test('a repeated Enter does not skip the feedback', async ({ page }) => {
   await expect(button).toBeVisible();
   await button.press('Enter');
   await expect(button).toHaveCount(0);
-});
-
-test('without a Korean voice, listening is disabled and not counted as a hint', async ({ page }) => {
-  await page.addInitScript(() => (speechSynthesis.getVoices = () => []));
-  await start(page);
-  await page.getByText('Hints (the word will come back)').click();
-  await expect(page.getByRole('button', { name: 'Listen' })).toBeDisabled();
-  await expect(page.getByText('this device does not have')).toBeVisible();
 });
 
 test('a second tab cannot overwrite progress', async ({ page, context }) => {
@@ -250,7 +241,7 @@ test('free limit blocks a sixth word; the paid demo switch lifts it', async ({ p
   }
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByText('Free words used today: 5/5')).toBeVisible();
-  await page.getByRole('button', { name: 'Start today’s study' }).click();
+  await page.getByRole('button', { name: 'Start study' }).click();
   await expect(page.getByRole('status')).toContainText('goal is done');
   await page.goto('/profile');
   await page.getByLabel('Plan').selectOption('paid');

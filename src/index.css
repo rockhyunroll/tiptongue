@@ -1,28 +1,81 @@
 @import 'tailwindcss';
 
-/* Demo look: the stair world's sky, grass and raincoat colours. */
+@theme {
+  --font-sans: 'Pretendard Variable', system-ui, sans-serif;
+  --font-serif: 'Noto Serif KR', serif;
+}
+
+/* Design direction D-033, D-034. */
 @layer base {
   body {
     min-height: 100dvh;
     background: linear-gradient(#e0f7fd, #f7fee7) fixed;
-    color: #1e293b;
+    color: #252527;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   progress {
     accent-color: #16a34a;
   }
 }
 @layer components {
+  .hud {
+    @apply rounded-full bg-white/90 px-3 py-1.5 text-sm font-extrabold shadow;
+  }
+  .world-title {
+    @apply text-center font-extrabold text-white;
+    text-shadow: 0 2px 0 #2c6f8f;
+  }
   .btn {
-    @apply min-h-11 rounded-2xl border-2 border-b-4 px-3 py-2 font-semibold active:translate-y-0.5 active:border-b-2 disabled:opacity-35;
+    @apply min-h-11 rounded-full border-0 border-b-4 px-4 py-2 font-bold active:translate-y-0.5 active:border-b-2 disabled:opacity-35;
   }
   .btn-primary {
-    @apply border-green-900 bg-green-700 text-white;
+    @apply border-[#0b5a35] bg-[#14804d] text-white;
   }
   .btn-plain {
-    @apply border-sky-200 bg-white;
+    @apply border-slate-300 bg-white shadow-sm;
   }
   .card {
     @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sky-100;
+  }
+}
+
+/* Study screen (D-033): serif Korean, a rounded blank, a dashed divider; mint when right. */
+@layer components {
+  .study-bg {
+    background: linear-gradient(#d9eaf3, #eef6f8);
+  }
+  .study-card {
+    @apply relative rounded-3xl bg-white px-5 py-7;
+    box-shadow: 0 5px 0 #e6eaec, 0 10px 26px #2b5b7a1f;
+  }
+  .study-card.ok {
+    background: #f1fdf7;
+  }
+  .blank {
+    /* h-11: an empty blank must still show */
+    @apply mx-0.5 inline-block h-11 min-w-19 rounded-xl px-2.5 text-center align-middle leading-11 font-bold;
+    background: #dbe8ff;
+    color: #5b6b8c;
+  }
+  .slot {
+    @apply mx-0.5 inline-block h-7 w-5 overflow-hidden border-b-[3px] border-[#5b6b8c] align-middle text-transparent;
+  }
+  .study-card.ok .blank {
+    color: #14804d;
+  }
+  .tile {
+    @apply min-h-16 rounded-2xl border-0 bg-white font-serif text-xl font-bold;
+    box-shadow: 0 5px 0 #e1e5e8, 0 8px 18px #2b5b7a17;
+  }
+  .review-badge {
+    @apply absolute -top-4 right-3 rounded-full border-2 border-white px-4 py-1.5 text-sm font-extrabold text-white;
+    background: linear-gradient(100deg, #0f8f9e, #3578d4);
+    box-shadow: 0 4px 12px #17607a40;
+  }
+  .sheet {
+    @apply -mx-4 mt-auto -mb-4 space-y-2 rounded-t-3xl bg-white p-4;
+    box-shadow: 0 -8px 28px #2b5b7a24;
   }
 }
 
@@ -54,7 +107,8 @@
     border: 0.5rem solid #1e293b;
     background: linear-gradient(#e0f7fd, #f7fee7);
   }
-  #root > .min-h-dvh {
+  #root > .min-h-dvh,
+  #root > .study-bg {
     min-height: 100%;
   }
 }

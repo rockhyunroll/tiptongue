@@ -18,7 +18,7 @@ export function Sources() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Sources</h1>
-      <p>Word selection uses these lists. Meanings, sentences and translations are written for this app (AI drafts, not yet reviewed).</p>
+      <p>Word selection uses these lists. Meanings, sentences and translations are written for this app with AI.</p>
       <ul className="space-y-3">
         {SOURCES.map((s) => (
           <li key={s.url}>
@@ -32,6 +32,9 @@ export function Sources() {
         ))}
       </ul>
       <p className="text-sm">Levels follow the grades of the NIKL standard curriculum, which TOPIK levels also use. Not an official TOPIK list.</p>
+      <p className="text-sm">
+        Fonts: Pretendard and Noto Serif KR, <a href="/font-licenses.txt" target="_blank" rel="noreferrer" className="underline">SIL Open Font License 1.1</a>.
+      </p>
       <Link to="/profile" className="block underline">
         Back to Profile
       </Link>

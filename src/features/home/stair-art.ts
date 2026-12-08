@@ -2,18 +2,18 @@
 // pixel art in the design phase; the screen only calls drawWorld().
 
 export const W = 164;
-export const H = 180;
-const ZOOM = 3;
-const STEP_X = 9;
-const STEP_Y = 6;
+export const H = 300;
+const ZOOM = 2;
+const STEP_X = 16;
+const STEP_Y = 11;
 
-/** Original traveler in a yellow raincoat, 8×11; letters map to PALETTE. */
-export const SPRITE = ['..hhhh..', '.hhhhhh.', '..ffff..', '..fefe..', '..ffff..', '.aaaaaa.', 'aabbbbaa', 'f.bbbb.f', '..bbbb..', '..c..c..', '.cc..cc.'];
-export const PALETTE: Record<string, string> = { h: '#065f46', f: '#fcd9b6', e: '#1e293b', a: '#facc15', b: '#facc15', c: '#065f46' };
+/** Original traveler in a yellow raincoat, 12×15; letters map to PALETTE. */
+export const SPRITE = ['....hhhh....', '..hhhhhhhh..', '.hhhhhhhhhh.', '...kkkkkk...', '..kffffffk..', '..ffeffeff..', '..fpffffpf..', '...ffffff...', '..yyyyyyyy..', '.yyyywwyyyy.', 'ffyyyyyyyyff', '..yyyyyyyy..', '..yyyyyyyy..', '...bb..bb...', '..bbb..bbb..'];
+export const PALETTE: Record<string, string> = { h: '#1f6f5c', k: '#4a3326', f: '#fbd5b0', e: '#1d2330', p: '#f29b8a', y: '#ffcb2e', w: '#fff3bd', b: '#274b6d' };
 
 /** Sky colours per region; regions 2–5 have no scenery yet (D-021), only another sky. */
 const SKIES = [
-  ['#a5f3fc', '#ecfccb'],
+  ['#74c9ee', '#e4f6fb'],
   ['#fbcfe8', '#bae6fd'],
   ['#c7d2fe', '#fef3c7'],
   ['#fed7aa', '#fde68a'],
@@ -59,14 +59,13 @@ export const stairX = xOf;
 const px = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) => g.fillRect(Math.round(x), Math.round(y), w, h);
 
 function step(g: CanvasRenderingContext2D, x: number, y: number) {
-  g.fillStyle = '#86efac';
-  px(g, x, y - 1, 10, 1);
-  g.fillStyle = '#a8a29e';
-  px(g, x, y, 10, 3);
-  g.fillStyle = '#78716c';
-  px(g, x, y + 3, 10, 1);
-  g.fillStyle = '#fff';
-  px(g, x - 2, y + 4, 14, 2);
+  g.fillStyle = '#b9825a';
+  px(g, x, y + 1, 14, 3);
+  g.fillStyle = '#59c36a';
+  px(g, x - 1, y - 1, 16, 2);
+  px(g, x + 2, y + 1, 1, 1);
+  g.fillStyle = '#8d5d3d';
+  px(g, x, y + 4, 14, 1);
 }
 
 /** The world with the traveler at stair `at` (a fraction while moving between two stairs), `t` seconds in. */
@@ -78,7 +77,7 @@ export function drawWorld(g: CanvasRenderingContext2D, at: number, region: numbe
   g.fillStyle = sky;
   g.fillRect(0, 0, W, H);
   g.fillStyle = '#fff';
-  for (const [x, y] of [[0, 150], [90, 120], [40, 70]] as const) {
+  for (const [x, y] of [[0, 250], [90, 190], [40, 110], [100, 60]] as const) {
     px(g, x + Math.sin(t + y) * 3, y, 40, 6);
     px(g, x + 8 + Math.sin(t + y) * 3, y - 5, 22, 5);
   }
@@ -90,16 +89,16 @@ export function drawWorld(g: CanvasRenderingContext2D, at: number, region: numbe
   const ty = -(base + frac) * STEP_Y - Math.sin(frac * Math.PI) * 4; // a small hop between stairs
   const vw = W / ZOOM;
   const vh = H / ZOOM;
-  const camX = tx - vw / 2 + 4;
-  const camY = ty - vh * 0.72; // the traveler stays low on screen
+  const camX = tx - vw / 2 + 7;
+  const camY = ty - vh * 0.55; // above the floating buttons
   g.save();
   g.scale(ZOOM, ZOOM);
-  for (let i = Math.max(0, base - 8); i <= base + 16; i++) step(g, xOf(i) - camX, -i * STEP_Y - camY);
+  for (let i = Math.max(0, base - 10); i <= base + 18; i++) step(g, xOf(i) - camX, -i * STEP_Y - camY);
   SPRITE.forEach((row, r) =>
     [...row].forEach((c, k) => {
       if (!PALETTE[c]) return;
       g.fillStyle = PALETTE[c]!;
-      px(g, tx - camX + 1 + k, ty - camY - 11 + r, 1, 1);
+      px(g, tx - camX + 1 + k, ty - camY - 16 + r, 1, 1);
     }),
   );
   g.restore();

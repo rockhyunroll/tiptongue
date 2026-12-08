@@ -18,6 +18,12 @@ const setPlan = async (page: Page, plan: 'free' | 'paid') => {
   await expect(page.getByLabel('Plan')).toHaveValue(plan);
 };
 
+/** End session sits in the study screen's ⋯ menu; the free-limit screen shows the button directly. */
+async function endSession(page: Page) {
+  const button = page.getByRole('button', { name: 'End session', exact: true });
+  if (!(await button.isVisible())) await page.getByLabel('Session menu').click();
+  await button.click();
+}
 test('levels, search in Korean and English, details with three examples, and study status', async ({ page }) => {
   await page.goto('/words');
   await expect(list(page).getByRole('listitem')).toHaveCount(4); // beginner sample words
@@ -38,7 +44,7 @@ test('levels, search in Korean and English, details with three examples, and stu
 
   // Answered in today's study: Completed.
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start today’s study' }).click();
+  await page.getByRole('button', { name: 'Start study' }).click();
   await page.getByRole('button', { name: '물', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
   await page.goto('/words');
@@ -64,7 +70,7 @@ test('saving words is paid; saved words are studied on their own and kept, locke
   await page.getByLabel('Type').selectOption('favorites');
   await page.getByRole('button', { name: 'Start extra study' }).click();
   await expect(page.locator('[data-question^="geukbokhada-"]')).toBeVisible(); // an advanced word, level beginner
-  await page.getByRole('button', { name: 'End session' }).click();
+  await endSession(page);
   await expect(page.getByRole('link', { name: 'Back to Home' })).toBeVisible(); // the end is saved
 
   await setPlan(page, 'free');

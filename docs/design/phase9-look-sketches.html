@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Korvoca 디자인 시안</title>
+<!-- Sketches only (same as phase6-home-sketches.html): not part of the app. -->
+<style>
+  body { margin: 0; padding: 24px; background: #d9dce1; color: #1d2330; font: 15px/1.45 system-ui, 'Malgun Gothic', sans-serif; word-break: keep-all; }
+  main { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; }
+  h2 { margin: 0; font-size: 20px; } h2 + p { margin: 2px 0 10px; }
+  .pair { display: flex; gap: 14px; }
+  .phone { width: 300px; height: 620px; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); border: 6px solid #1d2330; }
+  .a { --bg:#e7f6fb; --panel:#fff; --ink:#17323f; --soft:#5b7885; --main:#ffcb2e; --on:#3b2b00; --edge:#c98f00; --line:#c4e3ee; --sky1:#7fd3ee; --sky2:#e7f6fb; --top:#59c36a; --side:#b9825a; --shade:#8d5d3d; --cloud:#fff; }
+  .b { --bg:#161a3a; --panel:#242a54; --ink:#f3f1ff; --soft:#a9abd6; --main:#ffd36b; --on:#33240a; --edge:#b98a2b; --line:#3b4279; --sky1:#0e1130; --sky2:#4a3f7d; --top:#b9c2ff; --side:#5d66a8; --shade:#3d4480; --cloud:#6a62a6; }
+  .c { --bg:#f3eef6; --panel:#fffdfd; --ink:#2b2440; --soft:#6f6785; --main:#c8432f; --on:#fff; --edge:#8c2718; --line:#d8cfe3; --sky1:#8f9fd6; --sky2:#f8c9c0; --top:#3f9c8a; --side:#2a6f66; --shade:#1c4f4a; --cloud:#fbe9ec; }
+  .body { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .chip { background: var(--panel); border-radius: 99px; padding: 3px 10px; font-weight: 700; font-size: 13px; }
+  .world { flex: 1; min-height: 0; width: 100%; border-radius: 18px; }
+  .btn { background: var(--main); color: var(--on); border-radius: 14px; border-bottom: 5px solid var(--edge); padding: 13px; text-align: center; font-weight: 800; }
+  .card { background: var(--panel); border-radius: 18px; padding: 16px; }
+  .bar { height: 10px; border-radius: 99px; background: var(--line); flex: 1; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 40%; background: var(--top); }
+  nav { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--panel); padding: 8px 4px; font-size: 11px; text-align: center; color: var(--soft); }
+  nav svg { display: block; margin: 0 auto 2px; width: 22px; height: 22px; fill: currentColor; }
+  nav .on { color: var(--ink); font-weight: 800; }
+  .ko { font-size: 25px; line-height: 1.7; }
+  .blank { display: inline-block; width: 64px; border-bottom: 4px solid var(--main); }
+  mark { background: none; color: inherit; font-weight: 800; border-bottom: 3px solid var(--top); }
+  .tabs, .choices { display: grid; gap: 8px; }
+  .tabs { grid-template-columns: repeat(3, 1fr); background: var(--line); border-radius: 12px; padding: 4px; gap: 4px; font-size: 13px; text-align: center; }
+  .tabs b { background: var(--panel); border-radius: 9px; padding: 5px; } .tabs span { padding: 5px; }
+  .choices { grid-template-columns: 1fr 1fr; margin-top: auto; }
+  .choices div { background: var(--panel); border: 2px solid var(--line); border-bottom-width: 6px; border-radius: 14px; padding: 20px 0; text-align: center; font-size: 21px; font-weight: 700; }
+  .small { font-size: 13px; color: var(--soft); text-align: center; }
+</style>
+<main></main>
+<script>
+const looks = [
+  ['a', 'A. 맑은 낮 구름 정원', '지금 분위기를 다듬은 밝고 귀여운 게임 느낌'],
+  ['b', 'B. 밤하늘 등불', '명세의 "몽환적·신비로운"에 가장 가까움. 어두운 화면'],
+  ['c', 'C. 새벽 단청 (추천)', '단청의 청록·주홍을 써서 한국어 앱인 것이 색으로 보임'],
+];
+// 12x15 traveler in a yellow raincoat
+const sprite = ['....hhhh....','..hhhhhhhh..','.hhhhhhhhhh.','...kkkkkk...','..kffffffk..','..ffeffeff..','..fpffffpf..','...ffffff...','..yyyyyyyy..','.yyyywwyyyy.','ffyyyyyyyyff','..yyyyyyyy..','..yyyyyyyy..','...bb..bb...','..bbb..bbb..'];
+const pal = { h:'#1f6f5c', k:'#4a3326', f:'#fbd5b0', e:'#1d2330', p:'#f29b8a', y:'#ffcb2e', w:'#fff3bd', b:'#274b6d' };
+const r = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${fill}"/>`;
+
+function world(id) {
+  let s = `<defs><linearGradient id="g${id}" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>` + r(0, 0, 100, 120, `url(#g${id})`);
+  if (id === 'b') s += [[8,9],[22,30],[70,12],[91,41],[55,5],[13,66],[84,80],[40,22]].map(([x,y]) => r(x, y, 1, 1, '#fff')).join('') + '<circle cx="82" cy="24" r="8" fill="#ffeeb8"/>';
+  if (id === 'c') s += '<circle cx="76" cy="34" r="12" fill="#ffe3a3"/>';
+  for (const [x, y, w] of [[4,24,22],[66,58,28],[2,92,34],[60,104,36]]) s += r(x+4, y-3, w-10, 3, 'var(--cloud)') + r(x, y, w, 4, 'var(--cloud)');
+  // zigzag stairs, far to near
+  for (const [x, y] of [[22,18],[36,30],[50,42],[62,54],[48,66],[34,78],[46,90],[60,102]].values())
+    s += r(x, y, 20, 3, 'var(--top)') + r(x+1, y+3, 18, 5, 'var(--side)') + r(x+1, y+8, 18, 2, 'var(--shade)') + r(x+3, y+3, 2, 2, 'var(--top)');
+  sprite.forEach((row, j) => [...row].forEach((c, i) => { if (pal[c]) s += r(38 + i, 63 + j, 1.03, 1.03, pal[c]); }));
+  return `<svg class="world" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">${s}</svg>`;
+}
+
+const icon = (rows) => `<svg viewBox="0 0 7 7" shape-rendering="crispEdges">${rows.flatMap((row, y) => [...row].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>` : '')).join('')}</svg>`;
+const tabs = [
+  ['Home', ['...#...','..###..','.#####.','#######','.##.##.','.##.##.','.##.##.']],
+  ['Words', ['.......','###.###','#..#..#','#..#..#','#..#..#','###.###','...#...']],
+  ['League', ['#######','#.###.#','#.###.#','.#####.','...#...','...#...','.#####.']],
+  ['Report', ['.....##','.....##','..##.##','..##.##','##.##.##','##.##.##','##.##.##']],
+  ['Profile', ['..###..','..###..','..###..','.......','.#####.','#######','#######']],
+];
+
+document.querySelector('main').innerHTML = looks.map(([id, name, desc]) => `
+<section class="${id}">
+  <h2>${name}</h2><p>${desc}</p>
+  <div class="pair">
+    <div class="phone">
+      <div class="body">
+        <div class="row"><b style="font-size:22px">Korvoca</b><span><span class="chip">3 day streak</span> <span class="chip">12 stairs</span></span></div>
+        ${world(id)}
+        <div class="row"><b>Cloud Garden</b><span class="bar"><i></i></span><span class="small">18 to go</span></div>
+        <div class="btn">Start today’s study</div>
+        <div class="small">0 of 5 words today</div>
+      </div>
+      <nav>${tabs.map(([t, rows], i) => `<span class="${i ? '' : 'on'}">${icon(rows)}${t}</span>`).join('')}</nav>
+    </div>
+    <div class="phone">
+      <div class="body">
+        <div class="row"><span>Pause</span><span class="bar"><i></i></span><span>2/5</span></div>
+        <div class="card"><div class="ko">저 <span class="blank"></span>은 우리 반 선생님이에요.</div><div style="color:var(--soft)">That <mark>person</mark> is our class teacher.</div></div>
+        <div class="small">Hints</div>
+        <div class="choices"><div>사람</div><div>손님</div><div>학생</div><div>형</div></div>
+        <div class="tabs"><b>Words</b><span>Build</span><span>Type</span></div>
+        <div class="small">Draft content, not yet reviewed</div>
+      </div>
+    </div>
+  </div>
+</section>`).join('');
+</script>

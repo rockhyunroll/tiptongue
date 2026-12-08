@@ -12,11 +12,11 @@ import { StudyPage } from './features/study/Study';
 import { SavedWords, WordDetail, Words, WordsPreview } from './features/words/Words';
 
 const tabs = [
-  { path: '/', label: 'Home', icon: '🏠' },
-  { path: '/words', label: 'Words', icon: '📖' },
-  { path: '/league', label: 'League', icon: '🏆' },
-  { path: '/report', label: 'Report', icon: '📊' },
-  { path: '/profile', label: 'Profile', icon: '🙂' },
+  { path: '/', label: 'Home', icon: ['...#...', '..###..', '.#####.', '#######', '.##.##.', '.##.##.', '.##.##.'] },
+  { path: '/words', label: 'Words', icon: ['.......', '###.###', '#..#..#', '#..#..#', '#..#..#', '###.###', '...#...'] },
+  { path: '/league', label: 'League', icon: ['#######', '#.###.#', '#.###.#', '.#####.', '...#...', '...#...', '.#####.'] },
+  { path: '/report', label: 'Report', icon: ['.....##', '.....##', '...#.##', '...#.##', '##.#.##', '##.#.##', '##.#.##'] },
+  { path: '/profile', label: 'Profile', icon: ['..###..', '..###..', '..###..', '.......', '.#####.', '#######', '#######'] },
 ];
 
 function Placeholder({ title }: { title: string }) {
@@ -52,7 +52,7 @@ export function App() {
   }
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
-      <main className="flex-1 p-4">
+      <main className="flex flex-1 flex-col p-4">
         <Routes>
           {tabs.map((t) => (
             <Route key={t.path} path={t.path} element={screens[t.path] ?? <Placeholder title={t.label} />} />
@@ -79,7 +79,9 @@ export function App() {
             end={t.path === '/'}
             className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive ? 'bg-green-100 font-bold text-green-900' : 'text-slate-600'}`}
           >
-            <span aria-hidden="true" className="block text-xl">{t.icon}</span>
+            <svg viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true" className="mx-auto my-1 size-5 fill-current">
+              {t.icon.flatMap((row, y) => [...row].map((c, x) => c === '#' && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />))}
+            </svg>
             {t.label}
           </NavLink>
         ))}
