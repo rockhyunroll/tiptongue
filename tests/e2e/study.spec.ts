@@ -11,8 +11,11 @@ const shot = async (page: Page, name: string) => {
   if (process.env.SCREENSHOTS && test.info().project.name === 'mobile') await page.screenshot({ path: `docs/screenshots/${name}.png`, fullPage: true });
 };
 const current = async (page: Page) => (await page.locator('[data-question]').getAttribute('data-question'))!;
-const mode = (page: Page, name: 'Words' | 'Syllables' | 'Jamo' | 'Type') =>
-  page.getByRole('group', { name: 'Input method' }).getByRole('button', { name, exact: true }).click();
+const mode = async (page: Page, name: 'Words' | 'Syllables' | 'Jamo' | 'Type') => {
+  const button = (n: string) => page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: n, exact: true });
+  if (name === 'Syllables' || name === 'Jamo') await button('Build').click();
+  await button(name).click();
+};
 const heading = (page: Page, name: string) => expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 const next = (page: Page) => page.getByRole('button', { name: 'Continue' }).click();
 const field = (page: Page) => page.getByLabel('Your answer in Korean');

@@ -156,6 +156,7 @@ test('a mode change cancels hint audio, and autoplay can be turned off', async (
   await page.getByText('Hints (the word will come back)').click();
   await choose(page, 'Listen');
   await expect.poll(() => speaking(page)).toEqual(['물']); // Phase 3.2: plays once the hint is saved
+  await page.getByRole('button', { name: 'Build', exact: true }).click();
   await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: 'Syllables' }).click();
   expect(await speaking(page)).toEqual([]);
   await page.getByTestId('tile').getByText('물', { exact: true }).click();
@@ -168,6 +169,7 @@ test('a mode change cancels hint audio, and autoplay can be turned off', async (
 for (const mode of ['Syllables', 'Jamo'] as const) {
   test(`removing wrong cards leaves only the answer cards (${mode})`, async ({ page }) => {
     await start(page);
+    await page.getByRole('button', { name: 'Build', exact: true }).click();
     await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: mode }).click();
     const parts = mode === 'Syllables' ? ['물'] : ['ㅁ', 'ㅜ', 'ㄹ'];
     expect(await page.getByTestId('tile').count()).toBeGreaterThan(parts.length);
@@ -462,6 +464,7 @@ for (const [hint, questionId] of HINT_CASES) {
         await choose(page, 'Continue');
       }
       await expect(page.locator(`[data-question="${questionId}"]`)).toBeVisible();
+      await modeButton(page, 'Build').click();
       await modeButton(page, 'Syllables').click();
       const tiles = await page.getByTestId('tile').count();
       // Both saves of the mode change are done before anything is made to fail.
@@ -522,7 +525,7 @@ for (const failure of [false, true]) {
         };
       });
     }
-    await modeButton(page, 'Syllables').click();
+    await modeButton(page, 'Build').click();
     if (failure) {
       await expect(page.getByRole('alert')).toContainText('could not be saved');
       expect((await hintTrace(page)).minTiles).toBe(Infinity); // the one card left (물) never reached the screen

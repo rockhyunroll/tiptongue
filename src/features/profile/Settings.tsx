@@ -69,7 +69,7 @@ export function Settings() {
           ))}
         </select>
       </label>
-      {select('inputMode', 'Input method', [['wordCard', 'Word cards'], ['syllableCard', 'Syllable cards'], ['jamoCard', 'Jamo cards'], ['typing', 'Typing']])}
+      {select('inputMode', 'Input method', [['wordCard', 'Word cards'], [settings.inputMode === 'jamoCard' ? 'jamoCard' : 'syllableCard', 'Build cards'], ['typing', 'Typing']])}
       {TOGGLES.map(([key, label]) => (
         <label key={key} className="flex min-h-11 items-center justify-between gap-2">
           {label}

@@ -9,15 +9,10 @@ import { MAX_CORRECTIONS } from '../../domain/grading/attempts';
 import { availableHints, initials, revealed } from '../../domain/learning/cards';
 import { study, growth } from '../app-study';
 import { AnswerArea, onScreen } from './AnswerArea';
+import { ModeTabs } from './ModeTabs';
 import { emptyBlank, Sentence, Translation } from './Question';
 import { speak, stopSpeech, useKoreanVoice } from './speech';
 
-const MODES: [InputMode, string][] = [
-  ['wordCard', 'Words'],
-  ['syllableCard', 'Syllables'],
-  ['jamoCard', 'Jamo'],
-  ['typing', 'Type'],
-];
 const HINTS: Record<HintKind, string> = {
   meaning: 'Meaning',
   initials: 'Initial consonants',
@@ -373,13 +368,7 @@ function Study({ sessionId }: { sessionId: string }) {
               {item.feedback} Tries left: {MAX_CORRECTIONS + 1 - attempts.length}
             </p>
           )}
-          <div role="group" aria-label="Input method" className="grid grid-cols-4 gap-1">
-            {MODES.map(([mode, label]) => (
-              <Button key={mode} disabled={busy} aria-pressed={item.inputMode === mode} primary={item.inputMode === mode} onClick={() => setMode(mode)}>
-                {label}
-              </Button>
-            ))}
-          </div>
+          <ModeTabs value={item.inputMode} labels={['Words', 'Build', 'Type']} disabled={busy} onChange={setMode} />
           <AnswerArea
             key={item.inputMode}
             item={item}

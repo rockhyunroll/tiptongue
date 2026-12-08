@@ -9,6 +9,7 @@ import { FREE_DAILY_WORDS } from '../../domain/learning/usage';
 import { PER_STAGE, stages } from '../../domain/onboarding/diagnosis';
 import { onboarding, study } from '../app-study';
 import { AnswerArea } from '../study/AnswerArea';
+import { ModeTabs } from '../study/ModeTabs';
 import { Sentence, Translation } from '../study/Question';
 
 // Setup (docs/12 6): welcome → level (choose or check) → input methods → daily goal → Home.
@@ -18,12 +19,6 @@ export const LEVELS: [Level, string][] = [
   ['beginner', 'Beginner'],
   ['intermediate', 'Intermediate'],
   ['advanced', 'Advanced'],
-];
-const MODES: [InputMode, string][] = [
-  ['wordCard', 'Word cards'],
-  ['syllableCard', 'Syllable cards'],
-  ['jamoCard', 'Jamo cards'],
-  ['typing', 'Typing'],
 ];
 export const goalOptions = (plan: UserSettings['plan']) =>
   plan === 'free' ? Array.from({ length: FREE_DAILY_WORDS }, (_, i) => i + 1) : [1, 2, 3, 4, 5, 10, 15, 20];
@@ -234,7 +229,7 @@ export function InputTrial() {
   const q = study.content.trial;
   // Syllable cards and typing are the core methods (docs/02); typing suits learners past beginner.
   const suggested: InputMode = settings.level === 'beginner' ? 'syllableCard' : 'typing';
-  const label = (mode: InputMode) => MODES.find(([m]) => m === mode)![1];
+  const label = (mode: InputMode) => (mode === 'wordCard' ? 'Word cards' : mode === 'typing' ? 'Typing' : 'Build cards');
   const tryMode = (mode: InputMode) => {
     setItem(trialItem(mode));
     setResult(null);
@@ -244,17 +239,11 @@ export function InputTrial() {
 
   return (
     <Page title="How do you want to answer?">
-      <p>Try each way on a practice sentence. Syllable cards and typing are the main ones.</p>
+      <p>Try each way on a practice sentence. Building cards and typing are the main ones.</p>
       <p>
         Suggested for your level: <b>{label(suggested)}</b>
       </p>
-      <div role="group" aria-label="Input method" className="grid grid-cols-2 gap-1">
-        {MODES.map(([mode, text]) => (
-          <Button key={mode} aria-pressed={item.inputMode === mode} primary={item.inputMode === mode} onClick={() => tryMode(mode)}>
-            {text}
-          </Button>
-        ))}
-      </div>
+      <ModeTabs value={item.inputMode} labels={['Word cards', 'Build cards', 'Typing']} onChange={tryMode} />
       <Sentence question={q} blank={result ? q.expectedAnswer : '    '} />
       <Translation question={q} highlight={settings.highlightTarget} />
       {result === null ? (

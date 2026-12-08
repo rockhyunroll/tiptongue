@@ -549,3 +549,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 랜딩은 한 화면형, 홈은 계단 중심 (사용자 결정). 랜딩의 Apple·Google 버튼은 시뮬레이션이다 (계정 생성·요청·입력 없음, 화면에 표시). 실제 로그인은 발표 후 별도로 결정한다: 서버, 개인정보 처리, Apple 개발자 계정 비용이 필요하고 CLAUDE.md의 실제 인증 금지를 바꿔야 한다.
 영향을 받는 문서 및 코드: Onboarding.tsx, Home.tsx
 확인자: 사용자
+
+날짜: 2026-12-08
+결정 ID: D-031
+상태: 합의
+결정 내용: 답하는 방식을 화면에서 3가지로 보인다: 단어 카드 / 조합 카드(Build) / 타이핑 (사용자 결정). 음절·자모 카드는 Build 안에서 전환한다. 저장 값(syllableCard, jamoCard), 채점, 평가 상한은 바꾸지 않는다. 앱 한글 키보드는 보조로 유지.
+영향을 받는 문서 및 코드: 02, 04, ModeTabs.tsx, Study.tsx, Onboarding.tsx, Settings.tsx
+확인자: 사용자

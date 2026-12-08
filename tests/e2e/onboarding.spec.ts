@@ -103,7 +103,7 @@ test('setup screens fit a 320 px wide phone without sideways scrolling', async (
     expect(await noSideScroll(page), path).toBe(true);
   }
   await page.goto('/welcome/input');
-  for (const mode of ['Syllable cards', 'Jamo cards', 'Typing']) {
+  for (const mode of ['Build cards', 'Jamo', 'Typing']) {
     await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: mode }).click();
     expect(await noSideScroll(page), mode).toBe(true);
   }
