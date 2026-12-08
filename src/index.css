@@ -97,13 +97,14 @@
     background: #f2f4f6;
   }
   #root {
-    width: 24.5rem;
-    height: calc(100dvh - 2rem);
-    max-height: 53rem;
+    /* An iPhone screen's 390 × 844 ratio, shrunk to fit short windows. */
+    box-sizing: content-box;
+    height: min(844px, calc(100dvh - 3.25rem));
+    aspect-ratio: 390 / 844;
     margin: 1rem auto;
     overflow-y: auto;
     scrollbar-width: none;
-    border-radius: 2.75rem;
+    border-radius: 3.25rem;
     border: 0.625rem solid #e4e6ea;
     box-shadow: 0 0 0 1px #cfd3d9, 0 18px 40px #2b5b7a26;
     background: linear-gradient(#e0f7fd, #f7fee7);
@@ -115,15 +116,17 @@
     top: 0;
     z-index: 50;
     display: block;
-    height: 2.75rem;
-    padding: 0 1.75rem;
-    line-height: 2.75rem;
-    font-size: 15px;
-    font-weight: 700;
+    height: 2.9rem;
+    padding: 0.2rem 0 0 2.4rem;
+    line-height: 2.7rem;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: #111;
+    /* Signal bars, Wi-Fi (two arcs and a dot), battery: drawn at iOS proportions in a 74 × 14 box. */
     background: #ffffffd9
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 12'%3E%3Cg fill='%23111'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='4.5' y='6' width='3' height='6' rx='1'/%3E%3Crect x='9' y='3.5' width='3' height='8.5' rx='1'/%3E%3Crect x='13.5' y='1' width='3' height='11' rx='1'/%3E%3Cpath d='M30 2.2a9.6 9.6 0 0 1 6.8 2.8l1.4-1.4A11.6 11.6 0 0 0 30 .2a11.6 11.6 0 0 0-8.2 3.4L23.2 5A9.6 9.6 0 0 1 30 2.2zm0 3.8a5.8 5.8 0 0 1 4.1 1.7l1.4-1.4A7.8 7.8 0 0 0 30 4a7.8 7.8 0 0 0-5.5 2.3l1.4 1.4A5.8 5.8 0 0 1 30 6zm0 3.6-1.9 1.6L30 12l1.9-.8z'/%3E%3Crect x='43' y='1' width='21' height='10' rx='3' fill='none' stroke='%23111' stroke-opacity='.4'/%3E%3Crect x='45' y='3' width='17' height='6' rx='1.5'/%3E%3Crect x='65' y='4' width='1.6' height='4' rx='.8' fill-opacity='.4'/%3E%3C/g%3E%3C/svg%3E")
-      no-repeat right 1.5rem center / 4.25rem auto;
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 14'%3E%3Cg fill='%23111'%3E%3Crect x='0' y='9' width='3' height='4' rx='.8'/%3E%3Crect x='4.6' y='6.8' width='3' height='6.2' rx='.8'/%3E%3Crect x='9.2' y='4.4' width='3' height='8.6' rx='.8'/%3E%3Crect x='13.8' y='2' width='3' height='11' rx='.8'/%3E%3Ccircle cx='30' cy='11.6' r='1.6'/%3E%3Crect x='45' y='3' width='19.5' height='8' rx='1.8'/%3E%3Crect x='67.6' y='5.3' width='1.6' height='3.6' rx='.8' fill-opacity='.4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M23.3 5.9a10 10 0 0 1 13.4 0'/%3E%3Cpath d='M26.2 8.8a5.6 5.6 0 0 1 7.6 0'/%3E%3C/g%3E%3Crect x='43.5' y='1.5' width='22.5' height='11' rx='3.3' fill='none' stroke='%23111' stroke-opacity='.4'/%3E%3C/svg%3E")
+      no-repeat right 1.9rem top 1.05rem / 4.4rem auto;
     backdrop-filter: blur(6px);
   }
   #root > .min-h-dvh,
