@@ -532,3 +532,13 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 영향을 받는 문서 및 코드: 01, 08, src/domain/learning/cards.ts, src/data/study.ts, src/features/home/Home.tsx, src/features/profile/Simulated.tsx, 테스트
 확인자: 사용자
 테스트 증거: npm test 252 passed, Playwright 141 passed (2026-12-04)
+
+날짜: 2026-12-08
+결정 ID: D-029
+상태: 합의
+결정 내용: 오늘 안에 MVP를 마무리하기 위한 범위 (사용자 결정).
+1. "검수된 것만 앱에 넣는다"(D-026, docs/15 4.3)를 바꿔, 초급·중급·고급 초안 300단어를 그대로 앱에 넣는다. 화면에 "Draft content, not yet reviewed"를 표시한다.
+2. 중급·고급 검수, 진단 전용 문항 45개, 조사 검사 확대는 보류. 진단은 개발용(수준 추천 안 함) 그대로.
+3. 완성 기준은 로컬 실행. 배포와 push는 하지 않는다.
+영향을 받는 문서 및 코드: src/data/content.ts, Sources 화면, content/sample/trial.json (커피가 초급 단어와 겹쳐 우유로 교체)
+확인자: 사용자

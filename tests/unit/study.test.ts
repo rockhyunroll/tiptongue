@@ -350,3 +350,9 @@ test('two tabs starting and presenting at once make one session and one charge',
   expect((await usage('2026-12-03'))!.countedWordIds).toHaveLength(1);
   expect(await db.sessions.count()).toBe(1);
 });
+
+test('a session whose word left the content can still be ended (D-029)', async () => {
+  const open = await shown(await start());
+  const without = createStudy(db, { ...content, vocabulary: [], questions: [] }, () => clock);
+  expect((await without.end(open)).status).toBe('abandoned');
+});

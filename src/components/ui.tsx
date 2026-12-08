@@ -8,7 +8,7 @@ export function Button({ primary, className = '', ...props }: ButtonHTMLAttribut
 export function SampleNotice() {
   return (
     <p className="rounded bg-amber-100 px-2 py-1 text-xs text-amber-900">
-      Sample content, not yet reviewed. Development build.
+      Draft content, not yet reviewed. Development build.
     </p>
   );
 }

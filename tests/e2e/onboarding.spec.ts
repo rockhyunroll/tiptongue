@@ -57,7 +57,7 @@ test('first visit: welcome, level check, input practice and goal; the check leav
 
   await expect(page.getByText('Suggested for your level: Typing')).toBeVisible();
   await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: 'Typing' }).click();
-  await page.getByLabel('Your answer in Korean').fill('커피');
+  await page.getByLabel('Your answer in Korean').fill('우유');
   await page.getByLabel('Your answer in Korean').press('Enter');
   await expect(page.getByRole('status')).toContainText('Correct');
   await page.getByRole('button', { name: 'Use Typing' }).click();

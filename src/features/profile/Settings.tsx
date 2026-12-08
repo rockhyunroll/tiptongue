@@ -109,6 +109,9 @@ export function Settings() {
       <Link to="/profile/reset" className="block underline">
         Reset all data
       </Link>
+      <Link to="/profile/sources" className="block underline">
+        Sources
+      </Link>
     </div>
   );
 }

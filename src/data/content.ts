@@ -1,9 +1,19 @@
-import questions from '../../content/sample/questions.json';
+import advancedQ from '../../content/draft/advanced/questions.json';
+import advancedV from '../../content/draft/advanced/vocabulary.json';
+import beginnerQ from '../../content/draft/beginner/questions.json';
+import beginnerV from '../../content/draft/beginner/vocabulary.json';
+import intermediateQ from '../../content/draft/intermediate/questions.json';
+import intermediateV from '../../content/draft/intermediate/vocabulary.json';
+import sampleQ from '../../content/sample/questions.json';
 import trial from '../../content/sample/trial.json';
-import vocabulary from '../../content/sample/vocabulary.json';
+import sampleV from '../../content/sample/vocabulary.json';
 import { questionSchema, vocabularySchema } from './content-schema';
 
-// Development build only: this is the unreviewed sample, and the UI says so.
+// Unreviewed drafts (D-029), and the UI says so. Tests set VITE_SAMPLE=1 to keep the small fixed sample.
+const useSample = import.meta.env.VITE_SAMPLE === '1';
+const vocabulary = useSample ? sampleV : [...beginnerV, ...intermediateV, ...advancedV];
+const questions = useSample ? sampleQ : [...beginnerQ, ...intermediateQ, ...advancedQ];
+
 export const content = {
   isSample: true,
   vocabulary: vocabulary.map((v) => vocabularySchema.parse(v)),

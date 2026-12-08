@@ -197,8 +197,19 @@ function Study({ sessionId }: { sessionId: string }) {
       <div className="space-y-4 p-6 text-center">
         <h1 className="text-2xl font-bold">Session complete</h1>
         <p>You completed {session.target} {session.target === 1 ? 'word' : 'words'}.</p>
-        <p className="text-sm text-slate-600">Stair climbing is not built yet.</p>
         <Link to="/" className="block rounded-lg bg-slate-900 py-3 text-white">Back to Home</Link>
+      </div>
+    );
+  }
+  // A session saved before the word list changed (D-029) cannot be shown, only ended.
+  if (item && (!question || !word)) {
+    return (
+      <div role="alert" className="space-y-4 p-4">
+        <p>This session uses words that are no longer in the app. End it to start a new one.</p>
+        <Button disabled={busy} onClick={endSession}>
+          End session
+        </Button>
+        <Link to="/" className="block underline">Back to Home</Link>
       </div>
     );
   }

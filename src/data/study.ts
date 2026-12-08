@@ -108,8 +108,10 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
     // (a miss, a slip, an outcome) is never rated by v3, now or when the session ends (docs/11 5.4).
     // Nothing is written, so carried cues stay carried; the next session rates the word as usual.
     if (answers.some((l) => l.dbVersion !== 3 && l.recordVersion !== 3)) return null;
-    const q = content.questions.find((x) => x.questionId === item.questionId)!;
-    const level = content.vocabulary.find((v) => v.wordId === item.wordId)!.level;
+    const q = content.questions.find((x) => x.questionId === item.questionId);
+    const level = content.vocabulary.find((v) => v.wordId === item.wordId)?.level;
+    // A word removed from the content cannot be rated; the session can still be ended (D-029).
+    if (!q || !level) return null;
     const seed = `${session.sessionId}:${item.questionId}`;
     // Hints without a matching log (before DB v3) have no time or method: counted, never guessed.
     const log = item.hintLog?.length === item.hints.length ? item.hintLog : null;

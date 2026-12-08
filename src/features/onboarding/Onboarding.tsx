@@ -104,7 +104,7 @@ export function LevelCheck() {
   if (!d || !settings) return <p className="p-4">Loading…</p>;
   const sampleNote = d.mode === 'sample' && (
     <p className="rounded bg-amber-100 p-2 text-sm">
-      Development check on unreviewed sample words: each word once, so it ends early. It does not recommend a level.
+      Development check on unreviewed draft words. It does not recommend a level.
     </p>
   );
 

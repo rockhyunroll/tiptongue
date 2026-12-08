@@ -26,5 +26,5 @@ export default defineConfig({
       },
     }),
   ],
-  test: { include: ['tests/unit/**/*.test.ts'] },
+  test: { include: ['tests/unit/**/*.test.ts'], env: { VITE_SAMPLE: '1' } },
 });

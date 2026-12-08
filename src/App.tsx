@@ -4,6 +4,7 @@ import { Home } from './features/home/Home';
 import { League } from './features/league/League';
 import { Report } from './features/report/Report';
 import { Settings } from './features/profile/Settings';
+import { Sources } from './features/profile/Sources';
 import { Account, Character, Checkout, Plans } from './features/profile/Simulated';
 import { ExportData, ResetData } from './features/profile/YourData';
 import { ChooseLevel, DailyGoal, InputTrial, LevelCheck, Welcome } from './features/onboarding/Onboarding';
@@ -66,6 +67,7 @@ export function App() {
           <Route path="/profile/character" element={<Character />} />
           <Route path="/profile/export" element={<ExportData />} />
           <Route path="/profile/reset" element={<ResetData />} />
+          <Route path="/profile/sources" element={<Sources />} />
           <Route path="/words/:wordId" element={<WordDetail />} />
           <Route path="*" element={<Placeholder title="Not found" />} />
         </Routes>
