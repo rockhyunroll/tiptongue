@@ -78,7 +78,7 @@ test('saving words is paid; saved words are studied on their own and kept, locke
   await expect(page.getByText('Your saved words are kept and come back with the paid plan.')).toBeVisible();
   await page.goto('/');
   await expect(page.getByLabel('Type')).toHaveCount(0); // free: no extra study at all (D-028)
-  await expect(page.getByRole('link', { name: 'See plans (simulated)' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Get Membership' })).toBeVisible();
 });
 
 test('the word screens fit a 320 px wide phone without sideways scrolling', async ({ page }) => {

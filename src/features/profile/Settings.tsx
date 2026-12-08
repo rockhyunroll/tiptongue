@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { UserSettings } from '../../data/types';
 import { Link } from 'react-router';
+import { PROVIDER_NAME } from '../../components/ui';
 import { study } from '../app-study';
 import { goalOptions, LEVEL_INFO } from '../onboarding/Onboarding';
 
@@ -48,12 +49,16 @@ export function Settings() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Profile</h1>
-      <p>
-        Guest learner · no account.{' '}
-        <Link to="/profile/account" className="underline">
-          Sign in (simulated)
-        </Link>
-      </p>
+      {settings.account ? (
+        <p>Signed in with {PROVIDER_NAME[settings.account]} (demo)</p>
+      ) : (
+        <p>
+          Guest learner · no account.{' '}
+          <Link to="/profile/account" className="underline">
+            Sign in
+          </Link>
+        </p>
+      )}
       <h2 className="font-bold">Study settings</h2>
       {select('level', 'Level', [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']])}
       <p className="text-sm text-slate-600">{LEVEL_INFO[settings.level].can.join(' · ')}</p>

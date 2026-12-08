@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Mascot, SimNotice } from '../../components/ui';
+import { Button, Mascot, ProviderButton, SimNotice, type Provider } from '../../components/ui';
 import type { Draft } from '../../data/study';
 import type { InputMode, ItemState, Level, UserSettings } from '../../data/types';
 import { newAttempts } from '../../domain/grading/attempts';
@@ -37,9 +37,12 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** Landing screen. The sign-in buttons are simulated (D-030): no account, no request, no input. */
+/** Landing screen. The sign-in buttons are simulated (D-030, D-039): no account, no request, no input. */
 export function Welcome() {
-  const [provider, setProvider] = useState('');
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const signIn = (account: Provider) =>
+    study.saveSettings({ account }).then(() => navigate('/welcome/level'), () => setError('Could not save. Try again.'));
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-4 p-6 text-center">
       <Mascot className="h-40" />
@@ -50,28 +53,13 @@ export function Welcome() {
         one Korean word at a time.
       </p>
       <p className="text-sm text-slate-600">Learn words inside real sentences, and review them before you forget.</p>
-      {provider ? (
-        <>
-          <SimNotice>Simulated {provider} sign-in: no account is created and nothing is sent.</SimNotice>
-          <Link to="/welcome/level" className="btn btn-primary block">
-            Continue
-          </Link>
-          <Button onClick={() => setProvider('')}>Back</Button>
-        </>
-      ) : (
-        <>
-          <Button className="w-full" onClick={() => setProvider('Apple')}>
-            Continue with Apple
-          </Button>
-          <Button className="w-full" onClick={() => setProvider('Google')}>
-            Continue with Google
-          </Button>
-          <Link to="/welcome/level" className="btn btn-primary block">
-            Start without account
-          </Link>
-          <p className="text-xs text-slate-600">Apple and Google sign-in are simulated. Progress stays in this browser.</p>
-        </>
-      )}
+      <ProviderButton provider="apple" onClick={() => signIn('apple')} />
+      <ProviderButton provider="google" onClick={() => signIn('google')} />
+      <Link to="/welcome/level" className="btn btn-primary block">
+        Start without account
+      </Link>
+      {error && <p role="alert">{error}</p>}
+      <SimNotice small>Demo: sign-in is simulated. No account is created; progress stays in this browser.</SimNotice>
     </div>
   );
 }

@@ -133,9 +133,9 @@ export function Home() {
         <div className="p-4">
           {settings.plan === "free" ? (
             <p className="text-sm text-slate-600">
-              Extra study is part of the paid plan.{" "}
+              Extra study is part of the membership.{" "}
               <Link to="/profile/plans" className="underline">
-                See plans (simulated)
+                Get Membership
               </Link>
             </p>
           ) : (

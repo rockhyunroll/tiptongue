@@ -613,3 +613,14 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 시연 페이지를 GitHub Pages로 공개한다 (D-029의 "배포·push 안 함" 변경, 사용자 결정). 소스 저장소는 비공개로 두고, 빌드 결과만 공개 저장소 rockhyunroll/korvoca-demo에 올린다. 주소 https://rockhyunroll.github.io/korvoca-demo/. 갱신은 수동: `vite build --base=/korvoca-demo/` 뒤 index.html을 404.html로 복사해 올린다.
 영향을 받는 문서 및 코드: main.tsx, Sources.tsx, vite.config.ts
 확인자: 사용자
+
+날짜: 2026-12-08
+결정 ID: D-039
+상태: 합의
+결정 내용: 데모용 멤버십 결제와 로그인을 실제 앱처럼 보이게 한다 (사용자 결정). D-023 5항과 D-030의 표시 방식을 바꾼다.
+1. 가격: 연 $9.99로 표시한다. O09는 여전히 미결이며, 이 가격은 데모 표시용이다.
+2. 결제: 앱스토어식 하단 구매 시트(Korvoca Membership, $9.99/year, Subscribe)로 바꾼다. 입력 칸은 없고, Subscribe는 요금제만 전환한다.
+3. 로그인: Google·Apple 브랜드 가이드에 맞춘 버튼과 공식 로고를 쓴다. 누르면 settings.account에 저장해 가입한 것으로 처리한다. 랜딩에서는 레벨 설정으로, 프로필에서는 홈으로 간다. 외부 요청을 보내지 않으며, 타사 로그인 화면은 흉내 내지 않는다.
+4. 시뮬레이션 안내는 노란 상자에서 화면 하단의 작은 한 줄("Demo: …")로 줄인다. 안내는 계속 표시한다.
+영향을 받는 문서 및 코드: 14, ui.tsx, types.ts, Onboarding, Simulated, Settings, Home, index.css(PC 틀 contain)
+확인자: 사용자

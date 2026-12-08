@@ -20,6 +20,8 @@ export interface UserSettings {
   speechRate: number;
   plan: 'free' | 'paid';
   useAppKeyboard: boolean;
+  /** Simulated sign-in (D-039): which button was pressed. Absent = guest. */
+  account?: 'google' | 'apple';
 }
 
 export type HintKind = 'meaning' | 'initials' | 'syllable' | 'audio' | 'reveal' | 'removeCards';

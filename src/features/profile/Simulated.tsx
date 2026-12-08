@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
-import { Button, SimNotice } from '../../components/ui';
+import { Link, useNavigate } from 'react-router';
+import { Button, Mascot, ProviderButton, SimNotice, type Provider } from '../../components/ui';
 import type { UserSettings } from '../../data/types';
 import { FREE_DAILY_WORDS } from '../../domain/learning/usage';
 import { study } from '../app-study';
@@ -15,31 +15,33 @@ const back = (
 );
 
 export function Account() {
-  const [said, setSaid] = useState('');
-  const simulate = () => setSaid('Simulation: no account is created and nothing is sent.');
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const signIn = (account: Provider) =>
+    study.saveSettings({ account }).then(() => navigate('/'), () => setError('Could not save. Try again.'));
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Sign in</h1>
-      <SimNotice>Simulation: Korvoca has no accounts yet. You study as a guest; progress stays in this browser.</SimNotice>
-      {['Continue with Apple', 'Continue with Google'].map((label) => (
-        <Button key={label} className="w-full" onClick={simulate}>
-          {label} (simulated)
-        </Button>
-      ))}
-      {said && <p aria-live="polite">{said}</p>}
+      <ProviderButton provider="apple" onClick={() => signIn('apple')} />
+      <ProviderButton provider="google" onClick={() => signIn('google')} />
+      {error && <p role="alert">{error}</p>}
       <Link to="/profile" className="btn btn-primary block text-center">
         Continue as guest
       </Link>
+      <SimNotice small>Demo: sign-in is simulated. No account is created; progress stays in this browser.</SimNotice>
     </div>
   );
 }
+
+/** Demo price (D-039): shown to try the flow, not a decided price (O09). */
+const PRICE = '$9.99/year';
 
 const PLAN_ROWS: [string, string, string][] = [
   ['Words a day', `${FREE_DAILY_WORDS}`, 'No limit'],
   ['Extra study', 'No', 'No limit'],
   ['Saved words', 'Locked', 'Yes'],
   ['Mistake notes', 'No', 'Preview only'],
-  ['Price', 'Free', 'Price not decided'],
+  ['Price', 'Free', PRICE],
 ];
 
 function usePlan() {
@@ -59,13 +61,12 @@ export function Plans() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Plans</h1>
-      <SimNotice>Simulation: there is no real subscription or payment. The price is not decided.</SimNotice>
       <table className="w-full text-left text-sm">
         <thead>
           <tr>
             <th scope="col"></th>
             <th scope="col">Free</th>
-            <th scope="col">Paid</th>
+            <th scope="col">Membership</th>
           </tr>
         </thead>
         <tbody>
@@ -79,47 +80,77 @@ export function Plans() {
         </tbody>
       </table>
       <p>
-        Your plan: <b data-testid="plan">{settings.plan === 'paid' ? 'Paid (simulated)' : 'Free'}</b>
+        Your plan: <b data-testid="plan">{settings.plan === 'paid' ? 'Membership' : 'Free'}</b>
       </p>
       {settings.plan === 'free' ? (
         <Link to="/profile/checkout" className="btn btn-primary block text-center">
-          Simulated checkout
+          Get Membership
         </Link>
       ) : (
         <>
           <Button className="w-full" onClick={cancel}>
-            Cancel subscription (simulated)
+            Cancel membership
           </Button>
           <p className="text-sm text-slate-600">Your saved words are kept, locked, if you go back to Free.</p>
         </>
       )}
       {error && <p role="alert">{error}</p>}
+      <SimNotice small>Demo: there is no real subscription or payment.</SimNotice>
       {back}
     </div>
   );
 }
 
+/** Store-style purchase sheet (D-039). No field asks for card or account details; Subscribe only switches the plan. */
 export function Checkout() {
-  const [settings, setSettings] = usePlan();
+  const navigate = useNavigate();
+  const [done, setDone] = useState(false);
   const [error, setError] = useState('');
-  if (!settings) return <p>Loading…</p>;
-  const pay = () => study.saveSettings({ plan: 'paid' }).then(setSettings, () => setError('Could not change the plan.'));
+  const pay = () => study.saveSettings({ plan: 'paid' }).then(() => setDone(true), () => setError('Could not change the plan.'));
   return (
-    <div className="space-y-3">
-      <h1 className="text-2xl font-bold">Checkout</h1>
-      <SimNotice>Payment simulation: no payment details are asked for and no money is charged.</SimNotice>
-      {settings.plan === 'paid' ? (
-        <p aria-live="polite">Payment simulated: no money was charged. The paid plan is on.</p>
-      ) : (
-        <>
-          <p>Paid plan · price not decided</p>
-          <Button primary className="w-full" onClick={pay}>
-            Confirm simulated payment
-          </Button>
-        </>
-      )}
-      {error && <p role="alert">{error}</p>}
-      {back}
+    <div className="fixed inset-0 z-10 flex items-end justify-center bg-black/40">
+      <section
+        aria-labelledby="sheet-title"
+        className="w-full max-w-md space-y-3 rounded-t-2xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+      >
+        {done ? (
+          <>
+            <h1 id="sheet-title" className="text-center text-xl font-bold">You're all set</h1>
+            <p className="text-center" aria-live="polite">Korvoca Membership is on. Study as much as you like.</p>
+            <Button primary className="w-full" onClick={() => navigate('/')}>
+              Start studying
+            </Button>
+          </>
+        ) : (
+          <>
+            <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
+              <Mascot className="!mx-0 h-12 w-10 shrink-0 rounded-lg bg-sky-100 p-1" />
+              <div className="min-w-0">
+                <h1 id="sheet-title" className="font-bold">Korvoca Membership</h1>
+                <p className="text-sm text-slate-600">Yearly · no daily word limit</p>
+              </div>
+            </div>
+            <dl className="space-y-1 text-sm">
+              <div className="flex justify-between gap-2">
+                <dt>Price</dt>
+                <dd className="font-bold">{PRICE}</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt>Renews</dt>
+                <dd>Every year until cancelled</dd>
+              </div>
+            </dl>
+            <Button primary className="w-full" onClick={pay}>
+              Subscribe
+            </Button>
+            <Button className="w-full" onClick={() => navigate('/profile/plans')}>
+              Cancel
+            </Button>
+          </>
+        )}
+        {error && <p role="alert">{error}</p>}
+        <SimNotice small>Demo: no payment is made and no money is charged.</SimNotice>
+      </section>
     </div>
   );
 }

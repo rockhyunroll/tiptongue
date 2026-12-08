@@ -116,6 +116,8 @@
     border: 0.625rem solid #e4e6ea;
     box-shadow: 0 0 0 1px #cfd3d9, 0 18px 40px #2b5b7a26;
     background: linear-gradient(#e0f7fd, #f7fee7);
+    /* Fixed overlays (the purchase sheet) stay inside the phone frame. */
+    contain: layout;
   }
   /* A phone status bar, as in store screenshots. Decoration only: CSS content is not a control. */
   #root {

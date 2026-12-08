@@ -97,7 +97,7 @@ docs/01은 통계·그래프·출석 달력을 "화면 전용"으로 두었다. 
 
 **권장: 입력 칸이 없는 버튼형 시뮬레이션.**
 - 가입·로그인: "Continue as guest"만 동작. 소셜 로그인 버튼은 눌러도 "Simulation: no account is created." 안내만.
-- 상품 안내: 무료 / 유료 비교표. **가격은 "Price not decided"로 표시** (O09 미결).
+- 상품 안내: 무료 / 유료 비교표. **가격은 "Price not decided"로 표시** (O09 미결). → D-039: 데모 표시가 연 $9.99로 바뀜.
 - 결제: "Simulated checkout" → "Payment simulated: no money was charged." → 요금제를 유료로 전환 (기존 데모 전환과 같은 동작).
 - 구독 해지 시뮬레이션: 무료로 전환. 즐겨찾기는 잠금 유지(D-019).
 

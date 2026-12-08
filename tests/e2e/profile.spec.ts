@@ -144,16 +144,28 @@ test('every simulated or example screen says so and asks for no email, password 
   }
 });
 
-test('simulated checkout turns the paid plan on without payment; cancelling turns it off', async ({ page }) => {
+test('purchase sheet turns the membership on without payment; cancelling turns it off', async ({ page }) => {
   await page.goto('/profile/plans');
-  await expect(page.getByText('Price not decided')).toBeVisible();
-  await page.getByRole('link', { name: 'Simulated checkout' }).click();
-  await page.getByRole('button', { name: 'Confirm simulated payment' }).click();
-  await expect(page.getByText('Payment simulated: no money was charged.')).toBeVisible();
+  await expect(page.getByText('$9.99/year')).toBeVisible();
+  await page.getByRole('link', { name: 'Get Membership' }).click();
+  await expect(page.getByText('Demo: no payment is made')).toBeVisible();
+  await page.getByRole('button', { name: 'Subscribe' }).click();
+  await expect(page.getByRole('heading', { name: "You're all set" })).toBeVisible();
+  await page.getByRole('button', { name: 'Start studying' }).click();
+  await expect(page).toHaveURL(/\/$/);
   await page.goto('/profile/plans');
-  await expect(page.getByTestId('plan')).toHaveText('Paid (simulated)');
-  await page.getByRole('button', { name: 'Cancel subscription (simulated)' }).click();
+  await expect(page.getByTestId('plan')).toHaveText('Membership');
+  await page.getByRole('button', { name: 'Cancel membership' }).click();
   await expect(page.getByTestId('plan')).toHaveText('Free');
+});
+
+test('simulated sign-in from Profile goes Home and shows the provider', async ({ page }) => {
+  await page.goto('/profile/account');
+  await expect(page.locator('[data-sim]')).toBeVisible();
+  await page.getByRole('button', { name: 'Continue with Apple' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto('/profile');
+  await expect(page.getByText('Signed in with Apple (demo)')).toBeVisible();
 });
 
 test('320px: new screens fit without sideways scrolling', async ({ page }) => {

@@ -60,6 +60,14 @@ test('first visit: welcome, level, input practice and goal; setup leaves no stud
   await expect(page).toHaveURL(/\/$/); // setup is not offered again
 });
 
+test('simulated Google sign-in saves the provider and goes on to setup', async ({ page }) => {
+  await page.goto('/welcome');
+  await expect(page.locator('[data-sim]')).toBeVisible();
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await expect(page).toHaveURL(/\/welcome\/level$/);
+  expect((await stored(page)).settings).toMatchObject({ account: 'google', onboardingDone: false });
+});
+
 test('setup left half way is offered again, keeping the level chosen', async ({ page }) => {
   await page.goto('/welcome/level');
   await page.getByRole('button', { name: 'Advanced', exact: true }).click();
