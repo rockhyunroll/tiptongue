@@ -12,11 +12,11 @@ import { StudyPage } from './features/study/Study';
 import { SavedWords, WordDetail, Words, WordsPreview } from './features/words/Words';
 
 const tabs = [
-  { path: '/', label: 'Home' },
-  { path: '/words', label: 'Words' },
-  { path: '/league', label: 'League' },
-  { path: '/report', label: 'Report' },
-  { path: '/profile', label: 'Profile' },
+  { path: '/', label: 'Home', icon: '🏠' },
+  { path: '/words', label: 'Words', icon: '📖' },
+  { path: '/league', label: 'League', icon: '🏆' },
+  { path: '/report', label: 'Report', icon: '📊' },
+  { path: '/profile', label: 'Profile', icon: '🙂' },
 ];
 
 function Placeholder({ title }: { title: string }) {
@@ -72,14 +72,15 @@ export function App() {
           <Route path="*" element={<Placeholder title="Not found" />} />
         </Routes>
       </main>
-      <nav aria-label="Main" className="grid grid-cols-5 border-t">
+      <nav aria-label="Main" className="sticky bottom-0 grid grid-cols-5 gap-1 border-t border-sky-100 bg-white p-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
         {tabs.map((t) => (
           <NavLink
             key={t.path}
             to={t.path}
             end={t.path === '/'}
-            className={({ isActive }) => `py-3 text-center text-sm ${isActive ? 'font-bold underline' : ''}`}
+            className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive ? 'bg-green-100 font-bold text-green-900' : 'text-slate-600'}`}
           >
+            <span aria-hidden="true" className="block text-xl">{t.icon}</span>
             {t.label}
           </NavLink>
         ))}

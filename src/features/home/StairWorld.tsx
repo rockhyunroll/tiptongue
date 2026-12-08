@@ -69,7 +69,7 @@ export function StairWorld({ from, to, onDone }: { from: number; to: number; onD
         width={W}
         height={H}
         aria-hidden="true"
-        className="h-[40dvh] w-full rounded-xl object-cover [image-rendering:pixelated]"
+        className="h-[32dvh] w-full rounded-2xl shadow-md object-cover [image-rendering:pixelated]"
       />
       <p className="text-xs text-slate-600">Temporary graphics</p>
       <p className="flex justify-between">

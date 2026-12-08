@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ReportProblem } from '../report/ReportProblem';
 import { Link, useParams } from 'react-router';
-import { Button, SampleNotice } from '../../components/ui';
+import { Button, Mascot, SampleNotice } from '../../components/ui';
 import { StaleSessionError } from '../../data/repository';
 import type { Draft } from '../../data/study';
 import type { HintKind, InputMode, Session, UserSettings } from '../../data/types';
 import { MAX_CORRECTIONS } from '../../domain/grading/attempts';
 import { availableHints, initials, revealed } from '../../domain/learning/cards';
-import { study } from '../app-study';
+import { study, growth } from '../app-study';
 import { AnswerArea, onScreen } from './AnswerArea';
 import { emptyBlank, Sentence, Translation } from './Question';
 import { speak, stopSpeech, useKoreanVoice } from './speech';
@@ -100,6 +100,11 @@ function Study({ sessionId }: { sessionId: string }) {
     });
   }, [sessionId, enqueue, show]);
 
+  const [steps, setSteps] = useState(0);
+  useEffect(() => {
+    if (session?.status === 'completed') void growth.steps(sessionId).then(setSteps, console.error);
+  }, [session?.status, sessionId]);
+
   const item = session?.current ?? null;
   const question = item && study.content.questions.find((q) => q.questionId === item.questionId);
   const word = item && study.content.vocabulary.find((v) => v.wordId === item.wordId);
@@ -188,16 +193,22 @@ function Study({ sessionId }: { sessionId: string }) {
       <div className="space-y-4 p-6 text-center">
         <h1 className="text-2xl font-bold">Session ended</h1>
         <p>You finished {done} of {session.target} words.</p>
-        <Link to="/" className="block rounded-lg bg-slate-900 py-3 text-white">Back to Home</Link>
+        <Link to="/" className="btn btn-primary block">Back to Home</Link>
       </div>
     );
   }
   if (session.status === 'completed') {
     return (
-      <div className="space-y-4 p-6 text-center">
-        <h1 className="text-2xl font-bold">Session complete</h1>
+      <div className="mx-auto max-w-md space-y-4 p-6 text-center">
+        <Mascot className="h-36" />
+        <h1 className="text-3xl font-bold">Session complete</h1>
         <p>You completed {session.target} {session.target === 1 ? 'word' : 'words'}.</p>
-        <Link to="/" className="block rounded-lg bg-slate-900 py-3 text-white">Back to Home</Link>
+        {steps > 0 && (
+          <p data-testid="reward" className="card text-2xl font-bold text-green-800">
+            +{steps} {steps === 1 ? 'stair' : 'stairs'} 🎉
+          </p>
+        )}
+        <Link to="/" className="btn btn-primary block">Back to Home</Link>
       </div>
     );
   }
@@ -296,12 +307,14 @@ function Study({ sessionId }: { sessionId: string }) {
       </header>
       {study.content.isSample && <SampleNotice />}
 
-      <Sentence question={question} blank={blank} />
-      <Translation question={question} highlight={settings.highlightTarget} />
+      <div className="card space-y-3">
+        <Sentence question={question} blank={blank} />
+        <Translation question={question} highlight={settings.highlightTarget} />
+      </div>
 
       {finished ? (
         <section aria-live="polite" className="space-y-3">
-          <h2 className="text-xl font-bold">
+          <h2 className={`rounded-2xl p-3 text-center text-xl font-bold ${right ? 'bg-green-100 text-green-900' : 'bg-orange-100 text-orange-900'}`}>
             {right ? (item.hints.length ? 'Correct, with a hint' : 'Correct') : 'Not this time'}
           </h2>
           {!right && (
@@ -384,7 +397,7 @@ function Study({ sessionId }: { sessionId: string }) {
             🎤 Voice input (not available)
           </button>
           {settings.showHints && (
-            <details className="rounded-lg border border-slate-300 p-2">
+            <details className="card py-1">
               <summary>Hints (the word will come back)</summary>
               <div className="mt-2 flex flex-wrap gap-2">
                 {availableHints(question, item.inputMode, item.hints).map((kind) => (

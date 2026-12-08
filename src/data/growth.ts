@@ -33,13 +33,17 @@ export function awardBadges(db: KorvocaDb, at: number) {
 export function createGrowth(db: KorvocaDb, content: Content, now: () => Date = () => new Date()) {
   const levelOf = (id: string) => content.vocabulary.find((v) => v.wordId === id)?.level;
   return {
+    /** Stairs one finished session earned. */
+    steps: async (sessionId: string) => (await db.rewards.get(sessionId))?.steps ?? 0,
+
     /** Stairs now, and where the climb not yet shown starts. */
     async stairs() {
       await awardBadges(db, now().getTime());
       const rewards = await db.rewards.toArray();
       const total = rewards.reduce((sum, r) => sum + r.steps, 0);
       const unseen = rewards.filter((r) => r.shownAt === null).reduce((sum, r) => sum + r.steps, 0);
-      return { total, from: total - unseen, region: regionAt(total), next: REGIONS[regionAt(total) + 1]?.from ?? null };
+      const streak = currentStreak(await db.dailyUsage.toArray(), localDate(now()));
+      return { streak, total, from: total - unseen, region: regionAt(total), next: REGIONS[regionAt(total) + 1]?.from ?? null };
     },
 
     /** The climb was shown (or skipped): it is not played again. */

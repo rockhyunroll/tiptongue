@@ -83,7 +83,14 @@ export function Home() {
   const done = usage.completedWordIds.length;
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Home</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Home</h1>
+        {stairs && (
+          <p data-testid="home-streak" className="rounded-full bg-amber-100 px-3 py-1 font-bold text-amber-900">
+            🔥 {stairs.streak} day streak
+          </p>
+        )}
+      </div>
       {study.content.isSample && <SampleNotice />}
       {stairs && (
         <StairWorld
@@ -93,14 +100,15 @@ export function Home() {
           onDone={() => void growth.markShown().catch(console.error)}
         />
       )}
-      <section>
-        <p>
+      <section className="card">
+        <p className="text-lg">
           Today:{" "}
           <b data-testid="today">
             {done}/{goal}
           </b>{" "}
           words
         </p>
+        <progress aria-label="Today’s goal" className="h-3 w-full" value={done} max={goal} />
         <p data-testid="due">Reviews due: {data.due}</p>
         {settings.plan === "free" && (
           <p className="text-sm text-slate-600">

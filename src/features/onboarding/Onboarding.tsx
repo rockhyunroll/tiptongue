@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, SampleNotice } from '../../components/ui';
+import { Button, Mascot, SampleNotice } from '../../components/ui';
 import type { Draft } from '../../data/study';
 import type { Diagnosis, InputMode, ItemState, Level, UserSettings } from '../../data/types';
 import { newAttempts } from '../../domain/grading/attempts';
@@ -41,9 +41,10 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
 export function Welcome() {
   return (
     <Page title="Welcome to Korvoca">
+      <Mascot className="h-44" />
       <p>Learn Korean words inside real sentences, and review them when you are about to forget.</p>
       <p>No sign-up needed. Your progress is stored only in this browser.</p>
-      <Link to="/welcome/level" className="block rounded-lg bg-slate-900 py-3 text-center text-white">
+      <Link to="/welcome/level" className="btn btn-primary block text-center">
         Get started
       </Link>
     </Page>

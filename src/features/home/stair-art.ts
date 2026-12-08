@@ -8,8 +8,8 @@ const STEP_X = 9;
 const STEP_Y = 6;
 
 /** Original traveler in a yellow raincoat, 8×11; letters map to PALETTE. */
-const SPRITE = ['..hhhh..', '.hhhhhh.', '..ffff..', '..fefe..', '..ffff..', '.aaaaaa.', 'aabbbbaa', 'f.bbbb.f', '..bbbb..', '..c..c..', '.cc..cc.'];
-const PALETTE: Record<string, string> = { h: '#065f46', f: '#fcd9b6', e: '#1e293b', a: '#facc15', b: '#facc15', c: '#065f46' };
+export const SPRITE = ['..hhhh..', '.hhhhhh.', '..ffff..', '..fefe..', '..ffff..', '.aaaaaa.', 'aabbbbaa', 'f.bbbb.f', '..bbbb..', '..c..c..', '.cc..cc.'];
+export const PALETTE: Record<string, string> = { h: '#065f46', f: '#fcd9b6', e: '#1e293b', a: '#facc15', b: '#facc15', c: '#065f46' };
 
 /** Sky colours per region; regions 2–5 have no scenery yet (D-021), only another sky. */
 const SKIES = [

@@ -1,5 +1,31 @@
 @import 'tailwindcss';
 
+/* Demo look: the stair world's sky, grass and raincoat colours. */
+@layer base {
+  body {
+    min-height: 100dvh;
+    background: linear-gradient(#e0f7fd, #f7fee7) fixed;
+    color: #1e293b;
+  }
+  progress {
+    accent-color: #16a34a;
+  }
+}
+@layer components {
+  .btn {
+    @apply min-h-11 rounded-2xl border-2 border-b-4 px-3 py-2 font-semibold active:translate-y-0.5 active:border-b-2 disabled:opacity-35;
+  }
+  .btn-primary {
+    @apply border-green-900 bg-green-700 text-white;
+  }
+  .btn-plain {
+    @apply border-sky-200 bg-white;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sky-100;
+  }
+}
+
 /* Touch targets of at least 44px (docs/04, D-014). Buttons get theirs from the shared Button. */
 @layer base {
   select {
@@ -9,5 +35,26 @@
   summary {
     padding-block: 0.625rem; /* 24px line + 20px = 44px; keeps the native disclosure marker */
     cursor: pointer;
+  }
+}
+
+/* On a PC the app sits in a phone-shaped frame; phones keep the full screen. */
+@media (min-width: 640px) and (min-height: 500px) {
+  body {
+    background: #bfdde4;
+  }
+  #root {
+    width: 24.5rem;
+    height: calc(100dvh - 2rem);
+    max-height: 53rem;
+    margin: 1rem auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    border-radius: 2.25rem;
+    border: 0.5rem solid #1e293b;
+    background: linear-gradient(#e0f7fd, #f7fee7);
+  }
+  #root > .min-h-dvh {
+    min-height: 100%;
   }
 }
