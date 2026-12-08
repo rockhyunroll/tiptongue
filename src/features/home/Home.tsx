@@ -132,33 +132,31 @@ export function Home() {
       {!todayOpen && (
         <div className="p-4">
           {settings.plan === "free" ? (
-            <p className="text-sm text-slate-600">
-              Extra study is part of the membership.{" "}
-              <Link to="/profile/plans" className="underline">
+            <div className="card flex items-center justify-between gap-3">
+              <p className="text-sm font-semibold">Extra study is part of the membership.</p>
+              <Link to="/profile/plans" className="btn btn-primary flex shrink-0 items-center text-sm">
                 Get Membership
               </Link>
-            </p>
+            </div>
           ) : (
-            <fieldset className="space-y-2 rounded-lg border border-slate-300 p-3">
-              <legend>Extra study</legend>
-              <label className="block">
-                Type{" "}
+            <fieldset className="card space-y-1 py-3">
+              <legend className="float-left w-full font-extrabold">Extra study</legend>
+              <label className="row clear-left">
+                Type
                 <select
-                  className="border"
+                  className="pick"
                   value={type}
                   onChange={(e) => setType(e.target.value as typeof type)}
                 >
                   <option value="extraAuto">Mixed</option>
                   <option value="extraReview">Review only</option>
-                  <option value="favorites">
-                    Saved words (simulated paid plan)
-                  </option>
+                  <option value="favorites">Saved words</option>
                 </select>
               </label>
-              <label className="block">
-                Words{" "}
+              <label className="row">
+                Words
                 <select
-                  className="border"
+                  className="pick"
                   value={count}
                   onChange={(e) => setCount(Number(e.target.value))}
                 >
@@ -167,7 +165,7 @@ export function Home() {
                   ))}
                 </select>
               </label>
-              <Button onClick={() => open(() => study.start(type, count))}>
+              <Button primary className="w-full" onClick={() => open(() => study.start(type, count))}>
                 Start extra study
               </Button>
             </fieldset>

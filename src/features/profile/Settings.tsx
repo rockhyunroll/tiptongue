@@ -3,7 +3,7 @@ import type { UserSettings } from '../../data/types';
 import { Link } from 'react-router';
 import { PROVIDER_NAME } from '../../components/ui';
 import { study } from '../app-study';
-import { goalOptions, LEVEL_INFO } from '../onboarding/Onboarding';
+import { GoalPicker, LEVEL_INFO } from '../onboarding/Onboarding';
 
 const TOGGLES = [
   ['highlightTarget', 'Highlight the target word in English'],
@@ -35,84 +35,95 @@ export function Settings() {
     setSettings(await study.settings());
   };
   const select = <K extends 'level' | 'inputMode' | 'plan'>(key: K, label: string, options: [UserSettings[K], string][]) => (
-    <label className="flex justify-between gap-2">
+    <label className="row">
       {label}
-      <select className="border" value={settings[key]} onChange={(e) => change({ [key]: e.target.value } as Partial<UserSettings>)}>
+      <select className="pick" value={settings[key]} onChange={(e) => change({ [key]: e.target.value } as Partial<UserSettings>)}>
         {options.map(([value, text]) => (
           <option key={value} value={value}>{text}</option>
         ))}
       </select>
     </label>
   );
-  const goals = goalOptions(settings.plan);
+  const link = (to: string, text: string) => (
+    <Link to={to} className="row row-link">
+      {text}
+    </Link>
+  );
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       <h1 className="text-2xl font-bold">Profile</h1>
-      {settings.account ? (
-        <p>Signed in with {PROVIDER_NAME[settings.account]} (demo)</p>
-      ) : (
-        <p>
-          Guest learner · no account.{' '}
-          <Link to="/profile/account" className="underline">
-            Sign in
-          </Link>
-        </p>
-      )}
-      <h2 className="font-bold">Study settings</h2>
-      {select('level', 'Level', [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']])}
-      <p className="text-sm text-slate-600">{LEVEL_INFO[settings.level].can.join(' · ')}</p>
-      <label className="flex justify-between gap-2">
-        Daily goal (from the next session)
-        <select className="border" value={settings.dailyGoal} onChange={(e) => change({ dailyGoal: Number(e.target.value) })}>
-          {goals.map((n) => (
-            <option key={n}>{n}</option>
-          ))}
-        </select>
-      </label>
-      {select('inputMode', 'Input method', [['wordCard', 'Word cards'], [settings.inputMode === 'jamoCard' ? 'jamoCard' : 'syllableCard', 'Build cards'], ['typing', 'Typing']])}
-      {TOGGLES.map(([key, label]) => (
-        <label key={key} className="flex min-h-11 items-center justify-between gap-2">
-          {label}
-          <input type="checkbox" checked={settings[key]} onChange={(e) => change({ [key]: e.target.checked })} />
+      <div className="card flex items-center justify-between gap-3">
+        {settings.account ? (
+          <p className="font-semibold">Signed in with {PROVIDER_NAME[settings.account]} (demo)</p>
+        ) : (
+          <>
+            <p className="font-semibold">Guest learner · no account.</p>
+            <Link to="/profile/account" className="btn btn-plain flex shrink-0 items-center">
+              Sign in
+            </Link>
+          </>
+        )}
+      </div>
+
+      <h2 className="section-title">Study settings</h2>
+      <div className="card py-1">
+        {select('level', 'Level', [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']])}
+        <p className="-mt-1 pb-2 text-sm text-slate-500">{LEVEL_INFO[settings.level].can.join(' · ')}</p>
+        <div className="row">
+          <span>
+            Daily goal
+            <span className="block text-xs text-slate-500">(from the next session)</span>
+          </span>
+          <GoalPicker plan={settings.plan} value={settings.dailyGoal} onChange={(dailyGoal) => change({ dailyGoal })} />
+        </div>
+        {select('inputMode', 'Input method', [['wordCard', 'Word cards'], [settings.inputMode === 'jamoCard' ? 'jamoCard' : 'syllableCard', 'Build cards'], ['typing', 'Typing']])}
+        <label className="row">
+          Speech speed
+          <select className="pick" value={settings.speechRate} onChange={(e) => change({ speechRate: Number(e.target.value) })}>
+            <option value={0.7}>Slow</option>
+            <option value={1}>Normal</option>
+          </select>
         </label>
-      ))}
-      <label className="flex justify-between gap-2">
-        Speech speed
-        <select className="border" value={settings.speechRate} onChange={(e) => change({ speechRate: Number(e.target.value) })}>
-          <option value={0.7}>Slow</option>
-          <option value={1}>Normal</option>
-        </select>
-      </label>
-      <h2 className="font-bold">Demo plan switch (no payment)</h2>
-      {select('plan', 'Plan', [['free', 'Free'], ['paid', 'Paid (simulated)']])}
-      <Link to="/profile/plans" className="block underline">
-        Plans and simulated checkout
-      </Link>
+      </div>
+
+      <h2 className="section-title">While studying</h2>
+      <div className="card py-1">
+        {TOGGLES.map(([key, label]) => (
+          <label key={key} className="row">
+            {label}
+            <input type="checkbox" className="switch" checked={settings[key]} onChange={(e) => change({ [key]: e.target.checked })} />
+          </label>
+        ))}
+      </div>
+
+      <h2 className="section-title">Demo plan switch (no payment)</h2>
+      <div className="card py-1">
+        {select('plan', 'Plan', [['free', 'Free'], ['paid', 'Paid (simulated)']])}
+        {link('/profile/plans', 'Plans and simulated checkout')}
+      </div>
       {error && <p role="alert">{error}</p>}
-      <h2 className="font-bold">Not available in this version</h2>
-      {UNAVAILABLE.map((label) => (
-        <label key={label} className="flex min-h-11 items-center justify-between gap-2 text-slate-500">
-          {label}
-          <input type="checkbox" disabled />
-        </label>
-      ))}
-      <Link to="/profile/character" className="block underline">
-        Character (coming later)
-      </Link>
-      <h2 className="font-bold">Your data</h2>
-      <p className="text-sm text-slate-600">
-        Progress is stored only in this browser. Clearing browser data or changing device loses it.
-      </p>
-      <Link to="/profile/export" className="block underline">
-        Export study log
-      </Link>
-      <Link to="/profile/reset" className="block underline">
-        Reset all data
-      </Link>
-      <Link to="/profile/sources" className="block underline">
-        Sources
-      </Link>
+
+      <h2 className="section-title">Not available in this version</h2>
+      <div className="card py-1">
+        {UNAVAILABLE.map((label) => (
+          <label key={label} className="row text-slate-400">
+            {label}
+            <input type="checkbox" className="switch" disabled />
+          </label>
+        ))}
+        {link('/profile/character', 'Character (coming later)')}
+      </div>
+
+      <h2 className="section-title">Your data</h2>
+      <div className="card py-1">
+        <p className="pt-2 text-sm text-slate-500">
+          Progress is stored only in this browser. Clearing browser data or changing device loses it.
+        </p>
+        {link('/profile/export', 'Export study log')}
+        {link('/profile/reset', 'Reset all data')}
+        {link('/profile/sources', 'Sources')}
+      </div>
     </div>
   );
 }

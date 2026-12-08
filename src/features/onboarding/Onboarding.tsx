@@ -25,8 +25,29 @@ export const LEVEL_INFO: Record<Level, { can: string[]; example: string }> = {
   intermediate: { can: ['I know basic Korean', 'I can talk about daily life'], example: '조선 시대에는 사람들이 한복을 매일 입었어요.' },
   advanced: { can: ['I can follow news and work or school topics', 'I want more precise words'], example: '이 조직은 다섯 개의 부서로 이루어져 있어요.' },
 };
-export const goalOptions = (plan: UserSettings['plan']) =>
-  plan === 'free' ? Array.from({ length: FREE_DAILY_WORDS }, (_, i) => i + 1) : [1, 2, 3, 4, 5, 10, 15, 20];
+/** Daily goal in steps of 5 (D-040). Free is fixed at the free limit; members step with − and +. */
+export const GOAL_STEPS = [5, 10, 15, 20, 25];
+
+export function GoalPicker({ plan, value, onChange }: { plan: UserSettings['plan']; value: number; onChange: (n: number) => void }) {
+  if (plan === 'free') return <p className="font-bold" data-testid="goal">{FREE_DAILY_WORDS} words a day <span className="font-normal text-slate-500">(free plan)</span></p>;
+  // A goal from before D-040 (e.g. 3) moves to the nearest step in the direction pressed.
+  const fewer = [...GOAL_STEPS].reverse().find((n) => n < value);
+  const more = GOAL_STEPS.find((n) => n > value);
+  const step = 'size-11 shrink-0 rounded-full bg-slate-100 text-xl font-bold text-slate-700 disabled:opacity-35';
+  return (
+    <div role="group" aria-label="Daily goal" className="flex items-center gap-2">
+      <button type="button" className={step} aria-label="Fewer words a day" disabled={!fewer} onClick={() => fewer && onChange(fewer)}>
+        −
+      </button>
+      <output data-testid="goal" aria-live="polite" className="min-w-10 text-center text-lg font-extrabold">
+        {value}
+      </output>
+      <button type="button" className={step} aria-label="More words a day" disabled={!more} onClick={() => more && onChange(more)}>
+        +
+      </button>
+    </div>
+  );
+}
 
 function Page({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -186,7 +207,7 @@ export function DailyGoal() {
   if (!settings) return <p className="p-4">Loading…</p>;
   const finish = async () => {
     try {
-      await study.saveSettings({ dailyGoal: goal });
+      await study.saveSettings({ dailyGoal: settings.plan === 'free' ? FREE_DAILY_WORDS : goal });
       await onboarding.finish();
       navigate('/', { replace: true });
     } catch {
@@ -196,14 +217,10 @@ export function DailyGoal() {
   return (
     <Page title="Daily goal">
       <p>How many words a day? New words and reviews count together.</p>
-      {settings.plan === 'free' && <p className="text-sm text-slate-600">The free plan allows up to {FREE_DAILY_WORDS} words a day.</p>}
-      <div role="group" aria-label="Words per day" className="grid grid-cols-5 gap-1">
-        {goalOptions(settings.plan).map((n) => (
-          <Button key={n} aria-pressed={goal === n} primary={goal === n} onClick={() => setGoal(n)}>
-            {n}
-          </Button>
-        ))}
+      <div className="card flex justify-center">
+        <GoalPicker plan={settings.plan} value={goal} onChange={setGoal} />
       </div>
+      {settings.plan === 'free' && <p className="text-sm text-slate-600">Members can choose up to {GOAL_STEPS.at(-1)} words a day.</p>}
       <Button primary className="w-full" onClick={finish}>
         Start learning
       </Button>

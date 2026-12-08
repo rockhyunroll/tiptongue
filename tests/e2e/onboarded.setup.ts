@@ -8,7 +8,7 @@ setup('finish setup with the default choices', async ({ page }) => {
   await page.getByRole('button', { name: 'Beginner', exact: true }).click();
   await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: 'Word cards' }).click();
   await page.getByRole('button', { name: 'Use Word cards' }).click();
-  await expect(page.getByRole('button', { name: '5', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('goal')).toContainText('5 words a day');
   await page.getByRole('button', { name: 'Start learning' }).click();
   await expect(page.getByRole('button', { name: 'Start study' })).toBeVisible();
   await page.context().storageState({ path: 'playwright/.auth/onboarded.json', indexedDB: true });

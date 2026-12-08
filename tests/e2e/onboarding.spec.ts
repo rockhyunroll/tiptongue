@@ -47,14 +47,14 @@ test('first visit: welcome, level, input practice and goal; setup leaves no stud
   await expect(page.getByRole('status')).toContainText('Correct');
   await page.getByRole('button', { name: 'Use Typing' }).click();
 
-  await expect(page.getByText('The free plan allows up to 5 words a day.')).toBeVisible();
-  await expect(page.getByRole('group', { name: 'Words per day' }).getByRole('button')).toHaveCount(5);
-  await page.getByRole('button', { name: '3', exact: true }).click();
+  // Free: the goal is the free limit, nothing to choose (D-040).
+  await expect(page.getByTestId('goal')).toContainText('5 words a day');
+  await expect(page.getByRole('button', { name: 'More words a day' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Start learning' }).click();
-  await expect(page.getByTestId('today')).toHaveText('0/3');
+  await expect(page.getByTestId('today')).toHaveText('0/5');
   await expect(page.getByText('Free words used today: 0/5')).toBeVisible();
   const { counts, settings } = await stored(page);
-  expect(settings).toMatchObject({ onboardingDone: true, level: 'intermediate', inputMode: 'typing', dailyGoal: 3 });
+  expect(settings).toMatchObject({ onboardingDone: true, level: 'intermediate', inputMode: 'typing', dailyGoal: 5 });
   expect(counts).toMatchObject({ dailyUsage: 0, wordStates: 0, reviewLogs: 0, sessions: 0 });
   await page.reload();
   await expect(page).toHaveURL(/\/$/); // setup is not offered again

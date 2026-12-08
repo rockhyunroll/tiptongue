@@ -38,6 +38,39 @@
   .card {
     @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sky-100;
   }
+  /* Settings-style list: label on the left, control on the right, thin lines between rows. */
+  .row {
+    @apply flex min-h-13 items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-b-0;
+  }
+  .row-link {
+    @apply font-semibold;
+  }
+  .row-link::after {
+    content: '›';
+    @apply text-xl text-slate-400;
+  }
+  .pick {
+    @apply min-h-10 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-100 py-1.5 pr-8 pl-4 font-bold text-slate-800;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 0.65rem;
+  }
+  /* A checkbox drawn as an on/off switch; still a checkbox to the browser and screen readers. */
+  .switch {
+    @apply h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full transition-colors disabled:cursor-default disabled:opacity-40;
+    background: radial-gradient(circle at 0.875rem 50%, #fff 0.6rem, transparent 0.65rem) #cbd5e1;
+  }
+  .switch:checked {
+    background: radial-gradient(circle at calc(100% - 0.875rem) 50%, #fff 0.6rem, transparent 0.65rem) #14804d;
+  }
+  .switch:focus-visible,
+  .pick:focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#14804d];
+  }
+  .section-title {
+    @apply px-1 pt-2 text-sm font-extrabold text-slate-500;
+  }
 }
 
 /* Study screen (D-033): serif Korean, a rounded blank, a dashed divider; mint when right. */

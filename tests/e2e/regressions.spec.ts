@@ -47,6 +47,43 @@ async function endSession(page: Page) {
   if (!(await button.isVisible())) await page.getByLabel('Session menu').click();
   await button.click();
 }
+/** Goals below 5 are no longer offered on screen (D-040); short-session tests write the setting directly. */
+const setGoal = (page: Page, dailyGoal: number) =>
+  page.evaluate(
+    (dailyGoal) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('korvoca');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction('settings', 'readwrite');
+          const store = tx.objectStore('settings');
+          const get = store.get('me');
+          get.onsuccess = () => store.put({ ...get.result, dailyGoal });
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    dailyGoal,
+  );
+const storedGoal = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((resolve, reject) => {
+        const open = indexedDB.open('korvoca');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const get = open.result.transaction('settings').objectStore('settings').get('me');
+          get.onsuccess = () => {
+            open.result.close();
+            resolve(get.result.dailyGoal);
+          };
+        };
+      }),
+  );
+const moreWords =(page: Page) => page.getByRole('button', { name: 'More words a day' }).click();
 async function start(page: Page) {
   await page.goto('/');
   await startButton(page).click();
@@ -58,14 +95,15 @@ test('a stale tab changing one setting keeps the settings saved in another tab',
   const other = await context.newPage();
   await other.goto('/profile');
   await other.getByLabel('Plan').selectOption('paid');
-  await other.getByLabel(/Daily goal/).selectOption('10');
+  await moreWords(other);
+  await expect(other.getByTestId('goal')).toHaveText('10');
   await other.getByLabel('Level').selectOption('advanced');
   // The old study tab still holds the earlier settings and changes only the input method.
   await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: 'Type' }).click();
   await expect(page.getByLabel('Your answer in Korean')).toBeVisible();
   await other.reload();
   await expect(other.getByLabel('Plan')).toHaveValue('paid');
-  await expect(other.getByLabel(/Daily goal/)).toHaveValue('10');
+  await expect(other.getByTestId('goal')).toHaveText('10');
   await expect(other.getByLabel('Level')).toHaveValue('advanced');
   await expect(other.getByLabel('Input method')).toHaveValue('typing');
 });
@@ -196,7 +234,7 @@ test('history between two sessions always shows the session in the address', asy
   await fakeSpeech(page);
   await page.clock.install({ time: new Date(2026, 11, 3, 12, 0) });
   await page.goto('/profile');
-  await page.getByLabel(/Daily goal/).selectOption('1');
+  await setGoal(page, 1);
   await start(page);
   const a = page.url();
   await expect(page.locator('[data-question="mul-1"]')).toBeVisible();
@@ -246,7 +284,8 @@ test('End session on the free-limit screen asks first', async ({ page, context }
   await page.getByLabel('Level').selectOption('advanced');
   await page.getByLabel('Input method').selectOption('typing');
   await page.getByLabel('Plan').selectOption('paid');
-  await page.getByLabel(/Daily goal/).selectOption('10');
+  await moreWords(page);
+  await expect.poll(() => storedGoal(page)).toBe(10); // the control moves at once; wait until it is stored
   await start(page);
   for (let i = 0; i < 5; i++) {
     const id = await typeRight(page);
@@ -294,8 +333,7 @@ test('Home shows the goal that applies today', async ({ page }) => {
   await choose(page, '물');
   await heading(page, 'Correct');
   await page.getByRole('link', { name: 'Pause' }).click();
-  await page.goto('/profile');
-  await page.getByLabel(/Daily goal/).selectOption('1');
+  await setGoal(page, 1);
   await page.goto('/');
   await expect(page.getByTestId('today')).toHaveText('1/5'); // the open session's goal
   await expect(page.getByText('Daily goal reached.')).toHaveCount(0);
@@ -307,8 +345,7 @@ test('Home shows the goal that applies today', async ({ page }) => {
   await expect(page.getByTestId('today')).toHaveText('1/1'); // no open session: the setting applies
   await expect(page.getByText('Daily goal reached.')).toBeVisible();
   // Raising the goal later keeps the day met, at the goal it was met with.
-  await page.goto('/profile');
-  await page.getByLabel(/Daily goal/).selectOption('5');
+  await setGoal(page, 5);
   await page.goto('/');
   await expect(page.getByTestId('today')).toHaveText('1/1');
   await expect(page.getByText(/finished every word/)).toHaveCount(0);

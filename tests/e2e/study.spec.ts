@@ -19,6 +19,21 @@ const mode = async (page: Page, name: 'Words' | 'Syllables' | 'Jamo' | 'Type') =
 const heading = (page: Page, name: string) => expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 const next = (page: Page) => page.getByRole('button', { name: 'Continue' }).click();
 const field = (page: Page) => page.getByLabel('Your answer in Korean');
+const storedGoal = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((resolve, reject) => {
+        const open = indexedDB.open('korvoca');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const get = open.result.transaction('settings').objectStore('settings').get('me');
+          get.onsuccess = () => {
+            open.result.close();
+            resolve(get.result.dailyGoal);
+          };
+        };
+      }),
+  );
 
 async function start(page: Page) {
   await page.goto('/');
@@ -245,7 +260,8 @@ test('free limit blocks a sixth word; the paid demo switch lifts it', async ({ p
   await expect(page.getByRole('status')).toContainText('goal is done');
   await page.goto('/profile');
   await page.getByLabel('Plan').selectOption('paid');
-  await page.getByLabel(/Daily goal/).selectOption('10');
+  await page.getByRole('button', { name: 'More words a day' }).click();
+  await expect.poll(() => storedGoal(page)).toBe(10); // the control moves at once; wait until it is stored
   await start(page);
   await expect(page.getByTestId('progress')).toHaveText('0/5');
 });
