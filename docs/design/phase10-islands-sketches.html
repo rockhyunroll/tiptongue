@@ -1,0 +1,148 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Korvoca 정원섬 시안 (섬 5개 + 군도)</title>
+<!-- Sketches only (same as phase9-look-sketches.html): not part of the app. -->
+<style>
+  body { margin: 0; padding: 24px; background: #d9dce1; color: #1d2330; font: 15px/1.45 system-ui, 'Malgun Gothic', sans-serif; word-break: keep-all; }
+  main { display: flex; gap: 36px; flex-wrap: wrap; justify-content: center; }
+  h2 { margin: 0; font-size: 19px; } h2 + p { margin: 2px 0 10px; max-width: 300px; font-size: 14px; }
+  .phone { width: 300px; height: 620px; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); border: 6px solid #1d2330; }
+  .body { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .chip { background: var(--panel); border-radius: 99px; padding: 3px 10px; font-weight: 700; font-size: 13px; }
+  canvas { width: 100%; border-radius: 18px; display: block; }
+  .px canvas { image-rendering: pixelated; }
+  .cap { background: var(--panel); border-radius: 14px; padding: 8px 12px; font-size: 13px; text-align: center; }
+  .cap b { display: block; font-size: 15px; }
+  .bar { height: 8px; border-radius: 99px; background: var(--line); margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 55%; background: var(--main); }
+  .btn { background: var(--main); color: var(--on); border-radius: 14px; border-bottom: 5px solid var(--edge); padding: 12px; text-align: center; font-weight: 800; }
+  nav { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--panel); padding: 8px 4px; font-size: 11px; text-align: center; color: var(--soft); }
+  nav .on { color: var(--ink); font-weight: 800; }
+  .s1 { --bg:#e7f6fb; --panel:#fff; --ink:#17323f; --soft:#5b7885; --main:#ffcb2e; --on:#3b2b00; --edge:#c98f00; --line:#c4e3ee; }
+  .s2 { --bg:#f1ece0; --panel:#fbf8f1; --ink:#2b2a27; --soft:#77726a; --main:#2b2a27; --on:#f1ece0; --edge:#000; --line:#ddd5c3; }
+  .s3 { --bg:#fff5dc; --panel:#fffdf6; --ink:#2a1c10; --soft:#7b624a; --main:#d6402b; --on:#fff; --edge:#8e2216; --line:#efd9a7; }
+  .s4 { --bg:#0f1c2a; --panel:#1a2c3f; --ink:#f3ecd9; --soft:#9fb2c3; --main:#e8553d; --on:#fff; --edge:#9b2f1f; --line:#2c4560; }
+  .s5 { --bg:#f6efff; --panel:#fff; --ink:#2f2745; --soft:#7b7396; --main:#7c5cff; --on:#fff; --edge:#4f36c4; --line:#e3d9fb; }
+</style>
+<main id="m"></main>
+<script>
+// One scene, drawn in a 90x120 grid, restyled five ways. Only the first four plants are grown; the rest are ghosts.
+function scene(c, o) {
+  const GROWN = o.grown ?? 4; // 1 pine, 2 plum, 3 bamboo, 4 lantern, 5 pond, 6 koi, 7 hanok
+  const k = c.width / 90, g = c.getContext('2d');
+  g.setTransform(k, 0, 0, k, 0, 0);
+  const P = o.pal;
+  const fill = (col, a = 1) => { g.globalAlpha = a; g.fillStyle = col; g.fill(); g.globalAlpha = 1; if (o.line) { g.lineWidth = o.line; g.strokeStyle = P.line; g.lineJoin = 'round'; g.stroke(); } };
+  const ell = (x, y, rx, ry, col, a) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); fill(col, a); };
+  const rect = (x, y, w, h, col, a) => { g.beginPath(); g.rect(x, y, w, h); fill(col, a); };
+  const poly = (pts, col, a) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); fill(col, a); };
+  const ghost = (n) => (n <= GROWN ? 1 : o.ghost);
+
+  // sky and ground
+  const sky = g.createLinearGradient(0, 0, 0, 70); sky.addColorStop(0, P.sky1); sky.addColorStop(1, P.sky2);
+  g.fillStyle = sky; g.fillRect(0, 0, 90, 120);
+  (o.stars || []).forEach(([x, y]) => rect(x, y, 0.7, 0.7, '#fff6c9'));
+  if (o.moon) ell(70, 14, 5, 5, P.moon);
+  if (!o.island) { ell(20, 66, 40, 12, P.far); ell(72, 68, 38, 11, P.far2); ell(45, 100, 70, 40, P.ground); }
+  else {
+    ell(45, 104, 40, 13, P.side); rect(5, 86, 80, 18, P.side); ell(45, 86, 40, 14, P.ground);
+  }
+  const ox = o.island ? 0 : 0;
+  g.save(); g.translate(ox, 0);
+  // 7 hanok (back)
+  const a7 = ghost(7);
+  rect(32, 41, 26, 14, P.wall, a7); rect(33, 43, 7, 11, P.door, a7); rect(42, 43, 7, 11, P.door, a7);
+  if (o.glow && GROWN >= 7) ell(45, 49, 14, 9, 'rgba(255,200,110,.5)');
+  poly([[22, 44], [29, 41], [36, 31], [54, 31], [61, 41], [68, 44], [59, 42], [31, 42]], P.roof, a7);
+  rect(30, 54, 30, 2, P.stone, a7);
+  // 3 bamboo
+  const a3 = ghost(3);
+  for (let i = 0; i < 4; i++) { rect(7 + i * 3.4, 34 + i * 2, 1.6, 36 - i * 2, P.bamboo, a3); ell(7.8 + i * 3.4, 34 + i * 2, 3, 1.1, P.bambooLeaf, a3); ell(9 + i * 3.4, 42 + i * 2, 2.6, 1, P.bambooLeaf, a3); }
+  // 1 pine
+  const a1 = ghost(1);
+  poly([[74, 70], [78, 70], [77, 52], [79, 40], [76, 40], [75, 52]], P.trunk, a1);
+  ell(78, 38, 11, 4.2, P.pineD, a1); ell(74, 31, 9, 3.8, P.pine, a1); ell(79, 25, 7, 3.2, P.pineD, a1); ell(75, 20, 5, 2.6, P.pine, a1);
+  // 2 plum
+  const a2 = ghost(2);
+  poly([[21, 72], [24, 72], [24, 62], [30, 54], [28, 53], [22, 59], [20, 64]], P.trunk2, a2);
+  [[30, 52], [26, 50], [33, 55], [21, 55], [18, 60], [27, 58], [31, 48], [23, 48]].forEach(([x, y]) => ell(x, y, 2.6, 2.6, P.plum, a2));
+  // 4 lantern
+  const a4 = ghost(4);
+  rect(43, 70, 4, 7, P.stone, a4); rect(41, 66, 8, 4, P.stone, a4); rect(42, 67, 6, 2.5, o.glow ? '#ffd27a' : P.stone2, a4); poly([[39, 66], [51, 66], [45, 62]], P.stone, a4); rect(40, 77, 10, 2, P.stone, a4);
+  if (o.glow) { const r = g.createRadialGradient(45, 68, 1, 45, 68, 16); r.addColorStop(0, 'rgba(255,200,110,.55)'); r.addColorStop(1, 'rgba(255,200,110,0)'); g.fillStyle = r; g.fillRect(25, 50, 40, 36); }
+  // 5 pond + lotus, 6 koi
+  const a5 = ghost(5), a6 = ghost(6);
+  ell(45, 97, 27, 9, P.water, a5); ell(45, 96, 22, 6.5, P.water2, a5);
+  ell(36, 97, 3.4, 1.6, P.pad, a5); ell(53, 99, 3.8, 1.7, P.pad, a5); ell(36, 95.5, 1.6, 1.4, P.lotus, a5); ell(53, 97.5, 1.8, 1.5, P.lotus, a5);
+  ell(44, 95, 3.2, 1.3, P.koi, a6); poly([[40.8, 95], [38, 93.8], [38, 96.2]], P.koi, a6);
+  g.restore();
+  if (o.snow) { [[78, 17.5, 6, 1.3], [74, 28, 7, 1.2], [78, 35.6, 8, 1.3]].forEach(([x, y, rx, ry]) => ell(x, y, rx, ry, '#fff', ghost(1))); ell(45, 31.6, 9, 1.2, '#fff', ghost(7)); ell(45, 83, 34, 5, 'rgba(255,255,255,.7)'); for (let i = 0; i < 28; i++) rect((i * 37) % 90, (i * 23) % 70, 0.8, 0.8, '#fff'); }
+  if (o.mini) return;
+  // mascot (original traveler in a yellow raincoat), about to water the pine
+  const mx = 58, my = 76;
+  ell(mx + 4, my + 14, 5, 1.4, 'rgba(0,0,0,.18)');
+  rect(mx, my + 5, 8, 8, '#ffcb2e'); rect(mx + 1, my + 13, 2.4, 2, '#274b6d'); rect(mx + 4.6, my + 13, 2.4, 2, '#274b6d');
+  ell(mx + 4, my + 3, 4.2, 4, '#fbd5b0'); poly([[mx - 0.4, my + 2.5], [mx + 4, my - 2], [mx + 8.4, my + 2.5]], '#1f6f5c');
+  rect(mx + 8, my + 7, 5, 1.6, '#7aa2b8'); // watering can arm
+  // today's growth sparkle on the pine
+  [[69, 24], [84, 30], [66, 36]].forEach(([x, y]) => { poly([[x, y - 2], [x + 0.7, y - 0.7], [x + 2, y], [x + 0.7, y + 0.7], [x, y + 2], [x - 0.7, y + 0.7], [x - 2, y], [x - 0.7, y - 0.7]], P.spark); });
+}
+
+const pal = {
+  day: { sky1: '#8fd6f2', sky2: '#e7f6fb', far: '#9ed39a', far2: '#86c47f', ground: '#6cbf62', side: '#b9825a', roof: '#3b4a5c', wall: '#f4e3c3', door: '#a9744a', stone: '#c9c5bb', stone2: '#8b8878', pine: '#2f8a54', pineD: '#1f6f5c', trunk: '#7a4f33', trunk2: '#6a4430', plum: '#f6a4c0', bamboo: '#5aa84a', bambooLeaf: '#7cc86a', water: '#4fa8d8', water2: '#7cc8ee', pad: '#4a9a4a', lotus: '#ff9ab8', koi: '#ff8a3d', spark: '#fff2a8', moon: '#fff' },
+  ink: { sky1: '#e9e3d2', sky2: '#f1ece0', far: '#c9c4b6', far2: '#b3ae9f', ground: '#e2dccb', side: '#c9c3b0', roof: '#4a4945', wall: '#f1ece0', door: '#8f8a7c', stone: '#9a968b', stone2: '#7d796d', pine: '#4d5a4f', pineD: '#2f3a33', trunk: '#3a3733', trunk2: '#3a3733', plum: '#c8443a', bamboo: '#6c7a66', bambooLeaf: '#52604d', water: '#cfd3cb', water2: '#e1e4dc', pad: '#78856f', lotus: '#c8443a', koi: '#c8443a', spark: '#c8443a', moon: '#fff' },
+  min: { sky1: '#ffe9a8', sky2: '#fff5dc', far: '#4fa57a', far2: '#3d8f69', ground: '#f0c24b', side: '#c98f00', roof: '#1f3a6e', wall: '#fff3d1', door: '#d6402b', stone: '#e9e2d0', stone2: '#c9bfa5', pine: '#1f8a4c', pineD: '#176b3a', trunk: '#8a4a25', trunk2: '#8a4a25', plum: '#ff6f91', bamboo: '#2e9a5a', bambooLeaf: '#52c27a', water: '#2a7bd1', water2: '#5aa7f0', pad: '#1f8a4c', lotus: '#ff6f91', koi: '#ff5a2a', spark: '#ffffff', moon: '#fff' },
+  night: { sky1: '#091422', sky2: '#27426a', far: '#1d3a52', far2: '#18314a', ground: '#1f4a45', side: '#12302d', roof: '#e8553d', wall: '#34506b', door: '#ffcf80', stone: '#8fa3b5', stone2: '#6b7f92', pine: '#2c6b57', pineD: '#1f5445', trunk: '#4a3a30', trunk2: '#4a3a30', plum: '#ffc6d9', bamboo: '#3f8a6a', bambooLeaf: '#5fb28a', water: '#183a5a', water2: '#2b5d86', pad: '#2f7a5c', lotus: '#ffb3cc', koi: '#ff9a52', spark: '#fff2a8', moon: '#fff4c8' },
+  dio: { sky1: '#d9ccff', sky2: '#fbeaff', far: '#e6d9ff', far2: '#d7c7ff', ground: '#b7e6b0', side: '#9b8bd6', roof: '#6a5acd', wall: '#fff1dd', door: '#e9a98b', stone: '#efe9f7', stone2: '#cfc7e2', pine: '#69c28f', pineD: '#4aa57a', trunk: '#b08968', trunk2: '#b08968', plum: '#ffb5d0', bamboo: '#7fd1a0', bambooLeaf: '#a6e6c0', water: '#8fd0ff', water2: '#bfe6ff', pad: '#79c99a', lotus: '#ffa6c4', koi: '#ffa06a', spark: '#fff7b0', moon: '#fff' },
+};
+pal.autumn = { ...pal.ink, sky1: '#f6d7a8', sky2: '#fdf0d8', far: '#d9a066', far2: '#c98a55', ground: '#e6c58f', side: '#a8744a', roof: '#4a3a2e', wall: '#fbeccd', door: '#9a6a44', pine: '#8a6a2a', pineD: '#6a4f1f', plum: '#e0602a', bamboo: '#a8863a', bambooLeaf: '#d79a2e', water: '#7fb3b8', water2: '#a8d0d2', pad: '#9a8a3a', lotus: '#e0602a', koi: '#e8742a', spark: '#fff2a8' };
+pal.winter = { ...pal.dio, sky1: '#b9cbe8', sky2: '#eef3fb', far: '#dfe8f5', far2: '#cdd9ec', ground: '#f4f8ff', side: '#9bb0d4', roof: '#5a6a8c', wall: '#fff6ea', pine: '#3f7a63', pineD: '#2f6a55', plum: '#ffd6e4', bamboo: '#8cc0a4', bambooLeaf: '#b0dcc4', water: '#9ec5e8', water2: '#c4def5' };
+const styles = [
+  { cls: 's1 px', cap: ['1 · 봄 한옥섬', '소나무가 자라는 중 · 다음 식물 매화까지 8단어'], tag: '섬 1/5', w: 90, o: { pal: pal.day, ghost: 0.22, island: true }, title: '섬 1. 봄 한옥 마당 (도트)', desc: '지금 앱의 도트 톤. 첫 섬이라 가장 밝고 친근함' },
+  { cls: 's3', cap: ['2 · 여름 연못섬', '연꽃이 피는 중 · 다음 식물 잉어까지 6단어'], tag: '섬 2/5', w: 276, o: { pal: pal.min, ghost: 0.25, line: 0.45, island: true, grown: 5 }, title: '섬 2. 여름 연못 (민화)', desc: '굵은 선과 선명한 색. 연못과 연꽃이 주인공' },
+  { cls: 's2', cap: ['3 · 가을 산사섬', '단풍이 드는 중 · 다음 식물 대나무까지 5단어'], tag: '섬 3/5', w: 276, o: { pal: pal.autumn, ghost: 0.18, island: true, blur: 0.5, grown: 2 }, title: '섬 3. 가을 산사 (수묵 + 단풍)', desc: '수묵 톤에 단풍의 주황만 강조' },
+  { cls: 's5', cap: ['4 · 겨울 설경섬', '눈이 쌓이는 중 · 다음 식물 석등까지 6단어'], tag: '섬 4/5', w: 276, o: { pal: pal.winter, ghost: 0.28, island: true, snow: true, grown: 3 }, title: '섬 4. 겨울 설경 (파스텔)', desc: '눈 내리는 흰 섬. 한옥 지붕에 눈이 쌓임' },
+  { cls: 's4', cap: ['5 · 달밤 후원섬', '등불이 켜지는 중 · 마지막 섬이에요'], tag: '섬 5/5', w: 276, o: { pal: pal.night, ghost: 0.2, glow: true, island: true, grown: 6, stars: [[8, 6], [20, 12], [36, 5], [52, 10], [62, 4], [80, 9], [14, 20]], moon: true }, title: '섬 5. 달밤 궁궐 후원', desc: '마지막 섬. 석등 불빛과 달' },
+];
+const m = document.getElementById('m');
+styles.forEach((s) => {
+  const el = document.createElement('section');
+  el.innerHTML = `<h2>${s.title}</h2><p>${s.desc}</p>
+  <div class="phone ${s.cls}"><div class="body">
+    <div class="row"><span class="chip">🔥 3</span><span class="chip">${s.tag}</span><span class="chip">⚙</span></div>
+    <canvas width="${s.w}" height="${Math.round(s.w * 4 / 3)}"></canvas>
+    <div class="cap"><b>${s.cap[0]}</b>${s.cap[1]}<div class="bar"><i></i></div></div>
+    <div class="btn">Start study</div>
+  </div><nav><span class="on">Home</span><span>Words</span><span>League</span><span>Report</span><span>Profile</span></nav></div>`;
+  m.append(el);
+  const c = el.querySelector('canvas');
+  if (s.o.blur) c.getContext('2d').filter = `blur(${s.o.blur}px)`;
+  scene(c, s.o);
+});
+</script>
+<script>
+// 군도 화면: 완성한 섬은 모아 보고, 잠긴 섬은 흐리게
+const ar = document.createElement('section');
+ar.innerHTML = `<h2>군도 화면</h2><p>섬 5개를 한눈에. 완성한 섬은 색이 있고 앞으로 갈 섬은 잠겨 있음</p>
+<div class="phone s1"><div class="body"><div class="row"><span class="chip">내 정원섬</span><span class="chip">1/5 완성 중</span></div>
+<div id="arch" style="flex:1;display:flex;flex-direction:column;gap:6px;overflow:hidden"></div>
+<div class="btn">Start study</div></div><nav><span class="on">Home</span><span>Words</span><span>League</span><span>Report</span><span>Profile</span></nav></div>`;
+m.append(ar);
+const names = ['1 봄 한옥섬', '2 여름 연못섬', '3 가을 산사섬', '4 겨울 설경섬', '5 달밤 후원섬'];
+const opts = [
+  { pal: pal.day, island: true, grown: 4, mini: true, ghost: 0.22 },
+  { pal: pal.min, island: true, grown: 0, mini: true, ghost: 0.12, line: 0.45 },
+  { pal: pal.autumn, island: true, grown: 0, mini: true, ghost: 0.12 },
+  { pal: pal.winter, island: true, grown: 0, mini: true, ghost: 0.12, snow: true },
+  { pal: pal.night, island: true, grown: 0, mini: true, ghost: 0.12, glow: true },
+];
+opts.forEach((o, i) => {
+  const r = document.createElement('div');
+  r.style.cssText = 'display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px;' + (i ? 'opacity:.55' : 'outline:3px solid var(--main)');
+  r.innerHTML = `<canvas width="90" height="60" style="width:88px;height:59px;border-radius:10px;image-rendering:pixelated"></canvas><div style="font-size:13px"><b>${names[i]}</b><br>${i ? '🔒 잠김' : '자라는 중 · 식물 4/7'}</div>`;
+  ar.querySelector('#arch').append(r);
+  const c = r.querySelector('canvas'), cc = document.createElement('canvas'); cc.width = 90; cc.height = 120;
+  scene(cc, o); c.getContext('2d').drawImage(cc, 0, 30, 90, 60, 0, 0, 90, 60);
+});
+</script>
