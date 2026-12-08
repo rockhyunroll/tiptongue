@@ -6,11 +6,11 @@ import { localDate } from '../learning/usage';
 /** Stairs needed to reach each region (initial draft, D-020). After the last one the stairs go on. */
 export const REGIONS = [
   { from: 0, name: 'Cloud Garden' },
-  // shortcut: regions 2–5 have no names or scenery yet (D-021); placeholders until the design phase.
-  { from: 30, name: 'Region 2' },
-  { from: 100, name: 'Region 3' },
-  { from: 200, name: 'Region 4' },
-  { from: 350, name: 'Region 5' },
+  // Regions 2–5 follow Korean tales (D-045): Mt. Baekdu, the moon rabbit, the magpie bridge, the heavenly palace.
+  { from: 30, name: 'Mt. Baekdu' },
+  { from: 100, name: 'Moon Realm' },
+  { from: 200, name: 'Milky Way' },
+  { from: 350, name: 'Heavenly Palace' },
 ] as const;
 
 /** Index into REGIONS for a stair count. */

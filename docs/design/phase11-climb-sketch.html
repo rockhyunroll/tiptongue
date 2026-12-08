@@ -1,0 +1,202 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Korvoca 계단 오르기 시안 (움직이는 시안)</title>
+<!-- Sketch only (not part of the app). Same pixel scale as src/features/home/stair-art.ts: 164x300, stairs at zoom 2. -->
+<style>
+  body { margin: 0; padding: 20px; background: #d9dce1; color: #1d2330; font: 15px/1.45 system-ui, 'Malgun Gothic', sans-serif; word-break: keep-all; }
+  main { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .phone { position: relative; width: 328px; height: 600px; border-radius: 30px; overflow: hidden; border: 6px solid #1d2330; background: #000; }
+  canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .hud { position: absolute; top: 12px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 800; text-shadow: 0 2px 0 rgba(0,0,0,.35); pointer-events: none; }
+  .hud b { font-size: 32px; display: block; line-height: 1; } .hud span { font-size: 13px; }
+  .banner { position: absolute; left: 0; right: 0; top: 110px; text-align: center; color: #fff; font-weight: 800; font-size: 20px; text-shadow: 0 2px 0 rgba(0,0,0,.5); opacity: 0; pointer-events: none; }
+  .banner small { display: block; font-size: 13px; font-weight: 600; }
+  .banner.show { animation: pop 2.6s ease-out; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(10px); } 12% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+  .panel { width: 330px; }
+  .panel h1 { font-size: 20px; margin: 0 0 4px; } .panel p { margin: 4px 0 10px; font-size: 14px; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  button { font: inherit; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 0; background: #1d2330; color: #fff; cursor: pointer; }
+  button.alt { background: #fff; color: #1d2330; border: 2px solid #1d2330; } button.on { background: #e8553d; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; }
+  td, th { padding: 5px 7px; text-align: left; border-bottom: 1px solid #e3e5ea; vertical-align: top; }
+</style>
+<main>
+  <div class="phone"><canvas id="c" width="656" height="1200"></canvas>
+    <div class="hud"><b id="n">0</b><span id="r">Cloud Garden</span></div>
+    <div class="banner" id="banner"></div></div>
+  <div class="panel">
+    <h1>한국 설화 하늘 오르기</h1>
+    <p>버튼으로 계단을 올라 보세요. 올라가는 동안 배경 층이 서로 다른 속도로 아래로 흘러가고, 하늘색이 서서히 바뀝니다. 지역 버튼은 그 지역 직전 계단으로 바로 이동합니다.</p>
+    <div class="btns"><button id="b1">+1 계단</button><button id="b5">+5 계단</button><button id="auto" class="alt">자동 오르기</button><button id="fast" class="alt">3배속</button></div>
+    <div class="btns" id="jumps"></div>
+    <table>
+      <tr><th>지역</th><th>계단</th><th>배경</th><th>계단 재질</th></tr>
+      <tr><td>1 구름 정원</td><td>0~</td><td>맑은 낮, 구름</td><td>풀 + 흙</td></tr>
+      <tr><td>2 백두산</td><td>30~</td><td>새벽, 산 능선, 소나무, 호랑이</td><td>돌</td></tr>
+      <tr><td>3 달나라</td><td>100~</td><td>노을→밤, 큰 달, 계수나무, 토끼</td><td>나무</td></tr>
+      <tr><td>4 은하수</td><td>200~</td><td>깊은 밤, 별, 오작교, 별똥별</td><td>옥</td></tr>
+      <tr><td>5 천상 궁궐</td><td>350~</td><td>금빛 새벽, 궁궐, 등불</td><td>빛나는 금</td></tr>
+    </table>
+  </div>
+</main>
+<script>
+const W = 164, H = 300, SCALE = 4, ZOOM = 2, STEP_X = 16, STEP_Y = 11, BASE = 165; // BASE: the traveler's screen row
+const FROM = [0, 30, 100, 200, 350];
+const NAMES = [['Cloud Garden', '구름 정원'], ['Mt. Baekdu', '백두산'], ['Moon Realm', '달나라'], ['Milky Way', '은하수'], ['Heavenly Palace', '천상 궁궐']];
+const regionAt = (s) => FROM.findLastIndex((f) => s >= f);
+
+// ---- helpers
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const lerp = (a, b, t) => a + (b - a) * t;
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], t))).join()})`; };
+const rgbOf = (a, b, t) => { const x = hex(a), y = hex(b); return x.map((v, i) => lerp(v, y[i], t)); };
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+// ---- palettes per region; the sky blends smoothly between region centres
+const SKY = [['#74c9ee', '#e4f6fb'], ['#6a7fc1', '#ffd9b0'], ['#1c1f4d', '#8a5a9c'], ['#070b24', '#26356b'], ['#ffcf6b', '#fff4d6']];
+const CLOUD = ['#ffffff', '#ffe6d5', '#c9b3e6', '#4d5d9a', '#fff3c4'];
+const CENTER = [15, 65, 150, 275, 400];
+const STAIR = [
+  { top: '#59c36a', face: '#b9825a', edge: '#8d5d3d' }, { top: '#aab3b8', face: '#7a848a', edge: '#555d62' },
+  { top: '#e0aa6e', face: '#b27a42', edge: '#7a4a24' }, { top: '#8ff0cf', face: '#43b394', edge: '#2a7d66' },
+  { top: '#fff0a0', face: '#e8b035', edge: '#b07a12' },
+];
+function blend(list, at) {
+  let i = CENTER.findLastIndex((c) => at >= c); if (i < 0) return [list[0], list[0], 0];
+  if (i >= list.length - 1) return [list.at(-1), list.at(-1), 0];
+  return [list[i], list[i + 1], clamp((at - CENTER[i]) / (CENTER[i + 1] - CENTER[i]), 0, 1)];
+}
+
+// ---- the stair path: turns after 1-6 stairs from a fixed seed
+const path = [0]; { const r = rng(20261203); let dir = 1, left = 0; for (let i = 1; i < 800; i++) { if (!left) { dir = -dir; left = 1 + Math.floor(r() * 6); } path.push(path[i - 1] + dir * STEP_X); left--; } }
+const xOf = (i) => path[Math.min(Math.max(i, 0), 799)];
+
+// ---- seeded scenery
+const R = rng(7);
+const stars = Array.from({ length: 90 }, () => ({ x: R() * W, y: R() * H, f: 0.03 + R() * 0.07, p: R() * 6 }));
+const clouds = Array.from({ length: 70 }, () => ({ alt: R() * 440, x: R() * (W + 40) - 30, f: 0.45 + R() * 0.6, s: 0.55 + R() * 0.8 }));
+const wisps = Array.from({ length: 14 }, () => ({ alt: R() * 440, x: R() * W, f: 1.35 + R() * 0.4, s: 1.4 + R() * 0.8 }));
+const ridge = (seed, amp, step) => { const r = rng(seed); const a = []; for (let x = -8; x <= W + 8; x += step) a.push([x, amp * (0.35 + r() * 0.65)]); return a; };
+const RIDGES = [{ alt: 78, f: 0.2, col: '#8f9fd0', pts: ridge(3, 44, 14) }, { alt: 68, f: 0.3, col: '#6d7fba', pts: ridge(5, 38, 12) }, { alt: 58, f: 0.45, col: '#4a5a96', pts: ridge(9, 30, 10) }];
+const SHOOT = Array.from({ length: 4 }, (_, i) => ({ x: R() * W, y: R() * 160, p: i * 1.7 }));
+
+// ---- drawing
+let g;
+// Positions snap to a quarter pixel, not a whole one: shapes stay blocky but motion is smooth (a whole-pixel snap made clouds judder).
+const px = (x, y, w, h) => g.fillRect(Math.round(x * SCALE) / SCALE, Math.round(y * SCALE) / SCALE, w, h);
+const sy = (alt, at, f) => BASE - (alt - at) * STEP_Y * ZOOM * f;
+
+function step(x, y, st) {
+  g.fillStyle = st.face; px(x, y + 1, 14, 3);
+  g.fillStyle = st.top; px(x - 1, y - 1, 16, 2); px(x + 2, y + 1, 1, 1);
+  g.fillStyle = st.edge; px(x, y + 4, 14, 1);
+}
+function cloud(x, y, s, col, a = 1) {
+  g.globalAlpha = a; g.fillStyle = col;
+  px(x, y, 40 * s, 6 * s); px(x + 8 * s, y - 5 * s, 22 * s, 5 * s); g.globalAlpha = 1;
+}
+function disc(cx, cy, r, col) { g.fillStyle = col; for (let yy = -r; yy <= r; yy++) { const w = Math.floor(Math.sqrt(r * r - yy * yy)); px(cx - w, cy + yy, w * 2, 1); } }
+
+function drawRidges(at) {
+  for (const L of RIDGES) {
+    const y = sy(L.alt, at, L.f); if (y < -80 || y - 60 > H) continue;
+    g.fillStyle = L.col; g.beginPath(); g.moveTo(-10, H + 400);
+    for (const [x, h] of L.pts) g.lineTo(x, y - h); g.lineTo(W + 10, H + 400); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.35)'; for (const [x, h] of L.pts) if (h > L.pts.reduce((m, p) => Math.max(m, p[1]), 0) * 0.82) px(x - 1, y - h, 3, 2); // snow caps
+  }
+  const y = sy(58, at, 0.45), top = RIDGES[2].pts; // pines and a tiger on the nearest ridge
+  g.fillStyle = '#243062';
+  [2, 6, 10, 13].forEach((k) => { if (!top[k]) return; const [x, h] = top[k]; px(x - 1, y - h - 5, 2, 5); px(x - 3, y - h - 8, 6, 3); px(x - 2, y - h - 11, 4, 3); });
+  if (top[8]) { const [x, h] = top[8]; const ty = y - h; g.fillStyle = '#e9a23b'; px(x - 6, ty - 6, 12, 4); px(x + 4, ty - 9, 4, 4); px(x - 7, ty - 3, 2, 3); px(x + 4, ty - 3, 2, 3); px(x - 9, ty - 7, 3, 1); g.fillStyle = '#2b1a0c'; px(x - 3, ty - 6, 1, 4); px(x + 1, ty - 6, 1, 4); }
+}
+function drawMoon(at) {
+  const cy = sy(140, at, 0.12); if (cy < -50 || cy > H + 50) return;
+  disc(106, cy, 38, 'rgba(255,244,200,.18)'); disc(106, cy, 32, '#fff4c8'); disc(103, cy - 4, 4, '#f0e3ad'); disc(116, cy + 12, 5, '#f0e3ad');
+  g.fillStyle = '#d8c98c'; // rabbit with a mortar
+  px(98, cy - 18, 3, 9); px(104, cy - 19, 3, 10); px(96, cy - 9, 12, 9); px(94, cy - 4, 5, 4); px(110, cy - 4, 6, 8); px(100, cy + 1, 3, 2);
+  g.fillStyle = '#9a8a58'; px(110, cy + 4, 12, 7); px(108, cy - 2, 2, 7);
+  g.fillStyle = '#b9a574'; px(77, cy + 12, 2, 16); disc(78, cy + 6, 8, '#c5b383'); disc(72, cy + 10, 5, '#c5b383'); // osmanthus tree
+}
+function drawBridge(at, t) {
+  const by = sy(245, at, 0.35); if (by < -60 || by > H + 60) return;
+  g.fillStyle = 'rgba(160,190,255,.15)'; px(0, by - 36, W, 8);
+  for (let x = 0; x <= W; x += 2) {
+    const k = (x - 82) / 90, y = by + 36 * k * k - 28; // arch
+    g.fillStyle = '#dff0ff'; px(x, y, 2, 3); g.fillStyle = 'rgba(223,240,255,.55)'; if (x % 8 === 0) px(x, y - 8, 1, 8);
+  }
+  g.fillStyle = '#ff7a8a'; px(8, by - 14, 3, 6); g.fillStyle = '#7aa8ff'; px(W - 12, by - 14, 3, 6);
+}
+function drawPalace(at, t) {
+  const py = sy(365, at, 0.4); if (py < -90 || py > H + 80) return;
+  const roof = (cx, y, w, h) => { for (let r = 0; r < h; r++) { const ww = w - r * (w / h) * 0.85; g.fillStyle = r < 2 ? '#ffd45a' : '#2b3a55'; px(cx - ww / 2, y + r * 2, ww, 2); } g.fillStyle = '#2b3a55'; px(cx - w / 2 - 3, y + h * 2 - 3, 4, 2); px(cx + w / 2 - 1, y + h * 2 - 3, 4, 2); g.fillStyle = '#2fa38a'; px(cx - w / 2 + 2, y + h * 2, w - 4, 3); g.fillStyle = '#c8432f'; for (let k = 0; k < 5; k++) px(cx - w / 2 + 6 + k * ((w - 14) / 4), y + h * 2 + 3, 3, 14); };
+  g.fillStyle = 'rgba(255,230,150,.35)'; px(0, py + 20, W, 60);
+  roof(82, py - 24, 86, 10); roof(26, py - 6, 40, 6); roof(138, py - 6, 40, 6);
+  g.fillStyle = '#d9b36a'; px(8, py + 22, 148, 3);
+  [[40, 4], [82, 8], [124, 4]].forEach(([x, k], i) => { const f = 0.7 + 0.3 * Math.sin(t * 3 + i); g.fillStyle = `rgba(255,120,80,${f})`; px(x, py + 26 + k, 4, 5); });
+}
+
+function drawSprite(tx, ty, at, moving, face) {
+  const idle = ['....hhhh....', '..hhhhhhhh..', '.hhhhhhhhhh.', '...kkkkkk...', '..kffffffk..', '..ffeffeff..', '..fpffffpf..', '...ffffff...', '..yyyyyyyy..', '.yyyywwyyyy.', 'ffyyyyyyyyff', '..yyyyyyyy..', '..yyyyyyyy..'];
+  const frames = { idle: ['...bb..bb...', '..bbb..bbb..'], a: ['..bbb..bb...', '.......bbb..'], b: ['...bb..bbb..', '..bbb.......'] };
+  const base = Math.floor(at), frac = at - base;
+  let f = 'idle', dy = 0;
+  if (moving) { if (frac > 0.12 && frac < 0.88) f = base % 2 ? 'a' : 'b'; else dy = 1; }
+  const PAL = { h: '#1f6f5c', k: '#4a3326', f: '#fbd5b0', e: '#1d2330', p: '#f29b8a', y: '#ffcb2e', w: '#fff3bd', b: '#274b6d' };
+  const rows = [...idle, ...frames[f]];
+  rows.forEach((row, r) => [...row].forEach((c, k) => { if (!PAL[c]) return; g.fillStyle = PAL[c]; px(tx + 1 + (face > 0 ? k : 11 - k), ty - 16 + r + dy, 1, 1); }));
+  if (moving && frac > 0.12 && frac < 0.88) { g.fillStyle = '#fff3bd'; px(tx + (face > 0 ? 0 : 12), ty - 7 - Math.round(Math.sin(frac * Math.PI) * 2), 1, 1); } // swinging arm highlight
+}
+
+function draw(at, t) {
+  g.setTransform(SCALE, 0, 0, SCALE, 0, 0); g.clearRect(0, 0, W, H);
+  const [ta, tb, tt] = blend(SKY.map((s) => s[0]), at), [ba, bb, bt] = blend(SKY.map((s) => s[1]), at);
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, mix(ta, tb, tt)); sky.addColorStop(1, mix(ba, bb, bt));
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const top = rgbOf(ta, tb, tt), lum = 0.3 * top[0] + 0.59 * top[1] + 0.11 * top[2], night = clamp(1 - lum / 110, 0, 1);
+  if (night > 0) for (const s of stars) { const y = (((s.y + at * STEP_Y * ZOOM * s.f) % H) + H) % H; g.globalAlpha = night * (0.55 + 0.45 * Math.sin(t * 2 + s.p)); g.fillStyle = '#fff6c9'; px(s.x, y, 1, 1); } g.globalAlpha = 1;
+  const [ca, cb, ct] = blend(CLOUD, at), cc = mix(ca, cb, ct);
+  drawRidges(at); drawMoon(at); drawBridge(at, t); drawPalace(at, t);
+  for (const c of clouds) { const y = sy(c.alt, at, c.f); if (y > -20 && y < H + 10) cloud(c.x + Math.sin(t * 0.5 + c.alt) * 3, y, c.s, cc, night > 0.6 ? 0.35 : 0.95); }
+  // shooting stars in the Milky Way
+  const m = clamp((at - 170) / 40, 0, 1) * clamp((420 - at) / 60, 0, 1);
+  if (m > 0) for (const s of SHOOT) { const k = ((t + s.p) % 4) / 4; if (k > 0.25) continue; const q = k / 0.25; g.globalAlpha = m * (1 - q); g.fillStyle = '#fff'; for (let i = 0; i < 8; i++) px(s.x - q * 70 + i * 3, s.y + q * 40 - i * 1.6, 3, 1); g.globalAlpha = 1; }
+
+  // stairs and traveler, zoom 2
+  const base = Math.floor(at), frac = at - base, x0 = xOf(base), tx = x0 + (xOf(base + 1) - x0) * frac;
+  const ty = -(base + frac) * STEP_Y - Math.sin(frac * Math.PI) * 5, vw = W / ZOOM, vh = H / ZOOM, camX = tx - vw / 2 + 7, camY = ty - vh * 0.55;
+  const moving = Math.abs(at - target) > 0.001;
+  if (moving) face = Math.sign(xOf(base + 1) - xOf(base)) || face;
+  g.save(); g.scale(ZOOM, ZOOM);
+  const glow = regionAt(base) === 4;
+  for (let i = Math.max(0, base - 10); i <= base + 18; i++) {
+    const st = STAIR[regionAt(i)], x = xOf(i) - camX, y = -i * STEP_Y - camY;
+    if (glow) { g.fillStyle = 'rgba(255,230,120,.25)'; px(x - 3, y - 3, 20, 10); }
+    step(x, y, st);
+  }
+  drawSprite(tx - camX, ty - camY, at, moving, face);
+  g.restore();
+  for (const w of wisps) { const y = sy(w.alt, at, w.f); if (y > -20 && y < H + 10) cloud(w.x + Math.sin(t * 0.7 + w.alt) * 4, y, w.s, cc, 0.28); } // foreground wisps, fastest layer
+}
+
+// ---- controls
+let at = 0, target = 0, auto = false, speed = 1, face = 1, shown = 0, last = performance.now();
+const $ = (id) => document.getElementById(id);
+g = $('c').getContext('2d'); g.imageSmoothingEnabled = false;
+$('b1').onclick = () => (target += 1); $('b5').onclick = () => (target += 5);
+$('auto').onclick = (e) => { auto = !auto; e.target.classList.toggle('on', auto); };
+$('fast').onclick = (e) => { speed = speed === 1 ? 3 : 1; e.target.classList.toggle('on', speed === 3); };
+FROM.forEach((f, i) => { const b = document.createElement('button'); b.className = 'alt'; b.textContent = `지역 ${i + 1}`; b.onclick = () => { at = target = Math.max(0, f - 4); shown = regionAt(Math.floor(at)); }; $('jumps').append(b); });
+function banner(i) { const el = $('banner'); el.innerHTML = `${NAMES[i][0]}<small>${NAMES[i][1]}</small>`; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); }
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (auto && Math.abs(target - at) < 0.001) target += 1;
+  if (at < target) at = Math.min(target, at + (dt * speed) / 0.4);
+  const reg = regionAt(Math.floor(at)); if (reg !== shown) { if (reg > shown) banner(reg); shown = reg; }
+  $('n').textContent = Math.floor(at); $('r').textContent = `${NAMES[reg][0]} · ${NAMES[reg][1]}`;
+  draw(at, now / 1000); requestAnimationFrame(loop);
+}
+window.sk = { set: (a) => { at = target = a; shown = regionAt(Math.floor(a)); }, climb: (a) => (target = a) };
+requestAnimationFrame(loop);
+</script>

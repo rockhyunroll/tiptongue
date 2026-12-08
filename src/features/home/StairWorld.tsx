@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '../../components/ui';
 import { REGIONS, regionAt } from '../../domain/growth/growth';
-import { drawWorld, H, W } from './stair-art';
+import { drawWorld, H, SCALE, W } from './stair-art';
 
 const SECONDS_PER_STAIR = 0.4;
 // shortcut: rewards from before Phase 6 were never shown, so the first climb could be hundreds of stairs;
@@ -51,7 +51,7 @@ export function StairWorld({ from, to, onDone, topLeft, children }: {
           done.current();
         }
       }
-      drawWorld(g, atRef.current, regionAt(Math.floor(atRef.current)), time / 1000);
+      drawWorld(g, atRef.current, time / 1000, climbing && atRef.current < to);
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
@@ -72,8 +72,8 @@ export function StairWorld({ from, to, onDone, topLeft, children }: {
     <section aria-label="Stair world" className="relative flex min-h-[32rem] flex-1 flex-col justify-between gap-3 overflow-hidden p-4 pt-[calc(1rem+var(--top-inset))]">
       <canvas
         ref={canvas}
-        width={W}
-        height={H}
+        width={W * SCALE}
+        height={H * SCALE}
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover [image-rendering:pixelated]"
       />
