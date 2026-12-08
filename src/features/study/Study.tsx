@@ -9,7 +9,7 @@ import { MAX_CORRECTIONS } from '../../domain/grading/attempts';
 import { hintFor, initials, revealed } from '../../domain/learning/cards';
 import { localDate } from '../../domain/learning/usage';
 import { study, growth } from '../app-study';
-import { AnswerArea, onScreen } from './AnswerArea';
+import { AnswerArea, entryFor, onScreen } from './AnswerArea';
 import { ModeTabs } from './ModeTabs';
 import { emptyBlank, Sentence, Translation } from './Question';
 import { speak, stopSpeech, useKoreanVoice } from './speech';
@@ -293,6 +293,9 @@ function Study({ sessionId }: { sessionId: string }) {
         : item.hints.includes('initials')
           ? initials(answer)
           : emptyBlank(answer, settings.showSyllableCount);
+  const entry = finished
+    ? undefined
+    : entryFor({ item, question, level: word.level, seed, useAppKeyboard: settings.useAppKeyboard, busy, onDraft: draft, onSubmit: submit });
   const showAnswer = () => (item.hints.includes('reveal') ? setPeek(true) : takeHint(['reveal']));
 
   return (
@@ -323,7 +326,7 @@ function Study({ sessionId }: { sessionId: string }) {
               {schedule.badge}
             </p>
           )}
-          <Sentence question={question} blank={blank} peek={!finished && peek} />
+          <Sentence question={question} blank={blank} peek={!finished && peek} entry={entry} />
           <hr className="my-4 border-t-2 border-dashed border-slate-200" />
           <Translation question={question} highlight={settings.highlightTarget} />
         </div>

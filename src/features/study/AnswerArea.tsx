@@ -5,6 +5,7 @@ import type { ItemState, Level } from '../../data/types';
 import { autoSubmitLength, cardsAfterRemoval, tiles, wordChoices } from '../../domain/learning/cards';
 import { assemble, toJamo } from '../../domain/input/hangul';
 import { Keyboard } from './Keyboard';
+import type { Entry } from './Question';
 
 interface Props {
   item: ItemState;
@@ -42,6 +43,20 @@ export function onScreen(item: ItemState, question: Question, level: Level, seed
     .map((card) => card.text);
 }
 
+/** The blank's side of the answer area: what is typed or built shows inside the sentence. */
+export function entryFor({ item, question, level, seed, useAppKeyboard, busy, onDraft, onSubmit }: Omit<Props, 'showSyllableCount' | 'onToggleKeyboard'>): Entry | undefined {
+  if (item.inputMode === 'wordCard') return undefined;
+  if (item.inputMode !== 'typing') return { kind: 'cards', value: cardText(item, question, level, seed) };
+  return {
+    kind: 'typing',
+    value: item.input,
+    readOnly: busy,
+    appKeyboard: useAppKeyboard,
+    onChange: (input) => onDraft({ input }),
+    onEnter: () => !busy && item.input.trim() && onSubmit(item.input),
+  };
+}
+
 export function AnswerArea(props: Props) {
   const { item, question, level, seed, busy } = props;
   const removed = item.hints.includes('removeCards');
@@ -70,26 +85,6 @@ export function AnswerArea(props: Props) {
     const type = (input: string) => props.onDraft({ input });
     return (
       <div className="space-y-2">
-        <input
-          autoFocus
-          readOnly={busy}
-          lang="ko"
-          aria-label="Your answer in Korean"
-          autoComplete="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          inputMode={props.useAppKeyboard ? 'none' : 'text'}
-          className="w-full rounded-2xl border border-slate-300 bg-white p-3 font-serif text-xl"
-          value={item.input}
-          onChange={(e) => type(e.target.value)}
-          onKeyDown={(e) => {
-            // Enter that only finishes an IME composition must not submit (229 covers older engines).
-            if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.keyCode === 229) return;
-            e.preventDefault();
-            // A held key's auto-repeat is not a new try, as on Continue.
-            if (!e.repeat && !busy && item.input.trim()) props.onSubmit(item.input);
-          }}
-        />
         {check}
         <Button className="w-full text-sm" onClick={props.onToggleKeyboard}>
           {props.useAppKeyboard ? 'Use device keyboard' : 'Use on-screen Korean keyboard'}
@@ -113,9 +108,6 @@ export function AnswerArea(props: Props) {
   };
   return (
     <div className="space-y-2">
-      <output aria-label="Your answer" className="block min-h-14 rounded-2xl border border-slate-300 bg-white p-3 text-center font-serif text-xl font-bold">
-        {text}
-      </output>
       <div className="flex flex-wrap justify-center gap-2">
         {cards.map((card, i) =>
           removed && card.extra ? null : (

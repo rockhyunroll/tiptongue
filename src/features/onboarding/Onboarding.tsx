@@ -7,7 +7,7 @@ import { newAttempts } from '../../domain/grading/attempts';
 import { grade } from '../../domain/grading/grade';
 import { FREE_DAILY_WORDS } from '../../domain/learning/usage';
 import { onboarding, study } from '../app-study';
-import { AnswerArea } from '../study/AnswerArea';
+import { AnswerArea, entryFor } from '../study/AnswerArea';
 import { ModeTabs } from '../study/ModeTabs';
 import { Sentence, Translation } from '../study/Question';
 
@@ -142,6 +142,19 @@ export function InputTrial() {
     setItem(trialItem(mode));
     setResult(null);
   };
+  const answering = {
+    item,
+    question: q,
+    level: 'beginner' as const,
+    seed: 'trial',
+    useAppKeyboard: settings.useAppKeyboard,
+    busy: false,
+    onDraft: (patch: Draft) => setItem((x) => ({ ...x, ...patch })),
+    onSubmit: (text: string) => {
+      const verdict = grade(text, q, item.inputMode).verdict;
+      setResult(verdict === 'correct' || verdict === 'accepted');
+    },
+  };
   const use = () =>
     study.saveSettings({ inputMode: item.inputMode }).then(() => navigate('/welcome/goal'), () => setError('Could not save. Try again.'));
 
@@ -153,25 +166,15 @@ export function InputTrial() {
       </p>
       <ModeTabs value={item.inputMode} labels={['Word cards', 'Build cards', 'Typing']} onChange={tryMode} />
       <div className={`study-card ${result ? 'ok' : ''}`}>
-        <Sentence question={q} blank={result ? q.expectedAnswer : '    '} />
+        <Sentence question={q} blank={result ? q.expectedAnswer : '    '} entry={result === null ? entryFor(answering) : undefined} />
         <hr className="my-3 border-t-2 border-dashed border-slate-200" />
         <Translation question={q} highlight={settings.highlightTarget} />
       </div>
       {result === null ? (
         <AnswerArea
           key={item.inputMode}
-          item={item}
-          question={q}
-          level="beginner"
-          seed="trial"
+          {...answering}
           showSyllableCount={settings.showSyllableCount}
-          useAppKeyboard={settings.useAppKeyboard}
-          busy={false}
-          onDraft={(patch: Draft) => setItem((x) => ({ ...x, ...patch }))}
-          onSubmit={(text) => {
-            const verdict = grade(text, q, item.inputMode).verdict;
-            setResult(verdict === 'correct' || verdict === 'accepted');
-          }}
           onToggleKeyboard={() => {
             const useAppKeyboard = !settings.useAppKeyboard;
             setSettings({ ...settings, useAppKeyboard });

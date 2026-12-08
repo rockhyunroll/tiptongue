@@ -87,9 +87,12 @@
   }
   .blank {
     /* h-11: an empty blank must still show */
-    @apply mx-0.5 inline-block h-11 min-w-19 rounded-xl px-2.5 text-center align-middle leading-11 font-bold;
+    @apply mx-0.5 inline-grid h-11 min-w-19 rounded-xl px-2.5 text-center align-middle leading-11 font-bold;
     background: #dbe8ff;
     color: #5b6b8c;
+  }
+  .blank:focus-within {
+    outline: 2px solid #5b8def;
   }
   .slot {
     @apply mx-0.5 inline-block h-7 w-5 overflow-hidden border-b-[3px] border-[#5b6b8c] align-middle text-transparent;

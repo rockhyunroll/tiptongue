@@ -638,3 +638,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 홈을 정리한다 (사용자 결정). 지역 안내 줄("… stairs to Region 2")을 없앤다. 아래에 펼쳐 있던 추가 학습 카드는 버튼 하나로 바꾸고, 멤버는 눌러서 선택 창을 연다(무료는 Get Membership 버튼). 상단 "Reviews due"는 학습 버튼 위 노란 말풍선("3 reviews", 0이면 숨김)으로 옮긴다. Settings 버튼은 톱니 아이콘만 둔다.
 영향을 받는 문서 및 코드: Home, StairWorld, e2e(fsrs, growth, words, regressions)
 확인자: 사용자
+
+날짜: 2026-12-09
+결정 ID: D-042
+상태: 합의
+결정 내용: 답은 문장 아래 흰 칸이 아니라 문장의 빈칸 안에 넣는다 (사용자 결정). Type은 빈칸이 입력칸이 되고, Build는 고른 글자가 빈칸에 쌓인다. 힌트는 빈칸 속 흐린 글자로 보이며 입력하면 가려진다. 입력 연습 화면(설정 과정)도 같다.
+영향을 받는 문서 및 코드: Question, AnswerArea, Study, Onboarding, index.css
+확인자: 사용자
