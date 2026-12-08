@@ -606,3 +606,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 화면의 개발 중 안내("Draft content, not yet reviewed", "Development build", "Temporary graphics")를 없앤다 (D-029의 표시 조건 변경). 콘텐츠는 여전히 검수 전이다. 가상 리그·결제·로그인 시뮬레이션과 미구현 미리보기 표시는 유지한다 (CLAUDE.md).
 영향을 받는 문서 및 코드: ui.tsx, content.ts, Home, StairWorld, Sources, Onboarding, Words, Study
 확인자: 사용자
+
+날짜: 2026-12-08
+결정 ID: D-038
+상태: 합의
+결정 내용: 시연 페이지를 GitHub Pages로 공개한다 (D-029의 "배포·push 안 함" 변경, 사용자 결정). 소스 저장소는 비공개로 두고, 빌드 결과만 공개 저장소 rockhyunroll/korvoca-demo에 올린다. 주소 https://rockhyunroll.github.io/korvoca-demo/. 갱신은 수동: `vite build --base=/korvoca-demo/` 뒤 index.html을 404.html로 복사해 올린다.
+영향을 받는 문서 및 코드: main.tsx, Sources.tsx, vite.config.ts
+확인자: 사용자

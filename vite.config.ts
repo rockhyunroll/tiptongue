@@ -16,7 +16,7 @@ export default defineConfig({
         description: 'Korean vocabulary practice',
         lang: 'en',
         display: 'standalone',
-        start_url: '/',
+        start_url: '.', // relative to the manifest, so it follows --base
         background_color: '#e0f7fd',
         theme_color: '#15803d',
         icons: [

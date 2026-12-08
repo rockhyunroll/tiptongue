@@ -33,7 +33,7 @@ export function Sources() {
       </ul>
       <p className="text-sm">Levels follow the grades of the NIKL standard curriculum, which TOPIK levels also use. Not an official TOPIK list.</p>
       <p className="text-sm">
-        Fonts: Pretendard and Noto Serif KR, <a href="/font-licenses.txt" target="_blank" rel="noreferrer" className="underline">SIL Open Font License 1.1</a>.
+        Fonts: Pretendard and Noto Serif KR, <a href={`${import.meta.env.BASE_URL}font-licenses.txt`} target="_blank" rel="noreferrer" className="underline">SIL Open Font License 1.1</a>.
       </p>
       <Link to="/profile" className="block underline">
         Back to Profile
