@@ -36,7 +36,7 @@ const noSideScroll = (page: Page) => page.evaluate(() => document.documentElemen
 test('first visit: welcome, level check, input practice and goal; the check leaves no study record', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/welcome$/);
-  await page.getByRole('link', { name: 'Get started' }).click();
+  await page.getByRole('link', { name: 'Start without account' }).click();
   await page.getByRole('link', { name: 'Not sure? Take a level check' }).click();
   await expect(page.getByText('It does not recommend a level.')).toBeVisible();
   // Development sample: each of the 10 sample words once, then it ends (no repeats to reach 15).

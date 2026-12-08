@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Mascot, SampleNotice } from '../../components/ui';
+import { Button, Mascot, SampleNotice, SimNotice } from '../../components/ui';
 import type { Draft } from '../../data/study';
 import type { Diagnosis, InputMode, ItemState, Level, UserSettings } from '../../data/types';
 import { newAttempts } from '../../domain/grading/attempts';
@@ -38,16 +38,43 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** Landing screen. The sign-in buttons are simulated (D-030): no account, no request, no input. */
 export function Welcome() {
+  const [provider, setProvider] = useState('');
   return (
-    <Page title="Welcome to Korvoca">
-      <Mascot className="h-44" />
-      <p>Learn Korean words inside real sentences, and review them when you are about to forget.</p>
-      <p>No sign-up needed. Your progress is stored only in this browser.</p>
-      <Link to="/welcome/level" className="btn btn-primary block text-center">
-        Get started
-      </Link>
-    </Page>
+    <div className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-4 p-6 text-center">
+      <Mascot className="h-40" />
+      <h1 className="text-4xl font-bold text-green-800">Korvoca</h1>
+      <p className="text-lg">
+        Climb the stairs,
+        <br />
+        one Korean word at a time.
+      </p>
+      <p className="text-sm text-slate-600">Learn words inside real sentences, and review them before you forget.</p>
+      {provider ? (
+        <>
+          <SimNotice>Simulated {provider} sign-in: no account is created and nothing is sent.</SimNotice>
+          <Link to="/welcome/level" className="btn btn-primary block">
+            Continue
+          </Link>
+          <Button onClick={() => setProvider('')}>Back</Button>
+        </>
+      ) : (
+        <>
+          <Button className="w-full" onClick={() => setProvider('Apple')}>
+            Continue with Apple
+          </Button>
+          <Button className="w-full" onClick={() => setProvider('Google')}>
+            Continue with Google
+          </Button>
+          <Link to="/welcome/level" className="btn btn-primary block">
+            Start without account
+          </Link>
+          <p className="text-xs text-slate-600">Apple and Google sign-in are simulated. Progress stays in this browser.</p>
+        </>
+      )}
+      {study.content.isSample && <SampleNotice />}
+    </div>
   );
 }
 

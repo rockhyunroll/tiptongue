@@ -4,7 +4,7 @@ import { expect, test as setup } from '@playwright/test';
 setup('finish setup with the default choices', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/welcome$/);
-  await page.getByRole('link', { name: 'Get started' }).click();
+  await page.getByRole('link', { name: 'Start without account' }).click();
   await page.getByRole('button', { name: 'Beginner', exact: true }).click();
   await page.getByRole('group', { name: 'Input method' }).getByRole('button', { name: 'Word cards' }).click();
   await page.getByRole('button', { name: 'Use Word cards' }).click();

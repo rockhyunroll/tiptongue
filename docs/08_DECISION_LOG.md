@@ -542,3 +542,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 3. 완성 기준은 로컬 실행. 배포와 push는 하지 않는다.
 영향을 받는 문서 및 코드: src/data/content.ts, Sources 화면, content/sample/trial.json (커피가 초급 단어와 겹쳐 우유로 교체)
 확인자: 사용자
+
+날짜: 2026-12-08
+결정 ID: D-030
+상태: 합의
+결정 내용: 랜딩은 한 화면형, 홈은 계단 중심 (사용자 결정). 랜딩의 Apple·Google 버튼은 시뮬레이션이다 (계정 생성·요청·입력 없음, 화면에 표시). 실제 로그인은 발표 후 별도로 결정한다: 서버, 개인정보 처리, Apple 개발자 계정 비용이 필요하고 CLAUDE.md의 실제 인증 금지를 바꿔야 한다.
+영향을 받는 문서 및 코드: Onboarding.tsx, Home.tsx
+확인자: 사용자

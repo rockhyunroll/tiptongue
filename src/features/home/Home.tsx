@@ -25,6 +25,7 @@ export function Home() {
   const [stairs, setStairs] = useState<Awaited<
     ReturnType<typeof growth.stairs>
   > | null>(null);
+  const [tier, setTier] = useState("");
   const navigate = useNavigate();
 
   // A first visit with nothing studied yet goes through setup first (docs/12 3).
@@ -58,6 +59,7 @@ export function Home() {
     document.addEventListener("visibilitychange", refresh);
     refresh();
     growth.stairs().then(setStairs, console.error);
+    growth.league().then((l) => setTier(l.tier), console.error);
     return () => {
       clearInterval(tick);
       events.forEach((e) => window.removeEventListener(e, refresh));
@@ -83,46 +85,33 @@ export function Home() {
   const done = usage.completedWordIds.length;
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Home</h1>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-2xl font-bold text-green-800">Korvoca</h1>
         {stairs && (
-          <p data-testid="home-streak" className="rounded-full bg-amber-100 px-3 py-1 font-bold text-amber-900">
-            🔥 {stairs.streak} day streak
-          </p>
+          <div className="flex gap-1 text-sm font-bold">
+            <p data-testid="home-streak" className="rounded-full bg-amber-100 px-3 py-1 text-amber-900">
+              🔥 {stairs.streak} day streak
+            </p>
+            <p aria-hidden="true" className="rounded-full bg-white px-3 py-1">
+              🪜 {stairs.total}
+            </p>
+          </div>
         )}
       </div>
       {study.content.isSample && <SampleNotice />}
       {stairs && (
-        <StairWorld
-          key={`${stairs.from}-${stairs.total}`}
-          from={stairs.from}
-          to={stairs.total}
-          onDone={() => void growth.markShown().catch(console.error)}
-        />
+        <div className="relative">
+          <StairWorld
+            key={`${stairs.from}-${stairs.total}`}
+            from={stairs.from}
+            to={stairs.total}
+            onDone={() => void growth.markShown().catch(console.error)}
+          />
+          <p className="absolute top-2 left-2 rounded-2xl bg-white px-3 py-1 text-sm font-semibold shadow">
+            {usage.goalMetAt ? "Nice work today!" : "Ready to climb?"}
+          </p>
+        </div>
       )}
-      <section className="card">
-        <p className="text-lg">
-          Today:{" "}
-          <b data-testid="today">
-            {done}/{goal}
-          </b>{" "}
-          words
-        </p>
-        <progress aria-label="Today’s goal" className="h-3 w-full" value={done} max={goal} />
-        <p data-testid="due">Reviews due: {data.due}</p>
-        {settings.plan === "free" && (
-          <p className="text-sm text-slate-600">
-            Free words used today: {usage.countedWordIds.length}/
-            {FREE_DAILY_WORDS}
-          </p>
-        )}
-        {usage.goalMetAt && (
-          <p>
-            Daily goal reached.
-            {done < goal && " You finished every word that was available."}
-          </p>
-        )}
-      </section>
 
       {active.map((s) => (
         <Button
@@ -139,7 +128,6 @@ export function Home() {
         </Button>
       ))}
       {!todayOpen && (
-        <>
           <Button
             primary
             className="w-full"
@@ -147,6 +135,40 @@ export function Home() {
           >
             Start today’s study
           </Button>
+      )}
+
+      <section className="card">
+        <p className="text-lg">
+          Today:{" "}
+          <b data-testid="today">
+            {done}/{goal}
+          </b>{" "}
+          words
+        </p>
+        <progress aria-label="Today’s goal" className="h-3 w-full" value={done} max={goal} />
+        {settings.plan === "free" && (
+          <p className="text-sm text-slate-600">
+            Free words used today: {usage.countedWordIds.length}/
+            {FREE_DAILY_WORDS}
+          </p>
+        )}
+        {usage.goalMetAt && (
+          <p>
+            Daily goal reached.
+            {done < goal && " You finished every word that was available."}
+          </p>
+        )}
+      </section>
+      <div className="grid grid-cols-2 gap-2 text-center">
+        <p data-testid="due" className="card">Reviews due: {data.due}</p>
+        <Link to="/league" className="card font-semibold">
+          🏆 {tier && tier[0]!.toUpperCase() + tier.slice(1)} tier
+          <span className="block text-xs font-normal text-slate-500">virtual ranking</span>
+        </Link>
+      </div>
+
+      {!todayOpen && (
+        <>
           {settings.plan === "free" ? (
             <p className="text-sm text-slate-600">
               Extra study is part of the paid plan.{" "}

@@ -92,7 +92,7 @@ test('audio stops on Pause, including manual playback', async ({ page }) => {
   await choose(page, 'Play word');
   expect((await speaking(page)).length).toBeGreaterThan(0);
   await page.getByRole('link', { name: 'Pause' }).click();
-  await heading(page, 'Home');
+  await heading(page, 'Korvoca');
   expect(await speaking(page)).toEqual([]);
 });
 
@@ -102,7 +102,7 @@ test('audio stops when the screen is left by browser navigation', async ({ page 
   await choose(page, '물');
   await heading(page, 'Correct');
   await page.goBack();
-  await heading(page, 'Home');
+  await heading(page, 'Korvoca');
   expect(await speaking(page)).toEqual([]);
 });
 
@@ -226,7 +226,7 @@ test('history between two sessions always shows the session in the address', asy
   const a = page.url();
   await expect(page.locator('[data-question="mul-1"]')).toBeVisible();
   await page.getByRole('link', { name: 'Pause' }).click();
-  await heading(page, 'Home');
+  await heading(page, 'Korvoca');
   // Next day: session A stays open, so a second session B can start.
   await page.clock.setSystemTime(new Date(2026, 11, 4, 12, 0));
   await page.reload();
@@ -255,12 +255,12 @@ test('history between two sessions always shows the session in the address', asy
   expect(await speaking(page)).toEqual([]);
   // One step at a time, through Home.
   await page.goForward();
-  await heading(page, 'Home');
+  await heading(page, 'Korvoca');
   await page.goForward();
   await expect(page).toHaveURL(b);
   await heading(page, 'Correct');
   await page.goBack();
-  await heading(page, 'Home');
+  await heading(page, 'Korvoca');
   await page.goBack();
   await expect(page).toHaveURL(a);
   await expect(page.locator('[data-question="mul-1"]')).toBeVisible();
