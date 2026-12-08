@@ -41,8 +41,8 @@ export function validateContent(rawVocabulary: unknown, rawQuestions: unknown, f
     if (new Set(distractors).size < 3) fail('word cards need 3 distinct distractors');
     if (duplicates([...right, ...wrong]).length) fail('answer listed twice');
     if (distractors.some((d) => right.includes(d))) fail('distractor is an accepted answer');
-    if ([...q.tenseErrors, ...q.inflectionErrors].some((x) => distractors.includes(normalize(x)))) {
-      fail('distractor is also a form error');
+    if ([...q.tenseErrors, ...q.inflectionErrors, ...q.synonymAnswers].some((x) => distractors.includes(normalize(x)))) {
+      fail('distractor is also a form error or a synonym');
     }
     for (const answer of [q.expectedAnswer, ...q.acceptedAnswers]) {
       if (assemble(toJamo(answer)) !== answer) fail(`jamo round trip fails for ${answer}`);

@@ -645,3 +645,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 답은 문장 아래 흰 칸이 아니라 문장의 빈칸 안에 넣는다 (사용자 결정). Type은 빈칸이 입력칸이 되고, Build는 고른 글자가 빈칸에 쌓인다. 힌트는 빈칸 속 흐린 글자로 보이며 입력하면 가려진다. 입력 연습 화면(설정 과정)도 같다.
 영향을 받는 문서 및 코드: Question, AnswerArea, Study, Onboarding, index.css
 확인자: 사용자
+
+날짜: 2026-12-09
+결정 ID: D-043
+상태: 합의
+결정 내용: 전체 검수 결과를 반영한다 (사용자 결정). 1) 서비스 워커를 autoUpdate로 바꿔 새 버전이 대기하지 않게 한다(안내 화면이 없어 옛 버전이 남던 문제). 2) 콘텐츠 검증기가 오답 카드와 동의어 목록의 겹침도 잡는다. 3) 초안 문제 ID 9개를 -d1~-d3로 바꿔 샘플과 겹치지 않게 하고, deureogada-2의 오답 카드를 앉으세요로 바꾼다. 4) 홈 계단·스트릭을 포커스마다 다시 읽고, 리포트의 "Most in a day"는 기록이 없으면 0을 보여준다. 5) 초안 콘텐츠로 세션을 끝까지 푸는 단위 테스트와 ID 겹침 테스트를 추가한다. 보류: 초안 문장의 원어민 검수, 채점기의 엄격함(-었습니다 등).
+영향을 받는 문서 및 코드: vite.config.ts, validate.ts, Home.tsx, Report.tsx, content/draft/beginner, tests/unit
+확인자: 사용자

@@ -45,6 +45,7 @@ export function Home() {
       study
         .overview()
         .then(setData, () => setNotice("Could not open local storage."));
+      growth.stairs().then(setStairs, () => setNotice("Could not open local storage."));
     };
     const tick = setInterval(() => {
       const today = localDate(new Date());
@@ -57,7 +58,6 @@ export function Home() {
     events.forEach((e) => window.addEventListener(e, refresh));
     document.addEventListener("visibilitychange", refresh);
     refresh();
-    growth.stairs().then(setStairs, () => setNotice("Could not open local storage."));
     return () => {
       clearInterval(tick);
       events.forEach((e) => window.removeEventListener(e, refresh));

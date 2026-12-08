@@ -665,7 +665,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "hakgyo-1",
+    "questionId": "hakgyo-d1",
     "wordId": "hakgyo",
     "senseId": "hakgyo-1",
     "type": "sentence",
@@ -692,7 +692,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "hakgyo-2",
+    "questionId": "hakgyo-d2",
     "wordId": "hakgyo",
     "senseId": "hakgyo-1",
     "type": "dialogue",
@@ -719,7 +719,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "hakgyo-3",
+    "questionId": "hakgyo-d3",
     "wordId": "hakgyo",
     "senseId": "hakgyo-1",
     "type": "sentence",
@@ -1334,7 +1334,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "mul-1",
+    "questionId": "mul-d1",
     "wordId": "mul",
     "senseId": "mul-1",
     "type": "sentence",
@@ -1361,7 +1361,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "mul-2",
+    "questionId": "mul-d2",
     "wordId": "mul",
     "senseId": "mul-1",
     "type": "dialogue",
@@ -1388,7 +1388,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "mul-3",
+    "questionId": "mul-d3",
     "wordId": "mul",
     "senseId": "mul-1",
     "type": "sentence",
@@ -4948,7 +4948,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "meokda-1",
+    "questionId": "meokda-d1",
     "wordId": "meokda",
     "senseId": "meokda-1",
     "type": "sentence",
@@ -4981,7 +4981,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "meokda-2",
+    "questionId": "meokda-d2",
     "wordId": "meokda",
     "senseId": "meokda-1",
     "type": "dialogue",
@@ -5016,7 +5016,7 @@
     "contentVersion": 1
   },
   {
-    "questionId": "meokda-3",
+    "questionId": "meokda-d3",
     "wordId": "meokda",
     "senseId": "meokda-1",
     "type": "sentence",
@@ -5487,7 +5487,7 @@
     "distractors": [
       "나가세요",
       "나오세요",
-      "들어오세요"
+      "앉으세요"
     ],
     "tenseErrors": [
       "들어갔어요"

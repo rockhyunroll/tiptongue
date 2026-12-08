@@ -15,7 +15,7 @@ function DailyChart({ days }: { days: Data['daily'] }) {
     <figure className="space-y-1">
       <figcaption className="font-bold">Words completed, last 14 days</figcaption>
       <p className="h-5 text-sm" aria-hidden="true">
-        {shown ? `${shown.date}: ${shown.words} ${shown.words === 1 ? 'word' : 'words'}` : `Most in a day: ${max}`}
+        {shown ? `${shown.date}: ${shown.words} ${shown.words === 1 ? 'word' : 'words'}` : `Most in a day: ${Math.max(0, ...days.map((d) => d.words))}`}
       </p>
       <div className="flex h-28 items-end gap-0.5 border-b border-slate-300" aria-hidden="true" onPointerLeave={() => setFocus(null)}>
         {days.map((d, i) => (

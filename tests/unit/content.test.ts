@@ -24,6 +24,7 @@ test.each<[string, (q: ReturnType<typeof copy>) => void, RegExp]>([
   ['missing sentence', (q) => q.pop(), /2 questions/],
   ['bad reference', (q) => (q[0]!.wordId = 'nope'), /unknown wordId/],
   ['accepted answer as distractor', (q) => (q[0]!.distractors[0] = '물'), /distractor is an accepted answer/],
+  ['distractor that is also a synonym', (q) => q[0]!.synonymAnswers.push(q[0]!.distractors[0]!), /or a synonym/],
   ['too few distractors', (q) => q[0]!.distractors.pop(), /3 distinct distractors/],
   ['answer in two lists', (q) => q[6]!.tenseErrors.push('먹습니다'), /listed twice/],
   ['bad highlight', (q) => (q[0]!.targetHighlight = 'juice'), /highlight/],

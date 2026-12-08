@@ -8,8 +8,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      // 'prompt' keeps a new worker waiting, so an update never reloads a study session.
-      registerType: 'prompt',
+      // 'prompt' left a new worker waiting forever (the app has no prompt UI), so the demo kept showing an old version.
+      registerType: 'autoUpdate',
       manifest: {
         name: 'Korvoca',
         short_name: 'Korvoca',

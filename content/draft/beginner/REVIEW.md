@@ -212,7 +212,7 @@
 
 ## 학교 (beginner, noun) - school
 
-**hakgyo-1** (sentence)
+**hakgyo-d1** (sentence)
 
 > 동생은 매일 아침 버스를 타고 \_\_\_\_에 가요.<br>My younger sibling takes the bus to school every morning.
 
@@ -220,7 +220,7 @@
 |---|---|---|---|---|---|
 | 학교 | - | - | - | - | 회사, 병원, 시장 |
 
-**hakgyo-2** (dialogue)
+**hakgyo-d2** (dialogue)
 
 > 가: 내일 \_\_\_\_에 안 가요?<br>나: 네, 내일부터 방학이에요.<br>A: Aren't you going to school tomorrow?<br>B: No, vacation starts tomorrow.
 
@@ -228,7 +228,7 @@
 |---|---|---|---|---|---|
 | 학교 | - | - | - | - | 회사, 병원, 시장 |
 
-**hakgyo-3** (sentence)
+**hakgyo-d3** (sentence)
 
 > 우리 \_\_\_\_는 운동장이 아주 넓어요.<br>Our school has a very big playground.
 
@@ -420,7 +420,7 @@
 
 ## 물 (beginner, noun) - water
 
-**mul-1** (sentence)
+**mul-d1** (sentence)
 
 > 목이 말라서 시원한 \_\_\_\_을 마셨어요.<br>I was thirsty, so I drank some cold water.
 
@@ -428,7 +428,7 @@
 |---|---|---|---|---|---|
 | 물 | - | - | - | - | 술, 칵테일, 국 |
 
-**mul-2** (dialogue)
+**mul-d2** (dialogue)
 
 > 가: 뭐 드릴까요?<br>나: \_\_\_\_ 한 잔 주세요.<br>A: What can I get you?<br>B: A glass of water, please.
 
@@ -436,7 +436,7 @@
 |---|---|---|---|---|---|
 | 물 | - | - | - | - | 커피, 주스, 우유 |
 
-**mul-3** (sentence)
+**mul-d3** (sentence)
 
 > 이 강은 \_\_\_\_이 아주 깨끗해요.<br>The water in this river is very clean.
 
@@ -1512,7 +1512,7 @@
 
 ## 먹다 (beginner, verb) - to eat
 
-**meokda-1** (sentence)
+**meokda-d1** (sentence)
 
 > 저는 고기를 안 \_\_\_\_.<br>I don't eat meat.
 
@@ -1520,7 +1520,7 @@
 |---|---|---|---|---|---|
 | 먹어요 | 먹습니다 | 먹었어요 | 먹아요 | - | 사요, 좋아해요, 팔아요 |
 
-**meokda-2** (dialogue)
+**meokda-d2** (dialogue)
 
 > 가: 점심에 뭘 \_\_\_\_?<br>나: 비빔밥이요.<br>A: What are you going to eat for lunch?<br>B: Bibimbap.
 
@@ -1528,7 +1528,7 @@
 |---|---|---|---|---|---|
 | 먹을 거예요 | 먹을래요, 먹을까요, 먹어요 | 먹었어요 | 먹을 꺼예요 | - | 마실 거예요, 만들 거예요, 살 거예요 |
 
-**meokda-3** (sentence)
+**meokda-d3** (sentence)
 
 > 식사 후에 이 약을 \_\_\_\_.<br>Take this medicine after meals.
 
@@ -1656,7 +1656,7 @@
 
 | 대표 정답 | 허용 | 시제 오류 | 활용 오류 | 유의어 | 단어 카드 오답 |
 |---|---|---|---|---|---|
-| 들어가세요 | 들어가요 | 들어갔어요 | 들어가으세요 | 들어오세요 | 나가세요, 나오세요, 들어오세요 |
+| 들어가세요 | 들어가요 | 들어갔어요 | 들어가으세요 | 들어오세요 | 나가세요, 나오세요, 앉으세요 |
 
 **deureogada-3** (sentence)
 
