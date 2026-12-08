@@ -87,7 +87,8 @@ export function Home() {
     </Button>
   );
   return (
-    <div className="-m-4 flex flex-1 flex-col">
+    // The sky runs up under the status bar (--top-inset); its content stays below it.
+    <div className="-mx-4 mt-[calc(-1rem-var(--top-inset))] -mb-4 flex flex-1 flex-col">
       <StairWorld
         key={`${stairs.from}-${stairs.total}`}
         from={stairs.from}

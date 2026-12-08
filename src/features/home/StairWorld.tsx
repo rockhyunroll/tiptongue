@@ -70,7 +70,7 @@ export function StairWorld({ from, to, onDone, topLeft, topRight, children }: {
   const next = REGIONS[region + 1];
   const reached = regionAt(from) < regionAt(to) && !climbing;
   return (
-    <section aria-label="Stair world" className="relative flex min-h-[32rem] flex-1 flex-col justify-between gap-3 overflow-hidden p-4">
+    <section aria-label="Stair world" className="relative flex min-h-[32rem] flex-1 flex-col justify-between gap-3 overflow-hidden p-4 pt-[calc(1rem+var(--top-inset))]">
       <canvas
         ref={canvas}
         width={W}

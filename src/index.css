@@ -79,6 +79,14 @@
   }
 }
 
+/* Space kept for a phone status bar drawn over the screen; only the PC frame draws one. */
+:root {
+  --top-inset: 0px;
+}
+#root > * {
+  padding-top: var(--top-inset);
+}
+
 /* Touch targets of at least 44px (docs/04, D-014). Buttons get theirs from the shared Button. */
 @layer base {
   select {
@@ -110,27 +118,35 @@
     background: linear-gradient(#e0f7fd, #f7fee7);
   }
   /* A phone status bar, as in store screenshots. Decoration only: CSS content is not a control. */
+  #root {
+    --top-inset: 3.2rem;
+  }
+  /* Drawn over the app, not above it, as on a phone (D-038): the screen runs under it. */
   #root::before {
     content: '9:41';
     position: sticky;
     top: 0;
     z-index: 50;
     display: block;
-    height: 2.9rem;
-    padding: 0.2rem 0 0 2.4rem;
-    line-height: 2.7rem;
+    height: var(--top-inset);
+    margin-bottom: calc(-1 * var(--top-inset));
+    padding: 0.35rem 0 0 2.2rem;
+    line-height: 2.9rem;
+    pointer-events: none;
     font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: #111;
     /* Signal bars, Wi-Fi (two arcs and a dot), battery: drawn at iOS proportions in a 74 × 14 box. */
-    background: #ffffffd9
+    /* The Dynamic Island, then the icons. */
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 35'%3E%3Crect width='122' height='35' rx='17.5'/%3E%3C/svg%3E")
+        no-repeat center top 0.7rem / 7.6rem auto,
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 14'%3E%3Cg fill='%23111'%3E%3Crect x='0' y='9' width='3' height='4' rx='.8'/%3E%3Crect x='4.6' y='6.8' width='3' height='6.2' rx='.8'/%3E%3Crect x='9.2' y='4.4' width='3' height='8.6' rx='.8'/%3E%3Crect x='13.8' y='2' width='3' height='11' rx='.8'/%3E%3Ccircle cx='30' cy='11.6' r='1.6'/%3E%3Crect x='45' y='3' width='19.5' height='8' rx='1.8'/%3E%3Crect x='67.6' y='5.3' width='1.6' height='3.6' rx='.8' fill-opacity='.4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M23.3 5.9a10 10 0 0 1 13.4 0'/%3E%3Cpath d='M26.2 8.8a5.6 5.6 0 0 1 7.6 0'/%3E%3C/g%3E%3Crect x='43.5' y='1.5' width='22.5' height='11' rx='3.3' fill='none' stroke='%23111' stroke-opacity='.4'/%3E%3C/svg%3E")
-      no-repeat right 1.9rem top 1.05rem / 4.4rem auto;
-    backdrop-filter: blur(6px);
+        no-repeat right 1.8rem top 1.38rem / 4.4rem auto;
   }
   #root > .min-h-dvh,
   #root > .study-bg {
-    min-height: calc(100% - 2.75rem);
+    min-height: 100%;
   }
 }
