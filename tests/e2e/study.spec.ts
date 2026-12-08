@@ -204,6 +204,7 @@ test('word cards: hint removes wrong cards; the shown answer goes away when answ
   await field(page).fill(answer);
   await field(page).press('Enter');
   await heading(page, 'Correct, with a hint');
+  await expect(page.getByTestId('next-review')).toHaveText('Again in this session'); // not a long-term date
 });
 
 test('hiding the syllable count switches cards to manual Check', async ({ page }) => {

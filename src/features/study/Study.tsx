@@ -321,9 +321,10 @@ function Study({ sessionId }: { sessionId: string }) {
         </header>
 
         <div className={`study-card mt-3 py-5! ${finished && right ? 'ok' : ''}`}>
-          {finished && schedule && (
+          {/* A missed or hinted word comes back in this session; its long-term date is not the news here. */}
+          {finished && (item.attempts.outcome === 'requeue' || schedule) && (
             <p data-testid="next-review" className="review-badge">
-              {schedule.badge}
+              {item.attempts.outcome === 'requeue' ? 'Again in this session' : schedule!.badge}
             </p>
           )}
           <Sentence question={question} blank={blank} peek={!finished && peek} entry={entry} />
