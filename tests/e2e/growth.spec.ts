@@ -43,7 +43,6 @@ test('after a session Home climbs the new stairs once; a reload does not climb a
   await expect(skip(page)).toBeVisible(); // climbing
   await expect(stairs(page)).toHaveText('4 stairs');
   await expect(skip(page)).toHaveCount(0);
-  await expect(page.getByText('26 stairs to Region 2')).toBeVisible();
   await page.reload();
   await expect(stairs(page)).toHaveText('4 stairs');
   await expect(skip(page)).toHaveCount(0);

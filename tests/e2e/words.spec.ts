@@ -67,6 +67,7 @@ test('saving words is paid; saved words are studied on their own and kept, locke
   await expect(page.getByRole('list', { name: 'Saved word list' })).toContainText('극복하다');
 
   await page.goto('/');
+  await page.getByRole('button', { name: 'Extra study', exact: true }).click();
   await page.getByLabel('Type').selectOption('favorites');
   await page.getByRole('button', { name: 'Start extra study' }).click();
   await expect(page.locator('[data-question^="geukbokhada-"]')).toBeVisible(); // an advanced word, level beginner

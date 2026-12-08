@@ -99,7 +99,6 @@ export function Home() {
             🔥 {stairs.streak}<span className="sr-only"> day streak</span>
           </p>
         }
-        topRight={<p data-testid="due" className="hud">Reviews due: {data.due}</p>}
       >
         <h1 className="sr-only">Korvoca</h1>
         <div className="rounded-3xl bg-white/85 px-4 py-1.5 text-center text-xs font-bold">
@@ -118,8 +117,18 @@ export function Home() {
         </div>
         {notice && <p role="status" className="rounded-2xl bg-white px-4 py-2 text-center">{notice}</p>}
         {active.filter((s) => s.learningDate !== date).map(resume)}
-        <div className="flex w-full gap-2">
-          <Link to="/profile" className="btn btn-plain flex min-h-13 items-center">Settings</Link>
+        <div className="relative flex w-full gap-2">
+          {data.due > 0 && (
+            <p data-testid="due" className="pointer-events-none absolute -top-5 right-4 z-10 rounded-xl bg-[#ffd43b] px-2.5 py-1 text-xs font-extrabold text-[#4a3500] after:absolute after:top-full after:right-5 after:border-x-6 after:border-t-6 after:border-x-transparent after:border-t-[#ffd43b]">
+              {data.due} {data.due === 1 ? "review" : "reviews"}
+            </p>
+          )}
+          <Link to="/profile" aria-label="Settings" className="btn btn-plain flex min-h-13 w-13 shrink-0 items-center justify-center px-0">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </Link>
           {active.filter((s) => s.learningDate === date).map(resume)}
           {!todayOpen && (
             <Button primary className="min-h-13 flex-1" onClick={() => open(() => study.start("daily"))}>
@@ -127,51 +136,51 @@ export function Home() {
             </Button>
           )}
         </div>
-      </StairWorld>
-
-      {!todayOpen && (
-        <div className="p-4">
-          {settings.plan === "free" ? (
-            <div className="card flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold">Extra study is part of the membership.</p>
-              <Link to="/profile/plans" className="btn btn-primary flex shrink-0 items-center text-sm">
-                Get Membership
-              </Link>
-            </div>
+        {!todayOpen &&
+          (settings.plan === "free" ? (
+            <Link to="/profile/plans" className="btn btn-plain flex min-h-13 w-full items-center justify-center">
+              Get Membership
+            </Link>
           ) : (
-            <fieldset className="card space-y-1 py-3">
-              <legend className="float-left w-full font-extrabold">Extra study</legend>
-              <label className="row clear-left">
-                Type
-                <select
-                  className="pick"
-                  value={type}
-                  onChange={(e) => setType(e.target.value as typeof type)}
-                >
-                  <option value="extraAuto">Mixed</option>
-                  <option value="extraReview">Review only</option>
-                  <option value="favorites">Saved words</option>
-                </select>
-              </label>
-              <label className="row">
-                Words
-                <select
-                  className="pick"
-                  value={count}
-                  onChange={(e) => setCount(Number(e.target.value))}
-                >
-                  {[1, 3, 5, 10].map((n) => (
-                    <option key={n}>{n}</option>
-                  ))}
-                </select>
-              </label>
-              <Button primary className="w-full" onClick={() => open(() => study.start(type, count))}>
-                Start extra study
+            <>
+              <Button className="min-h-13 w-full" popoverTarget="extra-study">
+                Extra study
               </Button>
-            </fieldset>
-          )}
-        </div>
-      )}
+              <div id="extra-study" popover="auto" className="card m-auto w-[min(22rem,calc(100%-2rem))] shadow-xl backdrop:bg-black/40">
+                <fieldset className="space-y-1">
+                  <legend className="float-left w-full font-extrabold">Extra study</legend>
+                  <label className="row clear-left">
+                    Type
+                    <select
+                      className="pick"
+                      value={type}
+                      onChange={(e) => setType(e.target.value as typeof type)}
+                    >
+                      <option value="extraAuto">Mixed</option>
+                      <option value="extraReview">Review only</option>
+                      <option value="favorites">Saved words</option>
+                    </select>
+                  </label>
+                  <label className="row">
+                    Words
+                    <select
+                      className="pick"
+                      value={count}
+                      onChange={(e) => setCount(Number(e.target.value))}
+                    >
+                      {[1, 3, 5, 10].map((n) => (
+                        <option key={n}>{n}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <Button primary className="w-full" onClick={() => open(() => study.start(type, count))}>
+                    Start extra study
+                  </Button>
+                </fieldset>
+              </div>
+            </>
+          ))}
+      </StairWorld>
     </div>
   );
 }

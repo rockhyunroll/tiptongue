@@ -68,20 +68,21 @@ const setGoal = (page: Page, dailyGoal: number) =>
       }),
     dailyGoal,
   );
-const storedGoal = (page: Page) =>
+const savedSetting = (page: Page, key: string) =>
   page.evaluate(
-    () =>
-      new Promise<number>((resolve, reject) => {
+    (key) =>
+      new Promise<unknown>((resolve, reject) => {
         const open = indexedDB.open('korvoca');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
           const get = open.result.transaction('settings').objectStore('settings').get('me');
           get.onsuccess = () => {
             open.result.close();
-            resolve(get.result.dailyGoal);
+            resolve(get.result[key]);
           };
         };
       }),
+    key,
   );
 const moreWords =(page: Page) => page.getByRole('button', { name: 'More words a day' }).click();
 async function start(page: Page) {
@@ -285,7 +286,7 @@ test('End session on the free-limit screen asks first', async ({ page, context }
   await page.getByLabel('Input method').selectOption('typing');
   await page.getByLabel('Plan').selectOption('paid');
   await moreWords(page);
-  await expect.poll(() => storedGoal(page)).toBe(10); // the control moves at once; wait until it is stored
+  await expect.poll(() => savedSetting(page, 'dailyGoal')).toBe(10); // the control moves at once; wait until it is stored
   await start(page);
   for (let i = 0; i < 5; i++) {
     const id = await typeRight(page);
@@ -313,6 +314,7 @@ test('End session on the free-limit screen asks first', async ({ page, context }
 test('using up every word meets the goal at the last answer, before Continue', async ({ page }) => {
   await page.goto('/profile');
   await page.getByLabel('Input method').selectOption('typing');
+  await expect.poll(() => savedSetting(page, 'inputMode')).toBe('typing'); // leaving before the save starts in Words
   await start(page);
   for (let i = 0; i < 4; i++) {
     const id = await typeRight(page);

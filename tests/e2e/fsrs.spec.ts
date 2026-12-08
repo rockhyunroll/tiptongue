@@ -66,12 +66,12 @@ test('a word learned today is due on its date, reviewed from the stored card, an
   await expect(page.locator('[data-question]')).toBeVisible();
   await endSession(page);
   await page.getByRole('link', { name: 'Back to Home' }).click();
-  await expect(page.getByTestId('due')).toHaveText('Reviews due: 0');
+  await expect(page.getByTestId('due')).toHaveCount(0);
 
   // Two days later, early in the morning: due by date although its time (12:00) has not come yet.
   await page.clock.setSystemTime(new Date(2026, 11, 5, 8));
   await page.reload();
-  await expect(page.getByTestId('due')).toHaveText('Reviews due: 1');
+  await expect(page.getByTestId('due')).toHaveText('1 review');
   await page.getByRole('button', { name: 'Start study' }).click();
   await expect(page.locator('[data-question="mul-2"]')).toBeVisible(); // the review comes first, next sentence
   await choose(page, '물');
@@ -94,6 +94,7 @@ test('studying a word before its review date keeps the schedule and says so', as
   await page.getByLabel('Plan').selectOption('paid');
   await expect(page.getByLabel('Plan')).toHaveValue('paid');
   await page.goto('/');
+  await page.getByRole('button', { name: 'Extra study', exact: true }).click();
   await page.getByLabel('Type').selectOption('extraReview');
   await page.getByRole('combobox', { name: 'Words', exact: true }).selectOption('1'); // "Saved words" is an option of Type
   await page.getByRole('button', { name: 'Start extra study' }).click();

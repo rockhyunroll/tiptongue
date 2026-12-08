@@ -631,3 +631,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 하루 목표를 5개 단위로 바꾼다 (사용자 결정). 무료 플랜은 5개로 고정하고 선택 칸을 보여주지 않는다. 멤버십은 − / + 버튼으로 5, 10, 15, 20, 25 중에서 고른다. 저장 계층은 그대로 두어 5 미만 값도 받는다(무료는 5 이하로 제한). 그래서 기존 기록과 단위 테스트가 유지되고, 화면에서만 단위를 강제한다. 같은 작업에서 추가 학습 카드와 Profile 설정을 앱 톤(흰 카드, 알약 모양 선택 상자, 토글 스위치)으로 바꿨다. 기존 select와 checkbox 요소는 그대로라 접근성과 테스트는 변하지 않는다.
 영향을 받는 문서 및 코드: index.css, Onboarding(GoalPicker), Settings, Home, e2e(onboarded.setup, onboarding, regressions, study)
 확인자: 사용자
+
+날짜: 2026-12-09
+결정 ID: D-041
+상태: 합의
+결정 내용: 홈을 정리한다 (사용자 결정). 지역 안내 줄("… stairs to Region 2")을 없앤다. 아래에 펼쳐 있던 추가 학습 카드는 버튼 하나로 바꾸고, 멤버는 눌러서 선택 창을 연다(무료는 Get Membership 버튼). 상단 "Reviews due"는 학습 버튼 위 노란 말풍선("3 reviews", 0이면 숨김)으로 옮긴다. Settings 버튼은 톱니 아이콘만 둔다.
+영향을 받는 문서 및 코드: Home, StairWorld, e2e(fsrs, growth, words, regressions)
+확인자: 사용자

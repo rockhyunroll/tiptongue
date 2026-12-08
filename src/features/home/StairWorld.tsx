@@ -15,12 +15,11 @@ const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce
  * The stair world on Home (docs/13 4). Climbs from `from` to `to` once, then calls onDone (also on Skip).
  * With reduced motion the result is shown at once. The rest of the screen stays usable meanwhile.
  */
-export function StairWorld({ from, to, onDone, topLeft, topRight, children }: {
+export function StairWorld({ from, to, onDone, topLeft, children }: {
   from: number;
   to: number;
   onDone: () => void;
   topLeft: ReactNode;
-  topRight: ReactNode;
   /** Floated at the bottom of the world (D-034). */
   children: ReactNode;
 }) {
@@ -83,7 +82,6 @@ export function StairWorld({ from, to, onDone, topLeft, topRight, children }: {
         <p data-testid="stairs" className="world-title text-3xl">
           {shown}<span className="block text-sm"> stairs</span>
         </p>
-        <div className="justify-self-end">{topRight}</div>
       </div>
       {next && (
         <div className="absolute top-28 right-3 bottom-52 flex w-9 flex-col items-center gap-1 rounded-full bg-white/85 py-2 text-xs font-extrabold text-slate-600">
@@ -99,9 +97,6 @@ export function StairWorld({ from, to, onDone, topLeft, topRight, children }: {
         {climbing && <Button onClick={skip}>Skip</Button>}
         {climbing && <p aria-live="polite" className="sr-only">Climbing {to - from} stairs</p>}
         {reached && <p aria-live="polite" className="hud">New region reached: {REGIONS[regionAt(to)]!.name}</p>}
-        <p className="hud text-xs">
-          {REGIONS[region]!.name} · <span>{next ? `${next.from - shown} stairs to ${next.name}` : 'The stairs go on.'}</span>
-        </p>
         {children}
       </div>
     </section>
