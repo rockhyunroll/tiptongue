@@ -3,6 +3,9 @@
 // calls drawWorld().
 
 import { regionAt } from '../../domain/growth/growth';
+import { PALETTE, SPRITE } from './traveler-frames';
+
+export { PALETTE, SPRITE };
 
 export const W = 164;
 export const H = 300;
@@ -13,11 +16,9 @@ const STEP_X = 16;
 const STEP_Y = 11;
 const BASE = 165; // the traveler's screen row, in W×H units
 
-/** Original traveler in a yellow raincoat, 12×15; letters map to PALETTE. */
-export const SPRITE = ['....hhhh....', '..hhhhhhhh..', '.hhhhhhhhhh.', '...kkkkkk...', '..kffffffk..', '..ffeffeff..', '..fpffffpf..', '...ffffff...', '..yyyyyyyy..', '.yyyywwyyyy.', 'ffyyyyyyyyff', '..yyyyyyyy..', '..yyyyyyyy..', '...bb..bb...', '..bbb..bbb..'];
-export const PALETTE: Record<string, string> = { h: '#1f6f5c', k: '#4a3326', f: '#fbd5b0', e: '#1d2330', p: '#f29b8a', y: '#ffcb2e', w: '#fff3bd', b: '#274b6d' };
-/** Legs while walking: the last two sprite rows, one foot raised in turn. */
-const LEGS = { idle: SPRITE.slice(13), a: ['..bbb..bb...', '.......bbb..'], b: ['...bb..bbb..', '..bbb.......'] };
+/** Walking frames: one leg (sprite columns from..to) is drawn one row higher, from the hem down. */
+const lifted = (from: number, to: number) => SPRITE.map((row, r) => [...row].map((c, k) => (k >= from && k < to && r >= 23 ? (SPRITE[r + 1]?.[k] ?? '.') : c)).join(''));
+const FRAMES = { idle: SPRITE, a: lifted(6, 13), b: lifted(13, 20) };
 
 // Per region (REGIONS order): sky top/bottom, cloud tint and stair material. The sky blends between region centres.
 const SKY = [['#74c9ee', '#e4f6fb'], ['#6a7fc1', '#ffd9b0'], ['#1c1f4d', '#8a5a9c'], ['#070b24', '#26356b'], ['#ffcf6b', '#fff4d6']] as const;
@@ -81,14 +82,15 @@ function blend(list: readonly string[], at: number): [string, string, number] {
 
 const R = seeded(7);
 const stars = Array.from({ length: 90 }, () => ({ x: R() * W, y: R() * H, f: 0.03 + R() * 0.07, p: R() * 6 }));
-const clouds = Array.from({ length: 70 }, () => ({ alt: R() * 440, x: R() * (W + 40) - 30, f: 0.45 + R() * 0.6, s: 0.55 + R() * 0.8 }));
-const wisps = Array.from({ length: 14 }, () => ({ alt: R() * 440, x: R() * W, f: 1.35 + R() * 0.4, s: 1.4 + R() * 0.8 }));
+const clouds = Array.from({ length: 70 }, () => ({ alt: R() * 440, x: R() * (W + 40) - 30, f: 0.45 + R() * 0.6, s: Math.floor(R() * 3) }));
+const wisps = Array.from({ length: 14 }, () => ({ alt: R() * 440, x: R() * W, f: 1.35 + R() * 0.4, s: 1 + Math.floor(R() * 2) }));
 function ridge(seed: number, amp: number, step: number) {
   const r = seeded(seed);
   const pts: [number, number][] = [];
   for (let x = -8; x <= W + 8; x += step) pts.push([x, amp * (0.35 + r() * 0.65)]);
   return pts;
 }
+const RIDGE_STEP: Record<string, number> = { '#8f9fd0': 14, '#6d7fba': 12, '#4a5a96': 10 };
 const RIDGES = [
   { alt: 78, f: 0.2, col: '#8f9fd0', pts: ridge(3, 44, 14) },
   { alt: 68, f: 0.3, col: '#6d7fba', pts: ridge(5, 38, 12) },
@@ -101,21 +103,84 @@ const px = (x: number, y: number, w: number, h: number) => g.fillRect(Math.round
 /** Screen row of something at stair height `alt` in a layer that moves `f` times as fast as the stairs. */
 const sy = (alt: number, at: number, f: number) => BASE - (alt - at) * STEP_Y * ZOOM * f;
 
-function step(x: number, y: number, st: (typeof STAIR)[number]) {
-  g.fillStyle = st.face;
-  px(x, y + 1, 14, 3);
-  g.fillStyle = st.top;
-  px(x - 1, y - 1, 16, 2);
-  px(x + 2, y + 1, 1, 1);
-  g.fillStyle = st.edge;
-  px(x, y + 4, 14, 1);
+const lerp = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i]! - v) * t);
+
+/** One stair as a 32×12 pixel sprite (L light, T top, G grass lip, F face, d dark, l speckle, E shadow); half a world unit per pixel. */
+const STEP_ROWS = (() => {
+  const r = seeded(11);
+  const a = Array.from({ length: 12 }, () => Array<string>(32).fill('.'));
+  for (let x = 1; x < 31; x++) a[0]![x] = 'L';
+  for (let x = 0; x < 32; x++) {
+    a[1]![x] = r() < 0.15 ? 'L' : 'T';
+    a[2]![x] = 'T';
+    a[3]![x] = 'G';
+  }
+  for (let y = 4; y < 10; y++)
+    for (let x = 2; x < 30; x++) a[y]![x] = x >= 28 ? 'd' : y === 4 && r() < 0.4 ? 'G' : r() < 0.12 ? 'd' : r() < 0.08 ? 'l' : 'F';
+  for (let x = 2; x < 30; x++) a[10]![x] = 'd';
+  for (let x = 3; x < 29; x++) a[11]![x] = 'E';
+  return a.map((row) => row.join(''));
+})();
+const stepColors = (st: (typeof STAIR)[number]): Record<string, string> => {
+  const top = rgb(st.top);
+  const face = rgb(st.face);
+  return { L: css(lerp(top, [255, 255, 255], 0.4)), T: st.top, G: css(lerp(top, [0, 0, 0], 0.22)), F: st.face, d: css(lerp(face, [0, 0, 0], 0.25)), l: css(lerp(face, [255, 255, 255], 0.18)), E: st.edge };
+};
+const STEP_COLORS = STAIR.map(stepColors);
+/** Same-colour runs of a sprite row become one rectangle each. */
+function rows(sprite: string[], colors: Record<string, string>, x: number, y: number, unit: number) {
+  sprite.forEach((row, r) => {
+    for (let k = 0; k < row.length; ) {
+      const c = row[k]!;
+      let e = k;
+      while (row[e] === c) e++;
+      if (colors[c]) {
+        g.fillStyle = colors[c]!;
+        px(x + k * unit, y + r * unit, (e - k) * unit, unit);
+      }
+      k = e;
+    }
+  });
 }
-function cloud(x: number, y: number, s: number, col: string, a: number) {
+function step(x: number, y: number, region: number) {
+  rows(STEP_ROWS, STEP_COLORS[region]!, x - 1, y - 1, 0.5);
+}
+
+/** A cloud sprite from overlapping ellipses: light top edge (L), body (W), shaded underside (s). */
+function makeCloud(w: number, h: number, blobs: [number, number, number][]) {
+  const inside = (x: number, y: number) => blobs.some(([cx, cy, rad]) => (x - cx) ** 2 + ((y - cy) * 1.5) ** 2 <= rad * rad);
+  return Array.from({ length: h }, (_, y) =>
+    Array.from({ length: w }, (_, x) => (!inside(x, y) ? '.' : !inside(x, y - 1) ? 'L' : !inside(x, y + 1) || !inside(x, y + 2) ? 's' : 'W')).join(''),
+  );
+}
+const CLOUDS = [
+  makeCloud(20, 8, [[6, 5, 4.5], [11, 4, 5], [15, 5.5, 4]]),
+  makeCloud(30, 10, [[7, 7, 5.5], [14, 5, 6.5], [21, 6, 6], [26, 7.5, 4.2]]),
+  makeCloud(42, 12, [[8, 9, 6.5], [17, 6.5, 7.5], [26, 7, 7.5], [35, 9, 6]]),
+];
+/** A pixel cloud at (x, y) in world units; `size` 0–2 picks the sprite. */
+function cloud(x: number, y: number, size: number, tint: number[], a: number) {
+  const colors = { L: css(lerp(tint, [255, 255, 255], 0.65)), W: css(tint), s: css(lerp(tint, [110, 140, 200], 0.3)) };
   g.globalAlpha = a;
-  g.fillStyle = col;
-  px(x, y, 40 * s, 6 * s);
-  px(x + 8 * s, y - 5 * s, 22 * s, 5 * s);
+  rows(CLOUDS[size]!, colors, x, y, 1);
   g.globalAlpha = 1;
+}
+const SKY_BANDS = 16;
+/** The sky as colour bands with a checkerboard dither on each edge, so it reads as pixels like everything else. */
+function pixelSky(top: number[], bottom: number[]) {
+  const color = (k: number) => css(lerp(top, bottom, k / (SKY_BANDS - 1)));
+  const bandH = H / SKY_BANDS;
+  for (let k = 0; k < SKY_BANDS; k++) {
+    g.fillStyle = color(k);
+    g.fillRect(0, Math.round(k * bandH), W, Math.round((k + 1) * bandH) - Math.round(k * bandH));
+  }
+  for (let k = 0; k < SKY_BANDS - 1; k++) {
+    const y0 = Math.round((k + 1) * bandH);
+    for (const [y, c] of [[y0 - 1, k + 1], [y0, k]] as const) {
+      g.fillStyle = color(c);
+      for (let x = (y + c) % 2; x < W; x += 2) g.fillRect(x, y, 1, 1);
+    }
+  }
 }
 function disc(cx: number, cy: number, r: number, col: string) {
   g.fillStyle = col;
@@ -130,13 +195,15 @@ function ridges(at: number) {
   for (const L of RIDGES) {
     const y = sy(L.alt, at, L.f);
     if (y < -80 || y - 60 > H) continue;
-    g.fillStyle = L.col;
-    g.beginPath();
-    g.moveTo(-10, H + 400);
-    for (const [x, h] of L.pts) g.lineTo(x, y - h);
-    g.lineTo(W + 10, H + 400);
-    g.closePath();
-    g.fill();
+    for (let x = 0; x < W; x++) {
+      const k = (x + 8) / (RIDGE_STEP[L.col] ?? 1);
+      const i = Math.min(Math.floor(k), L.pts.length - 2);
+      const top = Math.round(y - (L.pts[i]![1] + (L.pts[i + 1]![1] - L.pts[i]![1]) * (k - i)));
+      g.fillStyle = L.col;
+      g.fillRect(x, top, 1, H - top);
+      g.fillStyle = 'rgba(255,255,255,.18)';
+      g.fillRect(x, top, 1, 1);
+    }
     const peak = Math.max(...L.pts.map((p) => p[1]));
     g.fillStyle = 'rgba(255,255,255,.35)';
     for (const [x, h] of L.pts) if (h > peak * 0.82) px(x - 1, y - h, 3, 2);
@@ -243,13 +310,14 @@ function traveler(tx: number, ty: number, at: number, moving: boolean, face: num
   const base = Math.floor(at);
   const frac = at - base;
   const airborne = moving && frac > 0.12 && frac < 0.88;
-  const legs = airborne ? (base % 2 ? LEGS.a : LEGS.b) : LEGS.idle;
+  const frame = airborne ? (base % 2 ? FRAMES.a : FRAMES.b) : FRAMES.idle;
   const dy = moving && !airborne ? 1 : 0;
-  [...SPRITE.slice(0, 13), ...legs].forEach((row, r) =>
+  const last = SPRITE[0]!.length - 1;
+  frame.forEach((row, r) =>
     [...row].forEach((c, k) => {
       if (!PALETTE[c]) return;
       g.fillStyle = PALETTE[c]!;
-      px(tx + 1 + (face > 0 ? k : 11 - k), ty - 16 + r + dy, 1, 1);
+      px(tx + 0.5 + (face > 0 ? k : last - k) / 2, ty - 16 + r / 2 + dy, 0.5, 0.5);
     }),
   );
 }
@@ -266,11 +334,7 @@ export function drawWorld(ctx: CanvasRenderingContext2D, at: number, t: number, 
   const [ta, tb, tt] = blend(SKY.map((s) => s[0]), at);
   const [ba, bb, bt] = blend(SKY.map((s) => s[1]), at);
   const top = mixRgb(ta, tb, tt);
-  const sky = g.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, css(top));
-  sky.addColorStop(1, css(mixRgb(ba, bb, bt)));
-  g.fillStyle = sky;
-  g.fillRect(0, 0, W, H);
+  pixelSky(top, mixRgb(ba, bb, bt));
 
   // Stars come out as the sky darkens.
   const night = clamp(1 - (0.3 * top[0]! + 0.59 * top[1]! + 0.11 * top[2]!) / 110, 0, 1);
@@ -288,7 +352,7 @@ export function drawWorld(ctx: CanvasRenderingContext2D, at: number, t: number, 
   bridge(at);
   palace(at, t);
   const [ca, cb, ct] = blend(CLOUD, at);
-  const tint = css(mixRgb(ca, cb, ct));
+  const tint = mixRgb(ca, cb, ct);
   for (const c of clouds) {
     const y = sy(c.alt, at, c.f);
     if (y > -20 && y < H + 10) cloud(c.x + Math.sin(t * 0.5 + c.alt) * 3, y, c.s, tint, night > 0.6 ? 0.35 : 0.95);
@@ -326,7 +390,7 @@ export function drawWorld(ctx: CanvasRenderingContext2D, at: number, t: number, 
       g.fillStyle = 'rgba(255,230,120,.25)';
       px(x - 3, y - 3, 20, 10);
     }
-    step(x, y, STAIR[region]!);
+    step(x, y, region);
   }
   traveler(tx - camX, ty - camY, at, moving, face);
   g.restore();

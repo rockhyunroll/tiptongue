@@ -8,7 +8,7 @@ export function Button({ primary, className = '', ...props }: ButtonHTMLAttribut
 /** The stair world's traveler, so every screen shows the same character. */
 export function Mascot({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 12 15" shapeRendering="crispEdges" aria-hidden="true" className={`mx-auto ${className}`}>
+    <svg viewBox={`0 0 ${SPRITE[0]!.length} ${SPRITE.length}`} shapeRendering="crispEdges" aria-hidden="true" className={`mx-auto ${className}`}>
       {SPRITE.flatMap((row, y) =>
         [...row].map((c, x) => PALETTE[c] && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={PALETTE[c]} />),
       )}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 13 - jump frames (not in the app)</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f7fa;color:#1d2330;padding:16px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 6px}p.n{font-size:13px;color:#556;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.f{background:linear-gradient(#74c9ee,#e4f6fb);border-radius:10px;padding:8px 8px 0;text-align:center;font-size:12px;position:relative}
+.f canvas{image-rendering:pixelated;display:block;margin:0 auto}
+.f b{display:block;background:#b9825a;border-top:6px solid #59c36a;height:14px;margin:0 -8px}
+.f span{position:absolute;left:0;right:0;top:4px}
+.play{display:flex;gap:14px;flex-wrap:wrap}
+.play .f{width:200px;height:320px}
+.play canvas{position:absolute;left:0;bottom:0}
+</style></head><body>
+<h1>점프·대기 동작 시안 (앱에는 연결 안 됨)</h1>
+<p class="n">실제 앱의 <code>traveler-frames.ts</code> 코드로 만든 프레임입니다. 개발 서버(5173)에서만 보입니다.</p>
+<h2>한 계단 점프 (왼쪽에서 오른쪽 순서)</h2><div class="row" id="hop"></div>
+<h2>대기 동작</h2><div class="row" id="idle"></div>
+<h2>움직이는 미리보기</h2>
+<div class="play">
+ <div><div class="f" id="p1"></div><p class="n">계단 오르기 (0.4초/계단)</p></div>
+ <div><div class="f" id="p2"></div><p class="n">대기 (호흡·깜빡임)</p></div>
+ <div><div class="f" id="p3"></div><p class="n">탭하면 제자리 점프 (0.5초, 1.5초마다 반복)</p></div>
+</div>
+<script type="module">
+import { POSES, hopPose, idlePose, PALETTE, FRAME_W, FRAME_H } from '/src/features/home/traveler-frames.ts';
+function draw(cv, rows, s) {
+  cv.width = FRAME_W * s; cv.height = FRAME_H * s;
+  const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height);
+  rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PALETTE[ch]) { c.fillStyle = PALETTE[ch]; c.fillRect(x * s, y * s, s, s); } }));
+}
+function cell(parent, name, label) {
+  const d = document.createElement('div'); d.className = 'f';
+  d.innerHTML = `<canvas></canvas><b></b><div>${label}</div>`;
+  draw(d.querySelector('canvas'), POSES[name], 5); parent.appendChild(d);
+}
+for (const [n, l] of [['crouch','웅크림 0–12%'],['rise','도약 12–30%'],['air','공중 30–70%'],['fall','낙하 70–88%'],['land','착지 88–100%']]) cell(hop, n, l);
+for (const [n, l] of [['idle','기본'],['bob','숨쉬기'],['blink','깜빡임']]) cell(idle, n, l);
+
+// animated previews: ground y fixed; arc height in sprite px
+const S = 5;
+function stage(el) { const cv = document.createElement('canvas'); el.appendChild(cv); const g = document.createElement('b'); g.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:20px;margin:0'; el.appendChild(g); return cv; }
+const cv1 = stage(p1), cv2 = stage(p2), cv3 = stage(p3);
+for (const c of [cv1, cv2, cv3]) { c.width = 200; c.height = 300; c.style.bottom = '20px'; }
+function put(cv, pose, lift) {
+  const c = cv.getContext('2d'); c.clearRect(0, 0, 200, 300);
+  const rows = POSES[pose], ox = (200 - FRAME_W * S) / 2, oy = 300 - FRAME_H * S - lift;
+  rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PALETTE[ch]) { c.fillStyle = PALETTE[ch]; c.fillRect(ox + x * S, oy + y * S, S, S); } }));
+}
+function dust(cv, age) { // age 0..1 after landing
+  const c = cv.getContext('2d'); if (age < 0 || age > 1) return;
+  c.globalAlpha = 1 - age; c.fillStyle = '#fff';
+  const spread = 3 + age * 9;
+  for (const d of [-1, 1]) for (let i = 0; i < 2; i++) c.fillRect(100 + d * (spread + i * 4) * S / 2 - S / 2, 300 - 20 - 6 - i * S, S, S);
+  c.globalAlpha = 1;
+}
+function loop(t) {
+  t /= 1000;
+  const k = (t / 0.4) % 1, hop1 = Math.sin(k * Math.PI) * 6 * 8; // 6 zoom units ≈ 48 sprite-px here
+  put(cv1, hopPose(k), hop1); dust(cv1, k < 0.2 ? k / 0.2 : 2);
+  put(cv2, idlePose(t), 0);
+  const u = (t % 1.5) / 0.5;
+  if (u < 1) put(cv3, hopPose(u), Math.sin(u * Math.PI) * 8 * 8); else put(cv3, idlePose(t), 0);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>
