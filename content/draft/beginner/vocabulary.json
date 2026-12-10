@@ -1,5 +1,23 @@
 [
   {
+    "wordId": "meokda",
+    "lemma": "먹다",
+    "senseId": "meokda-1",
+    "level": "beginner",
+    "pos": "verb",
+    "meaningsEn": [
+      "to eat"
+    ],
+    "romanization": "meokda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:1급:먹다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
     "wordId": "saram",
     "lemma": "사람",
     "senseId": "saram-1",
@@ -31,6 +49,42 @@
     "romanization": "jip",
     "sourceRefs": [
       "nikl-2017-grade-list:1급:집",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "gada",
+    "lemma": "가다",
+    "senseId": "gada-1",
+    "level": "beginner",
+    "pos": "verb",
+    "meaningsEn": [
+      "to go"
+    ],
+    "romanization": "gada",
+    "sourceRefs": [
+      "nikl-2017-grade-list:1급:가다",
+      "draft:claude-2026-12-03"
+    ],
+    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "ikda",
+    "lemma": "읽다",
+    "senseId": "ikda-1",
+    "level": "beginner",
+    "pos": "verb",
+    "meaningsEn": [
+      "to read"
+    ],
+    "romanization": "ikda",
+    "sourceRefs": [
+      "nikl-2017-grade-list:1급:읽다",
       "draft:claude-2026-12-03"
     ],
     "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
@@ -928,24 +982,6 @@
     "contentVersion": 1
   },
   {
-    "wordId": "gada",
-    "lemma": "가다",
-    "senseId": "gada-1",
-    "level": "beginner",
-    "pos": "verb",
-    "meaningsEn": [
-      "to go"
-    ],
-    "romanization": "gada",
-    "sourceRefs": [
-      "nikl-2017-grade-list:1급:가다",
-      "draft:claude-2026-12-03"
-    ],
-    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
-    "reviewStatus": "draft",
-    "contentVersion": 1
-  },
-  {
     "wordId": "oda",
     "lemma": "오다",
     "senseId": "oda-1",
@@ -1066,24 +1102,6 @@
     "romanization": "mandeulda",
     "sourceRefs": [
       "nikl-2017-grade-list:1급:만들다",
-      "draft:claude-2026-12-03"
-    ],
-    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
-    "reviewStatus": "draft",
-    "contentVersion": 1
-  },
-  {
-    "wordId": "meokda",
-    "lemma": "먹다",
-    "senseId": "meokda-1",
-    "level": "beginner",
-    "pos": "verb",
-    "meaningsEn": [
-      "to eat"
-    ],
-    "romanization": "meokda",
-    "sourceRefs": [
-      "nikl-2017-grade-list:1급:먹다",
       "draft:claude-2026-12-03"
     ],
     "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
@@ -1268,24 +1286,6 @@
     "romanization": "sada",
     "sourceRefs": [
       "nikl-2017-grade-list:1급:사다",
-      "draft:claude-2026-12-03"
-    ],
-    "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",
-    "reviewStatus": "draft",
-    "contentVersion": 1
-  },
-  {
-    "wordId": "ikda",
-    "lemma": "읽다",
-    "senseId": "ikda-1",
-    "level": "beginner",
-    "pos": "verb",
-    "meaningsEn": [
-      "to read"
-    ],
-    "romanization": "ikda",
-    "sourceRefs": [
-      "nikl-2017-grade-list:1급:읽다",
       "draft:claude-2026-12-03"
     ],
     "license": "Headword from NIKL 2017 grade list (KOGL type 1, credit required); meanings and sentences are original drafts",

@@ -4952,23 +4952,24 @@
     "wordId": "meokda",
     "senseId": "meokda-1",
     "type": "sentence",
-    "koreanText": "저는 고기를 안 {{blank}}.",
-    "englishText": "I don't eat meat.",
-    "targetHighlight": "eat",
-    "expectedAnswer": "먹어요",
+    "koreanText": "저는 어제 밥을 {{blank}}.",
+    "englishText": "I ate rice yesterday.",
+    "targetHighlight": "ate",
+    "expectedAnswer": "먹었어요",
     "acceptedAnswers": [
-      "먹습니다"
+      "먹었습니다"
     ],
     "distractors": [
-      "사요",
-      "좋아해요",
-      "팔아요"
+      "마셨어요",
+      "샀어요",
+      "만들었어요"
     ],
     "tenseErrors": [
-      "먹었어요"
+      "먹어요",
+      "먹을 거예요"
     ],
     "inflectionErrors": [
-      "먹아요"
+      "먹았어요"
     ],
     "synonymAnswers": [],
     "hintData": {
