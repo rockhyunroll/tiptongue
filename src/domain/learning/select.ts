@@ -3,6 +3,8 @@ import type { Level, Session, UserSettings } from '../../data/types';
 import { FREE_DAILY_WORDS } from './usage';
 
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced'];
+// shortcut: hardcoded demo opening, remove after the 2026-12-10 presentation.
+const DEMO_FIRST = ['meokda', 'saram', 'jip', 'gada', 'ikda'];
 
 export interface SelectInput {
   type: Session['type'];
@@ -40,7 +42,11 @@ export function selectWords(input: SelectInput): string[] {
     .reverse()
     .flatMap((l) => open.filter((v) => v.level === l && !learned.has(v.wordId) && !cards.get(v.wordId)?.due));
   const inProgress = unlearned.filter((v) => seen.has(v.wordId));
-  const fresh = unlearned.filter((v) => !seen.has(v.wordId));
+  // Every level opens with the same five for the class demo.
+  // Skipped unless all five exist, so the small test sample keeps its own order.
+  const demo = DEMO_FIRST.every((id) => vocabulary.some((v) => v.wordId === id)) ? DEMO_FIRST : [];
+  const rank = (v: Vocabulary) => demo.indexOf(v.wordId) + 1 || demo.length + 1;
+  const fresh = unlearned.filter((v) => !seen.has(v.wordId)).sort((a, b) => rank(a) - rank(b));
   const ordered =
     type === 'daily'
       ? [...due, ...cardless, ...inProgress, ...fresh]
