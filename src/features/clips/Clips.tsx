@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button } from '../../components/ui';
 import type { Clip, ClipErrorKind } from '../../data/clips';
 import { blankParts, eojeols, shortsId } from '../../domain/clips/clips';
@@ -100,7 +100,7 @@ export function ClipPage() {
   const { clipId = '' } = useParams();
   const [clip, setClip] = useState<Clip | null | undefined>(undefined);
   const [offline, setOffline] = useState(false);
-  const [start, setStart] = useState(0);
+  const [seek, setSeek] = useState<Seek | null>(null);
   const navigate = useNavigate();
 
   const load = useCallback(() => clips.get(clipId).then((c) => setClip(c ?? null)), [clipId]);
@@ -131,20 +131,20 @@ export function ClipPage() {
   const update = (p: Promise<Clip | undefined>) => p.then((c) => void (c && setClip(c)), console.error);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <Link to="/clips" className="text-sm font-bold text-slate-600">
         ‹ Shorts
       </Link>
-      <h1 className="text-xl font-extrabold break-words">{clip.title ?? 'YouTube Short'}</h1>
-      {/* Official embedded player (D-049); playback does not depend on the transcript. */}
+      <h1 className="truncate text-lg font-extrabold">{clip.title ?? 'YouTube Short'}</h1>
+      {/* Official embedded player (D-049), nothing drawn over it; at least 200 px wide (YouTube minimum player size). */}
       <iframe
-        key={start}
+        key={seek?.n ?? 0}
         title="YouTube video player"
-        src={`https://www.youtube.com/embed/${clip.videoId}?playsinline=1${start ? `&start=${Math.floor(start)}&autoplay=1` : ''}`}
+        src={embedUrl(clip.videoId, seek)}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
-        className="mx-auto aspect-[9/16] max-h-[60dvh] w-full max-w-xs rounded-2xl bg-black"
+        className="mx-auto block aspect-[9/16] w-[min(100%,max(200px,calc(48dvh*9/16)))] rounded-2xl bg-black"
       />
       {clip.status === 'processing' && (
         <div role="status" data-testid="clip-status" className="card">
@@ -161,22 +161,129 @@ export function ClipPage() {
           <Button onClick={() => void clips.remove(clip.clipId).then(() => navigate('/clips'))}>Remove</Button>
         </div>
       )}
-      {clip.status === 'ready' && <Transcript clip={clip} onPlay={setStart} update={update} />}
+      {clip.status === 'ready' && <Study clip={clip} onSeek={(start, end, play) => setSeek((o) => ({ start, end, play, n: (o?.n ?? 0) + 1 }))} update={update} />}
+    </div>
+  );
+}
+
+/** A request to show the player at a time range. A new `n` reloads the embed. */
+interface Seek {
+  start: number;
+  end: number;
+  play: boolean;
+  n: number;
+}
+
+// The embed takes whole seconds only: start is rounded down and end up, so a little of the
+// neighbouring speech can be heard. `end` stops playback there (official player parameter).
+function embedUrl(videoId: string, seek: Seek | null) {
+  const q = new URLSearchParams({ playsinline: '1' });
+  if (seek) {
+    q.set('start', String(Math.floor(seek.start)));
+    q.set('end', String(Math.max(Math.ceil(seek.end), Math.floor(seek.start) + 1)));
+    if (seek.play) q.set('autoplay', '1');
+  }
+  return `https://www.youtube.com/embed/${videoId}?${q}`;
+}
+
+type OnSeek = (start: number, end: number, play: boolean) => void;
+
+/** Default view: one utterance at a time under the player (D-051). The full transcript is behind a disclosure. */
+function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: Update }) {
+  const groups = utterances(clip.lines);
+  const [params, setParams] = useSearchParams();
+  const at = Math.min(Math.max(Number(params.get('u')) || 1, 1), groups.length) - 1;
+  const u = groups[at]!;
+  const go = (i: number) => {
+    setParams({ u: String(i + 1) }, { replace: true });
+    onSeek(groups[i]!.start, groups[i]!.end, false);
+  };
+  const blanks = clip.blanks.filter((b) => b.line >= u.from && b.line <= u.to);
+  return (
+    <>
+      <section data-testid="current-utterance" aria-label="Current sentence" className="card space-y-3">
+        <p className="flex items-center justify-between text-sm font-bold text-slate-500">
+          <span data-testid="position">
+            {at + 1} / {groups.length}
+          </span>
+          <span>
+            {u.start.toFixed(1)}–{u.end.toFixed(1)}s
+          </span>
+        </p>
+        <p lang="ko" className="font-serif text-2xl leading-relaxed break-words">
+          {u.text}
+        </p>
+        <p className="text-xs text-slate-500">Automatic transcript: it can be wrong. No translation yet.</p>
+        <div className="grid grid-cols-[1fr_auto_1fr] gap-1.5 whitespace-nowrap [&>button]:px-2.5">
+          <Button disabled={at === 0} onClick={() => go(at - 1)}>
+            ‹ Prev
+          </Button>
+          <Button primary onClick={() => onSeek(u.start, u.end, true)}>
+            ▶ Play
+          </Button>
+          <Button disabled={at === groups.length - 1} onClick={() => go(at + 1)}>
+            Next ›
+          </Button>
+        </div>
+      </section>
+      {blanks.map((b) => (
+        <BlankCard key={b.blankId} clip={clip} blank={b} update={update} />
+      ))}
+      <details className="card">
+        <summary className="min-h-11 cursor-pointer content-center font-bold">Make a blank from this sentence</summary>
+        <Picker key={`${u.from}-${u.to}-${clip.lines.slice(u.from, u.to + 1).map((l) => l.text).join('|')}`} clip={clip} from={u.from} to={u.to} update={update} />
+      </details>
+      <details data-testid="transcript-editor" className="card">
+        <summary className="min-h-11 cursor-pointer content-center font-bold">Transcript & fixes</summary>
+        <Transcript clip={clip} onPlay={(s, e) => onSeek(s, e, true)} update={update} />
+      </details>
+    </>
+  );
+}
+
+/** Words of the current utterance; a blank stays inside one original piece, because blanks are stored per piece. */
+function Picker({ clip, from, to, update }: { clip: Clip; from: number; to: number; update: Update }) {
+  const [pick, setPick] = useState<{ line: number; a: number; b: number } | null>(null);
+  const tap = (line: number, i: number) =>
+    setPick(pick && pick.line === line && pick.a === pick.b ? { line, a: Math.min(pick.a, i), b: Math.max(pick.a, i) } : { line, a: i, b: i });
+  return (
+    <div className="space-y-2 pt-2">
+      <p className="text-sm text-slate-600">Tap a word, then another in the same part to blank everything between.</p>
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Words in this sentence">
+        {clip.lines.slice(from, to + 1).flatMap((l, k) =>
+          eojeols(l.text).map((w, i) => {
+            const on = !!pick && pick.line === from + k && i >= pick.a && i <= pick.b;
+            return (
+              <button
+                key={`${k}-${i}`}
+                type="button"
+                aria-pressed={on}
+                onClick={() => tap(from + k, i)}
+                className={`min-h-11 rounded-xl px-3 font-serif text-lg ${on ? 'bg-[#dbe8ff] font-bold text-[#2a3f6b]' : 'bg-slate-100'}`}
+              >
+                {w}
+              </button>
+            );
+          }),
+        )}
+      </div>
+      <Button primary disabled={!pick} onClick={() => pick && void update(clips.addBlank(clip.clipId, pick.line, pick.a, pick.b)).then(() => setPick(null))}>
+        Make blank
+      </Button>
     </div>
   );
 }
 
 type Update = (p: Promise<Clip | undefined>) => Promise<void>;
 
-function Transcript({ clip, onPlay, update }: { clip: Clip; onPlay: (s: number) => void; update: Update }) {
+function Transcript({ clip, onPlay, update }: { clip: Clip; onPlay: (start: number, end: number) => void; update: Update }) {
   const [open, setOpen] = useState<number | null>(null);
   const groups = utterances(clip.lines);
   // Utterances on either side of an unreliable-timing boundary.
   const unsure = new Set(groups.flatMap((u, i) => (u.endsBy === 'timing' ? [u.from, groups[i + 1]!.from] : [])));
   return (
     <>
-      <section className="card space-y-1">
-        <h2 className="font-extrabold">Transcript</h2>
+      <section className="space-y-1 pt-2">
         <p data-testid="auto-notice" className="rounded bg-amber-100 px-2 py-1 text-sm text-amber-900">
           Made automatically by speech recognition ({clip.engine}). It can be wrong: check it against the video and fix a line before you study it.
         </p>
@@ -217,7 +324,7 @@ function Transcript({ clip, onPlay, update }: { clip: Clip; onPlay: (s: number) 
 }
 
 /** Pick one or more neighbouring words to make a blank, or correct the line. */
-function LineTools({ clip, line, onPlay, update, done }: { clip: Clip; line: number; onPlay: (s: number) => void; update: Update; done: () => void }) {
+function LineTools({ clip, line, onPlay, update, done }: { clip: Clip; line: number; onPlay: (start: number, end: number) => void; update: Update; done: () => void }) {
   const l = clip.lines[line]!;
   const words = eojeols(l.text);
   const [pick, setPick] = useState<[number, number] | null>(null);
@@ -262,7 +369,7 @@ function LineTools({ clip, line, onPlay, update, done }: { clip: Clip; line: num
         <Button primary disabled={!pick} onClick={() => pick && void update(clips.addBlank(clip.clipId, line, pick[0], pick[1])).then(() => setPick(null))}>
           Make blank
         </Button>
-        <Button onClick={() => onPlay(l.start || 0.01)}>▶ Play line</Button>
+        <Button onClick={() => onPlay(l.start, l.end)}>▶ Play line</Button>
         <Button onClick={() => setEditing(true)}>Fix text</Button>
       </div>
     </div>
@@ -271,10 +378,10 @@ function LineTools({ clip, line, onPlay, update, done }: { clip: Clip; line: num
 
 function Quiz({ clip, update }: { clip: Clip; update: Update }) {
   if (clip.blanks.length === 0)
-    return <p className="card text-slate-600">No blanks yet. Tap a line in the transcript to pick words to practise.</p>;
+    return <p className="pt-2 text-slate-600">No blanks yet.</p>;
   return (
     <section className="space-y-3">
-      <h2 className="section-title">Practice ({clip.blanks.length})</h2>
+      <h2 className="section-title">All blanks ({clip.blanks.length})</h2>
       <p className="px-1 text-xs text-slate-500">
         Only the exact words from the transcript count as correct (spacing and . , ! ? are ignored). Other endings and synonyms are not accepted yet. Not part of
         your word reviews.
@@ -289,7 +396,12 @@ function Quiz({ clip, update }: { clip: Clip; update: Update }) {
 function BlankCard({ clip, blank, update }: { clip: Clip; blank: Clip['blanks'][number]; update: Update }) {
   const [input, setInput] = useState('');
   const [shown, setShown] = useState(false);
-  const { before, after } = blankParts(clip.lines[blank.line]!.text, blank.from, blank.to);
+  const parts = blankParts(clip.lines[blank.line]!.text, blank.from, blank.to);
+  // The rest of the utterance the piece belongs to, so the blank reads as one sentence.
+  const u = utterances(clip.lines).find((x) => blank.line >= x.from && blank.line <= x.to)!;
+  const text = (a: number, b: number) => clip.lines.slice(a, b).map((l) => l.text).join(' ');
+  const before = [text(u.from, blank.line), parts.before].filter(Boolean).join(' ');
+  const after = [parts.after, text(blank.line + 1, u.to + 1)].filter(Boolean).join(' ');
   return (
     <form
       data-testid="clip-blank"

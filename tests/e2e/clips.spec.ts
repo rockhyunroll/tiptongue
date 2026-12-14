@@ -26,13 +26,14 @@ test('link → preparing → transcript → pick words → blank → check; kept
   await expect(page.locator('iframe[title="YouTube video player"]')).toHaveAttribute('src', /youtube\.com\/embed\/mg_qLZcGPFk/);
 
   job = { status: 'done', elapsedSec: 50, result: { title: '이의 있음!', engine: 'faster-whisper medium', segments: [{ start: 22.96, end: 24.52, text: '저는 승소율이 매우 높죠' }] } };
-  await expect(page.getByTestId('auto-notice')).toContainText('Made automatically by speech recognition');
+  await expect(page.getByTestId('current-utterance')).toContainText('저는 승소율이 매우 높죠');
+  await expect(page.getByTestId('position')).toHaveText('1 / 1');
 
-  await page.getByRole('button', { name: /저는 승소율이 매우 높죠/ }).click();
-  await page.getByRole('group', { name: 'Words in this line' }).getByRole('button', { name: '높죠' }).click();
+  await page.getByText('Make a blank from this sentence').click();
+  await page.getByRole('group', { name: 'Words in this sentence' }).getByRole('button', { name: '높죠' }).click();
   await page.getByRole('button', { name: 'Make blank' }).click();
 
-  const card = page.getByTestId('clip-blank');
+  const card = page.getByTestId('clip-blank').filter({ visible: true });
   await card.getByLabel('Answer').fill('높아요');
   await card.getByRole('button', { name: 'Check' }).click();
   await expect(card.getByRole('status')).toContainText('Not quite');
@@ -41,8 +42,8 @@ test('link → preparing → transcript → pick words → blank → check; kept
   await expect(card.getByRole('status')).toHaveText('Correct!');
 
   await page.reload();
-  await expect(page.getByRole('button', { name: /저는 승소율이 매우 높죠/ })).toBeVisible();
-  await expect(page.getByTestId('clip-blank').getByRole('status')).toHaveText('Correct!');
+  await expect(page.getByTestId('current-utterance')).toContainText('저는 승소율이 매우 높죠');
+  await expect(page.getByTestId('clip-blank').filter({ visible: true }).getByRole('status')).toHaveText('Correct!');
   await page.getByRole('link', { name: '‹ Shorts' }).click();
   await expect(page.getByRole('link', { name: /이의 있음! Ready · 1 blanks/ })).toBeVisible();
 
@@ -71,7 +72,9 @@ test('server down, unavailable video and no speech are told apart', async ({ pag
   }
 });
 
-test('pieces that continue each other are grouped; each piece keeps its time, fixes and blanks', async ({ page }) => {
+const player = (page: Page) => page.locator('iframe[title="YouTube video player"]');
+
+test('one utterance at a time under the player; prev/next move the player; transcript and fixes behind a disclosure', async ({ page }) => {
   const segments = [
     { start: 13.6, end: 15.88, text: '그래야 마음이' },
     { start: 15.88, end: 17.84, text: '편하게 들어가거든요' },
@@ -82,25 +85,105 @@ test('pieces that continue each other are grouped; each piece keeps its time, fi
   await page.getByLabel('YouTube Shorts link').fill(LINK);
   await page.getByRole('button', { name: 'Make study material' }).click();
 
+  // Two pieces read as one sentence; review details are not on the study view.
+  const current = page.getByTestId('current-utterance');
+  await expect(current).toContainText('그래야 마음이 편하게 들어가거든요');
+  await expect(current).not.toContainText('pieces joined');
+  await expect(page.getByTestId('position')).toHaveText('1 / 2');
+  await expect(page.getByTestId('transcript-editor')).not.toHaveAttribute('open');
+
+  await page.getByRole('button', { name: 'Next ›' }).click();
+  await expect(page.getByTestId('position')).toHaveText('2 / 2');
+  await expect(current).toContainText('네 맞아요'); // a likely reply is not joined
+  await expect(player(page)).toHaveAttribute('src', /start=17&end=19(?!.*autoplay)/);
+  await expect(page.getByRole('button', { name: 'Next ›' })).toBeDisabled();
+  await page.getByRole('button', { name: '‹ Prev' }).click();
+  await expect(player(page)).toHaveAttribute('src', /start=13&end=18$/);
+  await page.getByRole('button', { name: '▶ Play' }).click();
+  await expect(player(page)).toHaveAttribute('src', /start=13&end=18&autoplay=1/);
+
+  // A blank in the first piece reads inside the whole sentence.
+  await page.getByText('Make a blank from this sentence').click();
+  await page.getByRole('group', { name: 'Words in this sentence' }).getByRole('button', { name: '마음이' }).click();
+  await page.getByRole('button', { name: 'Make blank' }).click();
+  const blank = page.getByTestId('clip-blank').filter({ visible: true });
+  await expect(blank).toHaveCount(1);
+  await expect(blank.locator('p').first()).toHaveText(/^그래야\s+Answer\s+편하게 들어가거든요$/);
+
+  // The pieces, their times and fixes are in the disclosure.
+  await page.getByText('Transcript & fixes').click();
   const groups = page.getByTestId('utterance');
   await expect(groups).toHaveCount(2);
   await expect(groups.first()).toContainText('2 pieces joined · 13.6–17.8s');
   await expect(groups.first().getByRole('button', { name: /^14s그래야 마음이$/ })).toBeVisible();
-  await expect(groups.first().getByRole('button', { name: /^16s편하게 들어가거든요$/ })).toBeVisible();
-  await expect(groups.nth(1)).toContainText('네 맞아요'); // a likely reply is not joined
-
-  // A blank in the first piece, then a fix in the second: the blank stays, the grouping follows the fix.
-  await page.getByRole('button', { name: /그래야 마음이/ }).click();
-  await page.getByRole('group', { name: 'Words in this line' }).getByRole('button', { name: '마음이' }).click();
-  await page.getByRole('button', { name: 'Make blank' }).click();
-  await page.getByRole('button', { name: /편하게 들어가거든요/ }).click();
+  await groups.first().getByRole('button', { name: /^16s편하게 들어가거든요$/ }).click();
   await page.getByRole('button', { name: 'Fix text' }).click();
   await page.getByRole('textbox', { name: /Fix this line/ }).fill('편하게 들어가거든요.');
   await page.getByRole('button', { name: 'Save line' }).click();
   await expect(page.getByRole('button', { name: /편하게 들어가거든요\.\s*\(edited\)/ })).toBeVisible();
-  await expect(page.getByTestId('clip-blank')).toHaveCount(1);
+  await expect(current).toContainText('그래야 마음이 편하게 들어가거든요.');
+  await expect(page.getByTestId('clip-blank').filter({ visible: true }).first()).toContainText('그래야');
 
+  // The position survives a reload.
+  await page.getByRole('button', { name: 'Next ›' }).click();
   await page.reload();
-  await expect(page.getByTestId('utterance')).toHaveCount(2);
-  await expect(page.getByTestId('clip-blank')).toContainText('그래야');
+  await expect(page.getByTestId('position')).toHaveText('2 / 2');
+});
+
+test('a Short saved by the earlier version opens in the new view', async ({ page }) => {
+  await page.route('https://www.youtube.com/**', (r) => r.fulfill({ body: '<html></html>', contentType: 'text/html' }));
+  await page.goto('/clips');
+  // Stored exactly as D-049 saved it.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('korvoca');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction('clips', 'readwrite');
+          tx.objectStore('clips').put({
+            clipId: 'old', videoId: 'mg_qLZcGPFk', createdAt: 1, status: 'ready', jobId: 'j', stage: null, error: null,
+            title: '이의 있음!', engine: 'faster-whisper medium', elapsedSec: 51.8,
+            lines: [{ start: 22.96, end: 24.52, text: '저는 승소율이 매우 높죠', auto: '저는 승소율이 매우 높죠' }],
+            blanks: [{ blankId: 'b', line: 0, from: 3, to: 3, answer: '높죠', tried: '높죠', correct: true }],
+          });
+          tx.oncomplete = () => (open.result.close(), resolve());
+        };
+      }),
+  );
+  await page.goto('/clips/old');
+  await expect(page.getByTestId('current-utterance')).toContainText('저는 승소율이 매우 높죠');
+  await expect(page.getByTestId('clip-blank').filter({ visible: true }).getByRole('status')).toHaveText('Correct!');
+});
+
+test('the Shorts study view fits 320–430 px phones without sideways scrolling', async ({ page }, info) => {
+  await page.route('https://www.youtube.com/**', (r) => r.fulfill({ body: '<html></html>', contentType: 'text/html' }));
+  await page.goto('/clips');
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const open = indexedDB.open('korvoca');
+        open.onsuccess = () => {
+          const tx = open.result.transaction('clips', 'readwrite');
+          const lines = ['너무 당당하면은', '실례가 안 된다면 좀 승소율에 대해서 좀 여쭤봐도 될까요?', '저는 승소율이 매우 높죠'].map((text, i) => ({ start: i * 2.13, end: i * 2.13 + 2.13, text, auto: text }));
+          tx.objectStore('clips').put({ clipId: 'wide', videoId: 'mg_qLZcGPFk', createdAt: 2, status: 'ready', jobId: 'j', stage: null, error: null, title: '아주 긴 제목이 들어가는 쇼츠 영상 제목 테스트입니다 정말 길어요', engine: 'e', elapsedSec: 1, lines, blanks: [{ blankId: 'b', line: 1, from: 4, to: 4, answer: '대해서', tried: null, correct: null }] });
+          tx.oncomplete = () => (open.result.close(), resolve());
+        };
+      }),
+  );
+  for (const width of [320, 375, 430]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/clips/wide');
+    await expect(page.getByTestId('current-utterance')).toContainText('여쭤봐도 될까요?');
+    await page.getByText('Make a blank from this sentence').click();
+    const { scroll, client, player } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+      player: document.querySelector('iframe')!.getBoundingClientRect().width,
+    }));
+    expect(scroll).toBeLessThanOrEqual(client);
+    expect(player).toBeGreaterThanOrEqual(200); // YouTube's minimum player size
+    for (const name of ['‹ Prev', '▶ Play', 'Next ›']) expect((await page.getByRole('button', { name }).boundingBox())!.height).toBeLessThan(50); // one line
+    await page.screenshot({ path: info.outputPath(`shorts-${width}.png`), fullPage: true });
+  }
 });

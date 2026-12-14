@@ -9,6 +9,10 @@
 5. 빈칸 카드에 답을 입력 → Check → Correct / Not quite. "Show answer"로 정답 보기
 6. 같은 줄에서 "Fix text"로 대본을 고칠 수 있다(그 줄의 빈칸은 지워짐, 원래 인식 결과는 따로 보관). "Play line"은 그 줄 시각부터 재생
 
+## 화면 (D-051)
+
+플레이어 → 현재 발화 1개(n / 전체, Prev / Play / Next) → 이 발화의 빈칸 카드 → "Make a blank from this sentence" → "Transcript & fixes"(원본 조각, 묶음 정보, Fix text, 전체 빈칸). 발화 재생은 임베드 start·end(정수 초)로 iframe을 다시 불러오는 방식이다. 테스트 브라우저(Chromium)에서는 iframe 주소에 start·end·autoplay가 붙는 것까지만 확인했고 영상 화면이 검게 나와 실제 구간 재생과 멈춤은 확인하지 못했다. 실제 기기 확인 없음.
+
 ## 실제 구현 / 미구현
 
 | 구분 | 내용 |

@@ -702,3 +702,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 영향을 받는 문서 및 코드: utterances.ts, Clips.tsx(Transcript), tests/unit/utterances.test.ts, tests/e2e/clips.spec.ts, docs/16
 확인자: 사용자
 
+날짜: 2026-12-14
+결정 ID: D-051
+상태: 1차 구현
+결정 내용: 쇼츠 학습 기본 화면을 바꾼다 (사용자 요청, 영상 학습 앱의 화면 구성·흐름만 참고, 이미지·아이콘·브랜드는 쓰지 않음). 1) 위: 공식 임베드 플레이어(가리는 요소 없음, 폭 200px 이상). 2) 아래: 현재 발화 하나를 크게, "n / 전체", 시작–끝 초, ‹ Prev / ▶ Play / Next ›. 발화는 D-050 묶음 기준이고 묶인 조각은 공백으로 이어 한 문장처럼 보인다. "자동 대본, 틀릴 수 있음, 번역 없음" 문구를 둔다. 3) 현재 위치는 주소의 ?u= 로 새로고침 후에도 유지. 4) 그 발화에 속한 수동 빈칸 카드를 바로 아래에 보이고(빈칸 앞뒤로 같은 발화의 다른 조각까지 이어 보임), "Make a blank from this sentence"에서 만든다. 빈칸은 원본 조각 하나 안에서만(저장 구조가 조각 단위). 5) 전체 원본 조각, 묶음 정보(N pieces joined), Fix text, 전체 빈칸은 "Transcript & fixes" 접기 안. 6) 재생: 임베드 매개변수 start(내림)·end(올림)로 iframe을 다시 불러온다. 정수 초만 가능해 앞뒤 발화가 최대 약 1초 섞일 수 있다. Prev/Next는 그 위치에 맞춰 두기만 하고, Play는 autoplay=1을 붙인다. IFrame Player API는 쓰지 않아 재생 위치를 따라 현재 발화가 바뀌지 않고, 자동 일시정지·재개도 없다.
+영향을 받는 문서 및 코드: Clips.tsx, tests/e2e/clips.spec.ts, docs/16
+확인자: 사용자
+
