@@ -190,6 +190,10 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 14'%3E%3Cg fill='%23111'%3E%3Crect x='0' y='9' width='3' height='4' rx='.8'/%3E%3Crect x='4.6' y='6.8' width='3' height='6.2' rx='.8'/%3E%3Crect x='9.2' y='4.4' width='3' height='8.6' rx='.8'/%3E%3Crect x='13.8' y='2' width='3' height='11' rx='.8'/%3E%3Cpath stroke='%23111' stroke-width='.6' stroke-linejoin='round' d='M30 13 27.88 10.88A3 3 0 0 1 32.12 10.88ZM25.12 8.12A6.9 6.9 0 0 1 34.88 8.12L33.04 9.96A4.3 4.3 0 0 0 26.96 9.96ZM22.36 5.36A10.8 10.8 0 0 1 37.64 5.36L35.8 7.2A8.2 8.2 0 0 0 24.2 7.2Z'/%3E%3Crect x='45' y='3' width='19.5' height='8' rx='1.8'/%3E%3Crect x='67.6' y='5.3' width='1.6' height='3.6' rx='.8' fill-opacity='.4'/%3E%3C/g%3E%3Crect x='43.5' y='1.5' width='22.5' height='11' rx='3.3' fill='none' stroke='%23111' stroke-opacity='.4'/%3E%3C/svg%3E")
         no-repeat right 1.8rem top 1.38rem / 4.4rem auto;
   }
+  /* Keeps the tabs clear of the frame's rounded corners, like a phone's home-indicator area. */
+  nav[aria-label='Main'] {
+    padding: 0.25rem 1.25rem 1.25rem;
+  }
   #root > .min-h-dvh,
   #root > .study-bg {
     min-height: 100%;

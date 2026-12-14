@@ -751,3 +751,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: '영상으로 배우기' 시연은 미리 지정한 영상과 미리 만든 학습 세트로 한다. 1) 세트는 앱 코드에 포함(src/data/videoLessons.ts)해 정적 데모에서 서버·AI 없이 열린다. 2) YouTube 링크는 URL 파싱과 정확한 호스트 비교로 영상 ID를 얻는다(shorts/watch/youtu.be/embed/live). 준비 안 된 영상은 지원하지 않는다고 안내. 3) 듣기는 원본 영상 구간(D-054 구간 재생 재사용), TTS 아님. 4) 진행은 저장하지 않아 기존 기록을 덮어쓰지 않는다. 5) 첫 영상은 사용자 지정 mg_qLZcGPFk(KrTt0B_3xrk에서 변경). 문장 3개는 자동 자막·Whisper·영상 속 크리에이터 자막과 대조했고 귀로 듣지 않아 모두 검수 필요로 표시. 6) 영상 속 자막 때문에 정답이 화면에 보이는 한계가 있다. 7) 제3자 영상, 이용 허락 미확인.
 영향을 받는 문서 및 코드: src/data/videoLessons.ts, src/features/clips/Lessons.tsx, youtube.ts(useRangePlayer·embedUrl 이동, onError), Clips.tsx, App.tsx, src/domain/clips/clips.ts(youtubeId), tests/unit/lessons.test.ts, tests/e2e/lessons.spec.ts, docs/16
 확인자: 사용자 확인 필요 (음성 검수, 권리, 공개 여부)
+
+날짜: 2026-12-14
+결정 ID: D-057
+상태: 구현 (사용자 요청)
+결정 내용: 하단 탭에서 League를 빼고 그 자리에 Videos(/clips) 탭을 넣는다. 홈 화면의 "Learn from a YouTube Short" 버튼은 없앤다. 리그 화면과 데이터는 지우지 않고 /league 주소로 남긴다(탭에서만 빠짐). PC 프레임에서는 하단 탭 아래·양옆에 여백을 둬 둥근 모서리에 홈 탭 배경이 잘리지 않게 한다(폰 화면은 그대로).
+영향을 받는 문서 및 코드: src/App.tsx, src/features/home/Home.tsx, src/index.css, tests/e2e/smoke.spec.ts, growth.spec.ts, clips.spec.ts
+확인자: 사용자

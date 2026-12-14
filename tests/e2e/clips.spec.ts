@@ -14,7 +14,7 @@ test('link → preparing → transcript → pick words → blank → check; kept
   let job: object = { status: 'processing', stage: 'transcribing' };
   await stub(page, () => job);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Learn from a YouTube Short' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Videos' }).click();
 
   await page.getByLabel('YouTube Shorts link').fill('https://www.youtube.com/watch?v=x');
   await page.getByRole('button', { name: 'Make study material' }).click();

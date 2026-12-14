@@ -16,7 +16,7 @@ import { SavedWords, WordDetail, Words, WordsPreview } from './features/words/Wo
 const tabs = [
   { path: '/', label: 'Home', icon: ['...#...', '..###..', '.#####.', '#######', '.##.##.', '.##.##.', '.##.##.'] },
   { path: '/words', label: 'Words', icon: ['.......', '###.###', '#..#..#', '#..#..#', '#..#..#', '###.###', '...#...'] },
-  { path: '/league', label: 'League', icon: ['#######', '#.###.#', '#.###.#', '.#####.', '...#...', '...#...', '.#####.'] },
+  { path: '/clips', label: 'Videos', icon: ['.......', '#######', '##.####', '##..###', '##.####', '#######', '.......'] },
   { path: '/report', label: 'Report', icon: ['.....##', '.....##', '...#.##', '...#.##', '##.#.##', '##.#.##', '##.#.##'] },
   { path: '/profile', label: 'Profile', icon: ['..###..', '..###..', '..###..', '.......', '.#####.', '#######', '#######'] },
 ];
@@ -32,8 +32,8 @@ function Placeholder({ title }: { title: string }) {
 
 const screens: Record<string, ReactNode> = {
   '/': <Home />,
+  '/clips': <ClipList />,
   '/words': <Words />,
-  '/league': <League />,
   '/report': <Report />,
   '/profile': <Settings />,
 };
@@ -59,7 +59,7 @@ export function App() {
           {tabs.map((t) => (
             <Route key={t.path} path={t.path} element={screens[t.path] ?? <Placeholder title={t.label} />} />
           ))}
-          <Route path="/clips" element={<ClipList />} />
+          <Route path="/league" element={<League />} />
           <Route path="/clips/:clipId" element={<ClipPage />} />
           <Route path="/lessons/:videoId" element={<LessonPage />} />
           <Route path="/words/saved" element={<SavedWords />} />
