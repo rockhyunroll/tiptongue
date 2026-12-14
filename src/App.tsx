@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { ClipList, ClipPage } from './features/clips/Clips';
+import { LessonPage } from './features/clips/Lessons';
 import { Home } from './features/home/Home';
 import { League } from './features/league/League';
 import { Report } from './features/report/Report';
@@ -60,6 +61,7 @@ export function App() {
           ))}
           <Route path="/clips" element={<ClipList />} />
           <Route path="/clips/:clipId" element={<ClipPage />} />
+          <Route path="/lessons/:videoId" element={<LessonPage />} />
           <Route path="/words/saved" element={<SavedWords />} />
           <Route path="/words/mistakes" element={<WordsPreview kind="mistakes" />} />
           <Route path="/words/topics" element={<WordsPreview kind="topics" />} />

@@ -6,7 +6,8 @@ import { eojeols, maskedTokens, shortsId, type Token } from '../../domain/clips/
 import { hideAnswers, MAX_QUESTIONS, questionProblems, replaceable, type ShortQuestion } from '../../domain/clips/questions';
 import { utterances } from '../../domain/clips/utterances';
 import { clips } from '../app-study';
-import { BUFFERING, loadYouTubeApi, PLAYING, type YTPlayer } from './youtube';
+import { LessonOpener } from './Lessons';
+import { embedUrl, useRangePlayer, type Seek } from './youtube';
 
 // Learning from a YouTube Short (D-049): link → processing → video and transcript → pick words → blanks.
 
@@ -58,6 +59,8 @@ export function ClipList() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-extrabold">Learn from a Short</h1>
+      <LessonOpener />
+      <h2 className="section-title">Make your own (local transcript server)</h2>
       <form onSubmit={submit} className="card space-y-2">
         <label htmlFor="short-url" className="block font-bold">
           YouTube Shorts link
@@ -194,85 +197,7 @@ export function ClipPage() {
  * Attaches the YouTube player API to the embed (re-attached whenever the embed reloads) and plays a range,
  * pausing at its fractional end with a local timer. `play` returns false if the API is not ready, so the caller falls back.
  */
-function useRangePlayer(embed: number) {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const api = useRef<YTPlayer | null>(null);
-  const range = useRef<{ end: number; since: number } | null>(null);
-  const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    let gone = false;
-    const stopAtEnd = () => {
-      clearTimeout(timer.current);
-      const p = api.current;
-      const r = range.current;
-      if (!p || !r) return;
-      const left = r.end - p.getCurrentTime();
-      if (left <= 0.03) {
-        range.current = null;
-        p.pauseVideo();
-      } else timer.current = window.setTimeout(stopAtEnd, Math.min(left * 1000, 250) / (p.getPlaybackRate() || 1)); // re-check at least every 250 ms
-    };
-    loadYouTubeApi().then(
-      (YT) => {
-        if (gone || !frame.current) return;
-        const p = new YT.Player(frame.current, {
-          events: {
-            onReady: () => void (api.current = p),
-            onStateChange: ({ data }) => {
-              if (data === PLAYING) return stopAtEnd();
-              clearTimeout(timer.current);
-              // The learner paused, ended or took over: stop managing the range (but not right after we started it).
-              if (data !== BUFFERING && range.current && Date.now() - range.current.since > 1000) range.current = null;
-            },
-          },
-        });
-      },
-      () => undefined, // no API: Play falls back to reloading the embed
-    );
-    return () => {
-      gone = true;
-      clearTimeout(timer.current);
-      api.current = null;
-      range.current = null;
-    };
-  }, [embed]);
-
-  return {
-    frame,
-    play(start: number, end: number) {
-      const p = api.current;
-      if (!p) return false;
-      range.current = { end, since: Date.now() };
-      p.seekTo(start, true);
-      p.playVideo();
-      return true;
-    },
-  };
-}
-
-/** A request to show the player at a time range. A new `n` reloads the embed. */
-interface Seek {
-  start: number;
-  end: number;
-  play: boolean;
-  n: number;
-}
-
-// Cueing sets only the start (rounded down). The fallback Play, used when the player API is unavailable, adds
-// `end` rounded up, so up to ~1 s of the next speech can be heard there. Play normally uses useRangePlayer.
-function embedUrl(videoId: string, seek: Seek | null) {
-  const q = new URLSearchParams({ playsinline: '1', enablejsapi: '1', origin: window.location.origin });
-  if (seek) {
-    q.set('start', String(Math.floor(seek.start)));
-    // Only the fallback Play sets `end`: on a cued embed it would also cut later API ranges at that whole second.
-    if (seek.play) {
-      q.set('end', String(Math.max(Math.ceil(seek.end), Math.floor(seek.start) + 1)));
-      q.set('autoplay', '1');
-    }
-  }
-  return `https://www.youtube.com/embed/${videoId}?${q}`;
-}
 
 type OnSeek = (start: number, end: number, play: boolean) => void;
 

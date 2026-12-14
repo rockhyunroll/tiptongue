@@ -744,3 +744,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: YouTube 자동 자막을 Whisper 대본과 앱에서 비교하는 로컬 실험 경로 추가. 1) 서버 POST /jobs에 source='youtube-auto'를 주면 yt-dlp로 한국어 원어 자동 자막(ko-orig, json3)만 읽는다(음성 다운로드·Whisper 없음, 로그인·쿠키·프록시 없음). 2) 앱은 같은 영상을 별도 쇼츠 기록으로 저장하고 출처를 표시한다. 자막 원본 이벤트를 그대로 저장하고 대본 조각은 따로 만든다(">>"와 문장부호에서 나눔, 끝 시각은 다음 단어 시작 또는 마지막 단어 + 1.5초로 추정, 추정 방식 기록). 3) ">>" 뒤 조각은 앞 조각과 묶지 않는다(utterances의 reply 경계). Whisper 묶기 규칙은 그대로. 4) 오류를 no_captions(없다고 확인)와 captions_failed(유무 모름)로 구분. 5) 기본 버튼은 계속 Whisper. 6) 비공식 방법이며 공식 API는 자막 편집 권한이 필요하다. 저작권·YouTube 정책 문제는 해결되지 않았다.
 영향을 받는 문서 및 코드: server/transcribe_server.py, server/README.md, src/domain/clips/captions.ts, utterances.ts, src/data/clips.ts, Clips.tsx, tests/unit/captions.test.ts, tests/e2e/clips.spec.ts, server/test_transcribe_server.py, docs/16
 확인자: 사용자 확인 필요 (소리로 비교, 서비스 적용 여부)
+
+날짜: 2026-12-14
+결정 ID: D-056
+상태: 시연 기능 구현 (사용자 요청). 문장·번역·해설 검수와 영상 이용 권리 확인은 미완료
+결정 내용: '영상으로 배우기' 시연은 미리 지정한 영상과 미리 만든 학습 세트로 한다. 1) 세트는 앱 코드에 포함(src/data/videoLessons.ts)해 정적 데모에서 서버·AI 없이 열린다. 2) YouTube 링크는 URL 파싱과 정확한 호스트 비교로 영상 ID를 얻는다(shorts/watch/youtu.be/embed/live). 준비 안 된 영상은 지원하지 않는다고 안내. 3) 듣기는 원본 영상 구간(D-054 구간 재생 재사용), TTS 아님. 4) 진행은 저장하지 않아 기존 기록을 덮어쓰지 않는다. 5) 첫 영상은 사용자 지정 mg_qLZcGPFk(KrTt0B_3xrk에서 변경). 문장 3개는 자동 자막·Whisper·영상 속 크리에이터 자막과 대조했고 귀로 듣지 않아 모두 검수 필요로 표시. 6) 영상 속 자막 때문에 정답이 화면에 보이는 한계가 있다. 7) 제3자 영상, 이용 허락 미확인.
+영향을 받는 문서 및 코드: src/data/videoLessons.ts, src/features/clips/Lessons.tsx, youtube.ts(useRangePlayer·embedUrl 이동, onError), Clips.tsx, App.tsx, src/domain/clips/clips.ts(youtubeId), tests/unit/lessons.test.ts, tests/e2e/lessons.spec.ts, docs/16
+확인자: 사용자 확인 필요 (음성 검수, 권리, 공개 여부)

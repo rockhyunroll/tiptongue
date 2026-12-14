@@ -9,6 +9,32 @@ export function shortsId(url: string): string | null {
   return SHORTS_URL.exec(url.trim())?.[1] ?? null;
 }
 
+const YOUTUBE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com']);
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/**
+ * The video id of a YouTube link in any common form (shorts/, watch?v=, youtu.be/, embed/, live/), or null.
+ * Parsed with URL and exact host names, so a link that only contains an id somewhere does not match.
+ */
+export function youtubeId(input: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(input.trim());
+  } catch {
+    return null;
+  }
+  if (!['https:', 'http:'].includes(u.protocol) || u.port || u.username || u.password) return null;
+  const host = u.hostname.toLowerCase();
+  const [, first = '', second = '', ...more] = u.pathname.split('/');
+  let id: string | null = null;
+  if (host === 'youtu.be') id = more.length || second ? null : first;
+  else if (YOUTUBE_HOSTS.has(host)) {
+    if (u.pathname === '/watch') id = u.searchParams.get('v');
+    else if (['shorts', 'embed', 'live'].includes(first) && (more.length === 0 || (more.length === 1 && more[0] === ''))) id = second;
+  }
+  return id && VIDEO_ID.test(id) ? id : null;
+}
+
 /** Eojeol (space-separated words) of a transcript line, the units a learner can pick. */
 export const eojeols = (text: string) => text.split(/\s+/).filter(Boolean);
 
