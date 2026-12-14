@@ -28,7 +28,7 @@ export interface VideoLesson {
   title: string;
   channel: string;
   preparedOn: string;
-  /** What was checked, in plain words; shown to the learner. */
+  /** What was checked, in plain words. Kept as a record; not shown on screen (removed at the user's request). */
   reviewNote: string;
   /** Whether the video owner allowed this use. */
   rights: 'not confirmed';

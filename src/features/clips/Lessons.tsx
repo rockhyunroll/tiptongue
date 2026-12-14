@@ -136,16 +136,6 @@ export function LessonPage() {
           .
         </p>
       )}
-      <p className="text-xs text-slate-500">
-        Needs internet. If the video does not load,{' '}
-        <a className="underline" href={lessonUrl(lesson.videoId)} target="_blank" rel="noreferrer">
-          open it on YouTube
-        </a>
-        .
-      </p>
-      <p data-testid="lesson-review" className="rounded bg-amber-100 px-2 py-1 text-xs text-amber-900">
-        {lesson.reviewNote}
-      </p>
       {q ? (
         <LessonCard key={q.id} q={q} position={`${index + 1} / ${lesson.questions.length}`} onPlay={play} onNext={() => setIndex(index + 1)} />
       ) : (

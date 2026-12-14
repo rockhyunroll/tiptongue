@@ -36,7 +36,6 @@ test('a first-time visitor opens the prepared lesson from a watch link with no s
   await page.getByRole('button', { name: 'Open lesson' }).click();
   await expect(page).toHaveURL(/\/lessons\/mg_qLZcGPFk$/);
   await expect(page.getByText('made in advance, not analysed live')).toBeVisible();
-  await expect(page.getByTestId('lesson-review')).toContainText('Needs review');
   await expect(page.getByTestId('position')).toHaveText('1 / 3');
 
   // The answer is nowhere on screen except among the choices.
