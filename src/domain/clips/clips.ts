@@ -24,3 +24,27 @@ export function blankParts(text: string, from: number, to: number) {
  * Other conjugations, synonyms and spelling variants are NOT accepted: the transcript is the only key.
  */
 export const checkClipAnswer = (input: string, answer: string) => normalize(input) !== '' && normalize(input) === normalize(answer);
+
+export type Token = { word: string } | { blank: string };
+
+/**
+ * The words of a run of transcript lines with blanked words hidden: each hidden blank becomes one
+ * { blank } token, so no unanswered answer is ever on screen. `hide` decides which blanks to hide.
+ */
+export function maskedTokens(
+  lines: readonly string[],
+  firstLine: number,
+  blanks: readonly { blankId: string; line: number; from: number; to: number }[],
+  hide: (blankId: string) => boolean,
+): Token[] {
+  const out: Token[] = [];
+  lines.forEach((text, k) =>
+    eojeols(text).forEach((word, i) => {
+      const b = blanks.find((x) => x.line === firstLine + k && i >= x.from && i <= x.to && hide(x.blankId));
+      if (!b) return out.push({ word });
+      const last = out.at(-1);
+      if (!(last && 'blank' in last && last.blank === b.blankId)) out.push({ blank: b.blankId });
+    }),
+  );
+  return out;
+}

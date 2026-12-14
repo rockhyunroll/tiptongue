@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button } from '../../components/ui';
 import type { Clip, ClipErrorKind } from '../../data/clips';
-import { blankParts, eojeols, shortsId } from '../../domain/clips/clips';
+import { eojeols, maskedTokens, shortsId, type Token } from '../../domain/clips/clips';
 import { utterances } from '../../domain/clips/utterances';
 import { clips } from '../app-study';
 
@@ -101,6 +101,7 @@ export function ClipPage() {
   const [clip, setClip] = useState<Clip | null | undefined>(undefined);
   const [offline, setOffline] = useState(false);
   const [seek, setSeek] = useState<Seek | null>(null);
+  const [params] = useSearchParams();
   const navigate = useNavigate();
 
   const load = useCallback(() => clips.get(clipId).then((c) => setClip(c ?? null)), [clipId]);
@@ -140,7 +141,7 @@ export function ClipPage() {
       <iframe
         key={seek?.n ?? 0}
         title="YouTube video player"
-        src={embedUrl(clip.videoId, seek)}
+        src={embedUrl(clip.videoId, seek ?? cueFor(clip, params.get('u')))}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
@@ -188,12 +189,38 @@ function embedUrl(videoId: string, seek: Seek | null) {
 
 type OnSeek = (start: number, end: number, play: boolean) => void;
 
+/** 0-based utterance index from ?u= (1-based); anything invalid or out of range falls back safely. */
+function positionOf(raw: string | null, count: number) {
+  const n = Math.trunc(Number(raw));
+  return Number.isFinite(n) ? Math.min(Math.max(n, 1), Math.max(count, 1)) - 1 : 0;
+}
+
+/** Where the player should sit when the page opens: the current utterance, cued but not playing. */
+function cueFor(clip: Clip, raw: string | null): Seek | null {
+  if (clip.status !== 'ready') return null;
+  const groups = utterances(clip.lines);
+  const u = groups[positionOf(raw, groups.length)];
+  return u ? { start: u.start, end: u.end, play: false, n: 0 } : null;
+}
+
+/** Words with hidden blanks shown as an empty line; `input` renders a blank that is being answered. */
+function Masked({ tokens, input }: { tokens: Token[]; input?: { id: string; el: ReactNode } }) {
+  return tokens.map((t, i) => (
+    <Fragment key={i}>
+      {i > 0 && ' '}
+      {'word' in t ? t.word : t.blank === input?.id ? input.el : <span data-testid="hidden-blank" aria-label="blank" className="inline-block w-12 border-b-2 border-slate-400 align-baseline">&nbsp;</span>}
+    </Fragment>
+  ));
+}
+
 /** Default view: one utterance at a time under the player (D-051). The full transcript is behind a disclosure. */
 function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: Update }) {
   const groups = utterances(clip.lines);
   const [params, setParams] = useSearchParams();
-  const at = Math.min(Math.max(Number(params.get('u')) || 1, 1), groups.length) - 1;
-  const u = groups[at]!;
+  const at = positionOf(params.get('u'), groups.length);
+  const u = groups[at];
+  const picker = useRef<HTMLDetailsElement>(null);
+  if (!u) return <p className="card">This transcript has no lines.</p>;
   const go = (i: number) => {
     setParams({ u: String(i + 1) }, { replace: true });
     onSeek(groups[i]!.start, groups[i]!.end, false);
@@ -210,8 +237,9 @@ function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: U
             {u.start.toFixed(1)}–{u.end.toFixed(1)}s
           </span>
         </p>
-        <p lang="ko" className="font-serif text-2xl leading-relaxed break-words">
-          {u.text}
+        {/* An unanswered blank's words are hidden here too; answered (correct) ones are shown. */}
+        <p lang="ko" data-testid="utterance-text" className="font-serif text-2xl leading-relaxed break-words">
+          <Masked tokens={maskedTokens(clip.lines.slice(u.from, u.to + 1).map((l) => l.text), u.from, clip.blanks, (id) => !clip.blanks.find((b) => b.blankId === id)?.correct)} />
         </p>
         <p className="text-xs text-slate-500">Automatic transcript: it can be wrong. No translation yet.</p>
         <div className="grid grid-cols-[1fr_auto_1fr] gap-1.5 whitespace-nowrap [&>button]:px-2.5">
@@ -229,9 +257,9 @@ function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: U
       {blanks.map((b) => (
         <BlankCard key={b.blankId} clip={clip} blank={b} update={update} />
       ))}
-      <details className="card">
+      <details className="card" ref={picker}>
         <summary className="min-h-11 cursor-pointer content-center font-bold">Make a blank from this sentence</summary>
-        <Picker key={`${u.from}-${u.to}-${clip.lines.slice(u.from, u.to + 1).map((l) => l.text).join('|')}`} clip={clip} from={u.from} to={u.to} update={update} />
+        <Picker onMade={() => picker.current?.removeAttribute('open')} key={`${u.from}-${u.to}-${clip.lines.slice(u.from, u.to + 1).map((l) => l.text).join('|')}`} clip={clip} from={u.from} to={u.to} update={update} />
       </details>
       <details data-testid="transcript-editor" className="card">
         <summary className="min-h-11 cursor-pointer content-center font-bold">Transcript & fixes</summary>
@@ -242,7 +270,7 @@ function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: U
 }
 
 /** Words of the current utterance; a blank stays inside one original piece, because blanks are stored per piece. */
-function Picker({ clip, from, to, update }: { clip: Clip; from: number; to: number; update: Update }) {
+function Picker({ clip, from, to, update, onMade }: { clip: Clip; from: number; to: number; update: Update; onMade: () => void }) {
   const [pick, setPick] = useState<{ line: number; a: number; b: number } | null>(null);
   const tap = (line: number, i: number) =>
     setPick(pick && pick.line === line && pick.a === pick.b ? { line, a: Math.min(pick.a, i), b: Math.max(pick.a, i) } : { line, a: i, b: i });
@@ -252,6 +280,12 @@ function Picker({ clip, from, to, update }: { clip: Clip; from: number; to: numb
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Words in this sentence">
         {clip.lines.slice(from, to + 1).flatMap((l, k) =>
           eojeols(l.text).map((w, i) => {
+            if (clip.blanks.some((b) => b.line === from + k && i >= b.from && i <= b.to && !b.correct))
+              return (
+                <span key={`${k}-${i}`} aria-label="blank" className="min-h-11 content-center rounded-xl bg-slate-50 px-3 text-slate-400">
+                  ____
+                </span>
+              );
             const on = !!pick && pick.line === from + k && i >= pick.a && i <= pick.b;
             return (
               <button
@@ -267,7 +301,7 @@ function Picker({ clip, from, to, update }: { clip: Clip; from: number; to: numb
           }),
         )}
       </div>
-      <Button primary disabled={!pick} onClick={() => pick && void update(clips.addBlank(clip.clipId, pick.line, pick.a, pick.b)).then(() => setPick(null))}>
+      <Button primary disabled={!pick} onClick={() => pick && void update(clips.addBlank(clip.clipId, pick.line, pick.a, pick.b)).then(() => (setPick(null), onMade()))}>
         Make blank
       </Button>
     </div>
@@ -396,12 +430,13 @@ function Quiz({ clip, update }: { clip: Clip; update: Update }) {
 function BlankCard({ clip, blank, update }: { clip: Clip; blank: Clip['blanks'][number]; update: Update }) {
   const [input, setInput] = useState('');
   const [shown, setShown] = useState(false);
-  const parts = blankParts(clip.lines[blank.line]!.text, blank.from, blank.to);
-  // The rest of the utterance the piece belongs to, so the blank reads as one sentence.
   const u = utterances(clip.lines).find((x) => blank.line >= x.from && blank.line <= x.to)!;
-  const text = (a: number, b: number) => clip.lines.slice(a, b).map((l) => l.text).join(' ');
-  const before = [text(u.from, blank.line), parts.before].filter(Boolean).join(' ');
-  const after = [parts.after, text(blank.line + 1, u.to + 1)].filter(Boolean).join(' ');
+  const tokens = maskedTokens(
+    clip.lines.slice(u.from, u.to + 1).map((l) => l.text),
+    u.from,
+    clip.blanks,
+    (id) => id === blank.blankId || !clip.blanks.find((b) => b.blankId === id)?.correct,
+  );
   return (
     <form
       data-testid="clip-blank"
@@ -412,19 +447,25 @@ function BlankCard({ clip, blank, update }: { clip: Clip; blank: Clip['blanks'][
       }}
     >
       <p className="font-serif text-xl leading-loose break-words">
-        {before}{' '}
-        <label className="blank">
-          <span className="sr-only">Answer</span>
-          <input
-            className="w-full min-w-0 bg-transparent text-center outline-none"
-            size={Math.max(2, blank.answer.length)}
-            lang="ko"
-            autoComplete="off"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
-        </label>{' '}
-        {after}
+        <Masked
+          tokens={tokens}
+          input={{
+            id: blank.blankId,
+            el: (
+              <label className="blank">
+                <span className="sr-only">Answer</span>
+                <input
+                  className="w-full min-w-0 bg-transparent text-center outline-none"
+                  size={Math.max(2, blank.answer.length)}
+                  lang="ko"
+                  autoComplete="off"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                />
+              </label>
+            ),
+          }}
+        />
       </p>
       {blank.correct !== null && (
         <p role="status" className={blank.correct ? 'font-bold text-green-800' : 'font-bold text-red-700'}>

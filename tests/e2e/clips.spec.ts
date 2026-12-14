@@ -121,7 +121,7 @@ test('one utterance at a time under the player; prev/next move the player; trans
   await page.getByRole('textbox', { name: /Fix this line/ }).fill('편하게 들어가거든요.');
   await page.getByRole('button', { name: 'Save line' }).click();
   await expect(page.getByRole('button', { name: /편하게 들어가거든요\.\s*\(edited\)/ })).toBeVisible();
-  await expect(current).toContainText('그래야 마음이 편하게 들어가거든요.');
+  await expect(page.getByTestId('utterance-text')).toHaveText(/^그래야\s+편하게 들어가거든요\.$/); // the blank (마음이) stays hidden
   await expect(page.getByTestId('clip-blank').filter({ visible: true }).first()).toContainText('그래야');
 
   // The position survives a reload.
@@ -186,4 +186,93 @@ test('the Shorts study view fits 320–430 px phones without sideways scrolling'
     for (const name of ['‹ Prev', '▶ Play', 'Next ›']) expect((await page.getByRole('button', { name }).boundingBox())!.height).toBeLessThan(50); // one line
     await page.screenshot({ path: info.outputPath(`shorts-${width}.png`), fullPage: true });
   }
+});
+
+const SEGS = [
+  { start: 13.6, end: 15.88, text: '그래야 마음이' },
+  { start: 15.88, end: 17.84, text: '편하게 들어가거든요' },
+  { start: 17.84, end: 19.3, text: '네 맞아요' },
+];
+async function seed(page: Page, blanks: object[] = []) {
+  await page.route('https://www.youtube.com/**', (r) => r.fulfill({ body: '<html></html>', contentType: 'text/html' }));
+  await page.goto('/clips');
+  await page.evaluate(
+    ({ segs, blanks }) =>
+      new Promise<void>((resolve) => {
+        const open = indexedDB.open('korvoca');
+        open.onsuccess = () => {
+          const tx = open.result.transaction('clips', 'readwrite');
+          tx.objectStore('clips').put({ clipId: 's', videoId: 'mg_qLZcGPFk', createdAt: 3, status: 'ready', jobId: 'j', stage: null, error: null, title: 'T', engine: 'e', elapsedSec: 1, lines: segs.map((x) => ({ ...x, auto: x.text })), blanks });
+          tx.oncomplete = () => (open.result.close(), resolve());
+        };
+      }),
+    { segs: SEGS, blanks },
+  );
+}
+
+test('an unanswered blank is never shown above or in another card; only Show answer or a right answer reveals it', async ({ page }) => {
+  await seed(page);
+  await page.goto('/clips/s');
+  const top = page.getByTestId('utterance-text');
+  for (const word of ['마음이', '들어가거든요']) {
+    await page.getByText('Make a blank from this sentence').click();
+    await page.getByRole('group', { name: 'Words in this sentence' }).getByRole('button', { name: word }).click();
+    await page.getByRole('button', { name: 'Make blank' }).click();
+    await expect(page.getByRole('group', { name: 'Words in this sentence' })).toBeHidden(); // the picker closes
+  }
+  await expect(top).toHaveText(/^그래야\s+편하게\s*$/);
+  const cards = page.getByTestId('clip-blank').filter({ visible: true });
+  await expect(cards).toHaveCount(2);
+  for (const i of [0, 1]) await expect(cards.nth(i).locator('p').first()).not.toContainText(/마음이|들어가거든요/);
+
+  // Reopening the picker does not show the hidden words either.
+  await page.getByText('Make a blank from this sentence').click();
+  await expect(page.getByRole('group', { name: 'Words in this sentence' })).not.toContainText(/마음이|들어가거든요/);
+
+  // Show answer reveals in that card only.
+  await cards.nth(0).getByRole('button', { name: 'Show answer' }).click();
+  await expect(cards.nth(0)).toContainText('Answer: 마음이');
+  await expect(top).not.toContainText('마음이');
+
+  // A right answer shows the word above; the other blank stays hidden.
+  await cards.nth(0).getByLabel('Answer').fill('마음이');
+  await cards.nth(0).getByRole('button', { name: 'Check' }).click();
+  await expect(top).toHaveText(/^그래야\s+마음이\s+편하게\s*$/);
+  await expect(cards.nth(1).locator('p').first()).toContainText('마음이');
+  await expect(cards.nth(1).locator('p').first()).not.toContainText('들어가거든요');
+
+  // The transcript & fixes view may show the original.
+  await page.getByText('Transcript & fixes').click();
+  await expect(page.getByTestId('transcript-editor')).toContainText('편하게 들어가거든요');
+});
+
+test('after a reload the player sits at the shown utterance, without playing; bad positions fall back safely', async ({ page }) => {
+  await seed(page);
+  const cases: [string, string, RegExp][] = [
+    ['?u=2', '2 / 2', /start=17&end=20$/],
+    ['?u=1', '1 / 2', /start=13&end=18$/],
+    ['?u=abc', '1 / 2', /start=13&end=18$/],
+    ['?u=0', '1 / 2', /start=13&end=18$/],
+    ['?u=-4', '1 / 2', /start=13&end=18$/],
+    ['?u=99', '2 / 2', /start=17&end=20$/],
+    ['?u=1.9', '1 / 2', /start=13&end=18$/],
+    ['', '1 / 2', /start=13&end=18$/],
+  ];
+  for (const [q, pos, src] of cases) {
+    await page.goto(`/clips/s${q}`);
+    await expect(page.getByTestId('position')).toHaveText(pos);
+    await expect(player(page)).toHaveAttribute('src', src); // no autoplay on load
+  }
+  // The number of utterances changes after a fix: the position stays in range.
+  await page.goto('/clips/s?u=2');
+  await page.getByText('Transcript & fixes').click();
+  await page.getByRole('button', { name: /그래야 마음이/ }).click();
+  await page.getByRole('button', { name: 'Fix text' }).click();
+  await page.getByRole('textbox', { name: /Fix this line/ }).fill('그래야 마음이.');
+  await page.getByRole('button', { name: 'Save line' }).click();
+  await expect(page.getByTestId('position')).toHaveText('2 / 3');
+  await page.reload();
+  await expect(page.getByTestId('position')).toHaveText('2 / 3');
+  await expect(page.getByTestId('utterance-text')).toHaveText('편하게 들어가거든요');
+  await expect(player(page)).toHaveAttribute('src', /start=15&end=18$/);
 });

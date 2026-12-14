@@ -709,3 +709,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 영향을 받는 문서 및 코드: Clips.tsx, tests/e2e/clips.spec.ts, docs/16
 확인자: 사용자
 
+날짜: 2026-12-14
+결정 ID: D-052
+상태: 수정 완료
+결정 내용: D-051 화면의 두 결함 수정 (사용자 지적, 실제 화면에서 재현함). 1) 정답 노출: 빈칸이 있는 발화가 위쪽 현재 발화와 다른 빈칸 카드에 원문 그대로 보였다. 풀지 않은(정답 처리 안 된) 빈칸의 어절은 현재 발화, 다른 빈칸 카드, 빈칸 만들기 어절 목록에서 모두 밑줄로 가린다(maskedTokens). 정답을 맞히면 위 문장에 보인다. Show answer는 그 카드 안에서만 보인다. 빈칸을 만들면 어절 목록을 닫는다. 대본 보기·수정 안에서는 원문을 그대로 보인다. 2) 새로고침 후 위치: 주소의 ?u= 발화로 플레이어를 start·end에 맞춰 두되 autoplay는 붙이지 않는다. 잘못된 값(문자, 0, 음수, 소수, 범위 밖)은 1번 또는 마지막으로, 발화 수가 바뀌어도 범위 안으로 맞춘다.
+영향을 받는 문서 및 코드: clips.ts(maskedTokens), Clips.tsx, tests/unit/clips.test.ts, tests/e2e/clips.spec.ts, docs/16
+확인자: 사용자
+

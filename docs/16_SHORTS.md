@@ -11,7 +11,7 @@
 
 ## 화면 (D-051)
 
-플레이어 → 현재 발화 1개(n / 전체, Prev / Play / Next) → 이 발화의 빈칸 카드 → "Make a blank from this sentence" → "Transcript & fixes"(원본 조각, 묶음 정보, Fix text, 전체 빈칸). 발화 재생은 임베드 start·end(정수 초)로 iframe을 다시 불러오는 방식이다. 테스트 브라우저(Chromium)에서는 iframe 주소에 start·end·autoplay가 붙는 것까지만 확인했고 영상 화면이 검게 나와 실제 구간 재생과 멈춤은 확인하지 못했다. 실제 기기 확인 없음.
+플레이어 → 현재 발화 1개(n / 전체, Prev / Play / Next) → 이 발화의 빈칸 카드 → "Make a blank from this sentence" → "Transcript & fixes"(원본 조각, 묶음 정보, Fix text, 전체 빈칸). 발화 재생은 임베드 start·end(정수 초)로 iframe을 다시 불러오는 방식이다. 2026-12-14 실제 유튜브 플레이어 확인(PC Chromium, Playwright로 플레이어 안의 video 상태를 읽음, 소리는 듣지 않음): 3번 발화(6.9–8.0초) Play → 6초부터 재생, 8.00초에 멈춤. 새로고침 후 플레이어는 멈춘 채 대기, 플레이어의 재생 버튼을 누르면 6.3초 → 8.00초에서 멈춤. 재생 중 화면은 정상으로 나온다. 검게 보였던 것은 end에 도달한 뒤 유튜브 플레이어가 종료 화면(ended-mode)으로 바뀌기 때문이다. 실제 휴대폰 확인 없음.
 
 ## 실제 구현 / 미구현
 
