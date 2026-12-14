@@ -82,7 +82,10 @@ export function Home() {
 
   if (!data || !stairs) return <p>{notice || "Loading…"}</p>;
   const { settings, usage, active, date, goal } = data;
-  const todayOpen = active.some((s) => s.learningDate === date);
+  const today = active.find((s) => s.learningDate === date);
+  const todayOpen = !!today;
+  const fanOpen = today?.type === "fanLesson" ? today : undefined;
+  const fanBlocked = today && !fanOpen;
   const done = usage.completedWordIds.length;
   const resume = (s: Overview["active"][number]) => (
     <Button key={s.sessionId} primary className="min-h-13 w-full flex-1" onClick={() => navigate(`/study/${s.sessionId}`)}>
@@ -139,14 +142,24 @@ export function Home() {
             </Button>
           )}
         </div>
-        {!todayOpen && (
-          <Button
-            className="min-h-13 w-full"
-            onClick={() => open(() => study.start("fanLesson"), FAN_REASONS)}
-          >
-            <span className="block">K-pop Fan Korean</span>
-            <span className="block text-xs font-semibold text-slate-600">Lesson 1 · How I became a fan</span>
-          </Button>
+        {/* Always shown. One open session per day: an open fan lesson continues, another session blocks it. */}
+        <Button
+          className="min-h-13 w-full"
+          disabled={!!fanBlocked}
+          aria-describedby={fanBlocked ? "fan-blocked" : undefined}
+          onClick={() => (fanOpen ? navigate(`/study/${fanOpen.sessionId}`) : open(() => study.start("fanLesson"), FAN_REASONS))}
+        >
+          <span className="block">K-pop Fan Korean</span>
+          <span className="block text-xs font-semibold text-slate-600">
+            {fanOpen
+              ? `Continue · How I became a fan (${Object.keys(fanOpen.completed).length}/${fanOpen.target})`
+              : "Lesson 1 · How I became a fan"}
+          </span>
+        </Button>
+        {fanBlocked && (
+          <p id="fan-blocked" className="-mt-1 text-center text-xs font-semibold text-slate-700">
+            Finish or end your current study session to start this lesson.
+          </p>
         )}
         {!todayOpen &&
           (settings.plan === "free" ? (

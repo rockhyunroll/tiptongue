@@ -66,10 +66,10 @@ test('Home → fan lesson → type the expression → graded → when to use it;
   await expect(page.getByRole('status')).toHaveText('You have studied every expression in this lesson. They come back in your reviews.');
 });
 
-test('a learner who used today’s free words sees the usual limit notice', async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(
-    () =>
+// Records that this many free words were already used today (IDs outside the content, as if from elsewhere).
+const useFreeWords = (page: Page, used: number) =>
+  page.evaluate(
+    (used) =>
       new Promise((ok) => {
         const d = new Date();
         const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -78,7 +78,7 @@ test('a learner who used today’s free words sees the usual limit notice', asyn
           const tx = o.result.transaction('dailyUsage', 'readwrite');
           tx.objectStore('dailyUsage').put({
             localDate: date,
-            countedWordIds: ['a', 'b', 'c', 'd', 'e'],
+            countedWordIds: ['a', 'b', 'c', 'd', 'e'].slice(0, used),
             completedWordIds: [],
             rewardedWordIds: [],
             goalSnapshot: 5,
@@ -87,7 +87,12 @@ test('a learner who used today’s free words sees the usual limit notice', asyn
           tx.oncomplete = () => (o.result.close(), ok(null));
         };
       }),
+    used,
   );
+
+test('a learner who used today’s free words sees the usual limit notice', async ({ page }) => {
+  await page.goto('/');
+  await useFreeWords(page, 5);
   await page.reload();
   await page.getByRole('button', { name: /K-pop Fan Korean/ }).click();
   await expect(page.getByRole('status')).toHaveText('You have used today’s 5 free words.');
@@ -102,4 +107,45 @@ test('at 320 px the lesson can be typed and submitted without sideways scrolling
   await check(page).click();
   await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('with 4 of 5 free words used, the lesson opens one expression and every screen says one', async ({ page }) => {
+  await page.goto('/');
+  await useFreeWords(page, 4);
+  await page.reload();
+  await expect(page.getByText('Free words used today: 4/5')).toBeVisible();
+  await page.getByRole('button', { name: /K-pop Fan Korean/ }).click();
+  await expect(page.getByTestId('progress')).toHaveText('0/1');
+  await expect(page.getByTestId('lesson-title')).toContainText('1 of the lesson’s 3 expressions this time');
+  await field(page).fill('입덕했어요');
+  await check(page).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Session complete' })).toBeVisible();
+  await expect(page.getByText('You completed 1 expression of the lesson’s 3.')).toBeVisible();
+  await page.getByRole('link', { name: 'Back to Home' }).click();
+  await expect(page.getByTestId('today')).toHaveText('1/5');
+  await expect(page.getByText('Free words used today: 5/5')).toBeVisible();
+});
+
+test('the fan card stays on Home: an open fan lesson continues, another open session blocks it with a reason', async ({ page }) => {
+  await page.goto('/');
+  const card = page.getByRole('button', { name: /K-pop Fan Korean/ });
+  await card.click();
+  await expect(page).toHaveURL(/\/study\//);
+  const lesson = page.url();
+  await page.getByRole('link', { name: 'Pause' }).click();
+  await expect(card).toContainText('Continue · How I became a fan (0/3)');
+  await card.click();
+  await expect(page).toHaveURL(lesson);
+  // End it, start the daily study: the fan card is still shown, but cannot start, and says why.
+  page.once('dialog', (d) => d.accept()); // the usual "End this session?" confirmation
+  await page.getByLabel('Session menu').click();
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.getByRole('link', { name: 'Back to Home' }).click();
+  await page.getByRole('button', { name: /Start study/ }).click();
+  await expect(page).toHaveURL(/\/study\//);
+  await page.getByRole('link', { name: 'Pause' }).click();
+  await expect(page.getByRole('button', { name: /Continue study/ })).toBeVisible();
+  await expect(card).toBeDisabled();
+  await expect(card).toHaveAccessibleDescription('Finish or end your current study session to start this lesson.');
 });

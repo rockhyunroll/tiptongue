@@ -20,6 +20,9 @@ type Problem = 'stale' | 'save' | 'limit' | 'missing' | null;
  * A different session id mounts a fresh screen, so nothing of the previous session (state, queued saves,
  * audio) can reach the new one. React would otherwise reuse the component across history moves.
  */
+// How many expressions the fan lesson has (D-060), to say when a session holds fewer.
+const fanSize = study.content.vocabulary.filter((v) => v.course === 'kpop-fan').length;
+
 export function StudyPage() {
   const { sessionId } = useParams();
   return <Study key={sessionId} sessionId={sessionId!} />;
@@ -191,7 +194,11 @@ function Study({ sessionId }: { sessionId: string }) {
                 +{steps} {steps === 1 ? 'stair' : 'stairs'} 🎉
               </p>
             )}
-            <p className="text-slate-600">You completed {session.target} {session.target === 1 ? 'word' : 'words'}.</p>
+            <p className="text-slate-600">
+              You completed {session.target} {session.type === 'fanLesson' ? 'expression' : 'word'}
+              {session.target === 1 ? '' : 's'}
+              {session.type === 'fanLesson' && session.target < fanSize && ` of the lesson’s ${fanSize}`}.
+            </p>
           </div>
           <Link to="/" className="btn btn-primary block">Back to Home</Link>
         </div>
@@ -322,6 +329,11 @@ function Study({ sessionId }: { sessionId: string }) {
         {session.type === 'fanLesson' && (
           <p data-testid="lesson-title" className="-mt-2 text-center text-sm font-bold text-slate-600">
             K-pop Fan Korean · How I became a fan
+            {session.target < fanSize && (
+              <span className="block text-xs font-semibold">
+                {session.target} of the lesson’s {fanSize} expressions this time
+              </span>
+            )}
           </p>
         )}
 
