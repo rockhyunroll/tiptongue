@@ -42,6 +42,8 @@ The app reads the server address from `VITE_TRANSCRIPT_SERVER` at build time (de
 
 One job at a time. Jobs are kept in memory only. The audio file is deleted after transcription.
 
+- Local experiment (D-055): `POST /jobs {"url": "...", "source": "youtube-auto"}` reads only YouTube's Korean original-language automatic captions (yt-dlp, json3; no audio, no Whisper, no login or cookies). Stage `captions`; result `{title, source, engine, captions: {lang, kind: "asr", events}}` with the events as YouTube sent them; errors `no_captions` (YouTube lists none) or `captions_failed` (could not read them; absence unknown), or `video_unavailable`. Unofficial method: technically possible is not the same as allowed (docs/16).
+
 ## Test
 
 ```powershell

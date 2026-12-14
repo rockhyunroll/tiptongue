@@ -86,6 +86,16 @@ IndexedDB `clips` 테이블(DB v6)만 추가했다. 기존 테이블은 바꾸�
 - 정책·모바일 확인 사항: API는 https://www.youtube.com/iframe_api 스크립트를 앱이 불러온다(YouTube API 서비스 약관 적용, 플레이어를 가리거나 광고를 건너뛰게 하지 않음). 재생은 사용자가 누른 버튼에서만 시작한다. 모바일 브라우저(특히 iOS Safari)는 사용자가 플레이어를 직접 누르기 전 playVideo를 막을 수 있어 실제 기기 확인이 필요하다. 소리가 실제로 들리는 시점의 지연(기기 오디오 출력)은 측정하지 않았다.
 - 제안(미구현): 시연용 보정 — 발화별 시작·끝을 ±0.1초 단위로 조정해 원본 시각과 따로 저장하고 "adjusted" 표시와 되돌리기를 둔다.
 
+## YouTube 자동 자막 비교 실험 (D-055, 로컬 전용)
+
+- 목록 화면 "Try YouTube automatic captions" → 같은 영상이 **별도 쇼츠 기록**으로 저장(출처 source='youtube-auto', 목록에 "YouTube captions", 상세 화면에 "Transcript: YouTube automatic captions · experiment"). 기존 Whisper 기록·빈칸·문제는 건드리지 않는다. 기본 버튼(Make study material)은 그대로 Whisper.
+- 서버는 자막 파일만 읽는다(yt-dlp, 음성·영상 다운로드 없음, Whisper 없음, 로그인·쿠키·프록시 없음). 한국어 원어 자동 자막(ko-orig)만 쓴다: 'ko'만 있으면 다른 언어를 YouTube가 번역한 것일 수 있다.
+- 저장: 받은 json3 이벤트 원본(clip.captions.events)과, 거기서 만든 대본 조각(lines). 조각은 ">>"(YouTube의 화자 변경 추정, 사실로 가정하지 않음)와 문장부호(. ? !)에서 나눈다. 같은 시각·같은 글자의 반복은 한 번만.
+- 시각: 단어마다 시작 시각만 있고 끝 시각은 없다(줄의 표시 시간은 말한 시간이 아님). 끝 = 다음 단어 시작, 단 마지막 단어 시작 + 1.5초를 넘지 않음(estimatedEnd: next-word | cap). 한계: 사이의 무음·웃음은 재생에 포함, 겹쳐 말하면 다음 말이 섞일 수 있음, 1.5초는 검증 안 된 시작값(마지막 단어가 그보다 길면 잘림).
+- 오류: no_captions(YouTube가 한국어 자동 자막 없음으로 답함) / captions_failed(읽지 못함, 자막 유무 모름 — yt-dlp가 자막 트랙을 버렸다고 경고한 경우 포함) / video_unavailable.
+- 실측(KrTt0B_3xrk, 2026-12-14): 자막 6.5초 만에 10조각. 첫 발화 재생 멈춤: Whisper 3.084/3.094초, 자막 3.057/3.039초(다음 말 시작 약 3.10초, 소리 크기 기준). 귀로 듣지 않음, 데스크톱 Chromium.
+- 정책: 공식 API(captions.download)는 자막 편집 권한(영상 주인 등)이 있어야 한다. 이 경로는 비공식 방법이며 YouTube 약관의 자동화 접근 제한과 충돌할 수 있다. 서비스 적용 전 별도 결정 필요.
+
 ## 자동 문제 (D-053, 프로토타입)
 
 - 흐름: 대본 준비 → "Make questions with AI" → 서버 `POST /questions` → AI 서비스 1회 → 앱이 검사 → 통과한 것 저장(확인한 것 포함 최대 3개) → 사용자가 Review에서 확인한 문제만 풀 수 있음. 다시 풀 때는 호출하지 않는다.

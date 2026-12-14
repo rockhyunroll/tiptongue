@@ -365,3 +365,47 @@ test('with the player API, Play stops at the fractional end of the utterance wit
   expect(await page.evaluate(() => (window as unknown as { __calls: unknown[] }).__calls)).toEqual([['seekTo', 13.6], ['play']]);
   await expect(player(page)).toHaveAttribute('src', src!); // no reload, no autoplay parameter
 });
+
+test('YouTube automatic captions open as a separate, labelled Short; a failure says so and leaves the Whisper Short', async ({ page }) => {
+  const posts: unknown[] = [];
+  const jobs: Record<string, object> = {
+    j1: { status: 'done', result: { title: '소녀시대', engine: 'faster-whisper medium', segments: [{ start: 0, end: 3.08, text: '앨범 저 발매되고 유나한테 연락이 왔었어요' }] } },
+    j2: { status: 'done', result: { title: '소녀시대', engine: 'YouTube automatic captions (ko)', captions: { lang: 'ko', kind: 'asr', events: [
+      { tStartMs: 40, dDurationMs: 3000, segs: [{ utf8: '앨범' }, { utf8: ' 연락이', tOffsetMs: 2120 }] },
+      { tStartMs: 2520, dDurationMs: 1920, segs: [{ utf8: '왔었어요.' }] },
+      { tStartMs: 3040, dDurationMs: 2040, segs: [{ utf8: '>> 그' }, { utf8: ' 말은', tOffsetMs: 120 }] },
+    ] } } },
+    j3: { status: 'failed', error: { kind: 'no_captions', message: 'x' } },
+  };
+  await page.route('https://www.youtube.com/**', (r) => r.fulfill({ body: '<html></html>', contentType: 'text/html' }));
+  await page.route(`${SERVER}/jobs`, (r) => {
+    posts.push(r.request().postDataJSON());
+    return r.fulfill({ status: 202, json: { jobId: `j${posts.length}` } });
+  });
+  await page.route(`${SERVER}/jobs/*`, (r) => r.fulfill({ json: jobs[r.request().url().split('/').pop()!] }));
+
+  await page.goto('/clips');
+  await page.getByLabel('YouTube Shorts link').fill(LINK);
+  await page.getByRole('button', { name: 'Make study material' }).click();
+  await expect(page.getByTestId('clip-source')).toHaveText('Transcript: Speech recognition (Whisper)');
+  await expect(page.getByTestId('current-utterance')).toContainText('유나한테 연락이 왔었어요');
+
+  await page.goto('/clips');
+  await page.getByLabel('YouTube Shorts link').fill(LINK);
+  await page.getByRole('button', { name: 'Try YouTube automatic captions' }).click();
+  await expect(page.getByTestId('clip-source')).toHaveText('Transcript: YouTube automatic captions · experiment');
+  await expect(page.getByTestId('current-utterance')).toContainText('앨범 연락이 왔었어요.');
+  await expect(page.getByTestId('position')).toHaveText('1 / 2');
+  await expect(page.getByRole('button', { name: /Play/ }).first()).toBeVisible();
+
+  await page.goto('/clips');
+  await page.getByLabel('YouTube Shorts link').fill(LINK);
+  await page.getByRole('button', { name: 'Try YouTube automatic captions' }).click();
+  await expect(page.getByTestId('clip-status')).toContainText('YouTube lists no Korean automatic captions');
+
+  expect(posts.map((p) => (p as { source: string }).source)).toEqual(['whisper', 'youtube-auto', 'youtube-auto']);
+  await page.goto('/clips');
+  await expect(page.getByRole('link', { name: /^소녀시대 Ready/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /소녀시대 YouTube captions · Ready/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /YouTube captions · Failed/ })).toBeVisible();
+});

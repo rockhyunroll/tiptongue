@@ -737,3 +737,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 쇼츠 발화 재생이 다음 사람의 말까지 이어지던 문제 수정 (사용자 지적). 1) 원인(KrTt0B_3xrk 발화 1, 원본 조각 #1 0–3.08초, 묶이지 않은 한 조각): Whisper 끝 시각은 늦지 않았다(단어 "왔었어요" 끝 3.04초, 2.75–3.05초 무음, 다음 말 시작 약 3.10초, 이 PC에서 소리 크기로 계산). 발화 묶기도 원인이 아니다. 원인은 임베드 end 매개변수가 정수 초만 받아 3.08 → 4로 올림한 것이다. 실제 플레이어가 4.01초에 멈춰 다음 화자의 "그 말은 이제 유나님"(3.04–3.90초)이 재생됐다. 2) 수정: ▶ Play·Play line·Play this line은 YouTube IFrame Player API(seekTo, playVideo, 앱 타이머로 pauseVideo)로 소수 초 끝에서 멈춘다. iframe을 다시 불러오지 않는다. API를 못 불러오면 예전처럼 정수 초 start/end로 다시 불러온다. 3) 화면을 열 때·Prev/Next의 대기 위치는 start만 넣는다(end를 넣으면 API 재생도 그 정수 초에서 잘렸다). 자동 재생 없음. 그래서 유튜브 플레이어 자체의 재생 버튼을 누르면 발화 끝에서 멈추지 않고 계속 재생된다. 4) 결과: 같은 구간이 3.076–3.094초에 멈춤(3회), 모바일 에뮬레이션 3.095초. 원본 대본·시각·발화 묶기 규칙은 바꾸지 않았다. 5) 미해결: 같은 영상의 발화 2는 조각 #2 "…거고"와 #3 "그렇다고 볼 수 있죠"가 묶였는데, 다른 사람의 대답일 가능성이 있다(듣지 못해 미확인). 화자 구분이 없어 규칙으로 막지 못한다. 시연용 시작·끝 보정 기능은 제안만 했다.
 영향을 받는 문서 및 코드: src/features/clips/youtube.ts, Clips.tsx(useRangePlayer, embedUrl), tests/e2e/clips.spec.ts, docs/16
 확인자: 사용자 확인 필요 (실제 기기·소리)
+
+날짜: 2026-12-14
+결정 ID: D-055
+상태: 로컬 실험 구현 (사용자 요청). 서비스 적용·기본 방식 교체는 미결정
+결정 내용: YouTube 자동 자막을 Whisper 대본과 앱에서 비교하는 로컬 실험 경로 추가. 1) 서버 POST /jobs에 source='youtube-auto'를 주면 yt-dlp로 한국어 원어 자동 자막(ko-orig, json3)만 읽는다(음성 다운로드·Whisper 없음, 로그인·쿠키·프록시 없음). 2) 앱은 같은 영상을 별도 쇼츠 기록으로 저장하고 출처를 표시한다. 자막 원본 이벤트를 그대로 저장하고 대본 조각은 따로 만든다(">>"와 문장부호에서 나눔, 끝 시각은 다음 단어 시작 또는 마지막 단어 + 1.5초로 추정, 추정 방식 기록). 3) ">>" 뒤 조각은 앞 조각과 묶지 않는다(utterances의 reply 경계). Whisper 묶기 규칙은 그대로. 4) 오류를 no_captions(없다고 확인)와 captions_failed(유무 모름)로 구분. 5) 기본 버튼은 계속 Whisper. 6) 비공식 방법이며 공식 API는 자막 편집 권한이 필요하다. 저작권·YouTube 정책 문제는 해결되지 않았다.
+영향을 받는 문서 및 코드: server/transcribe_server.py, server/README.md, src/domain/clips/captions.ts, utterances.ts, src/data/clips.ts, Clips.tsx, tests/unit/captions.test.ts, tests/e2e/clips.spec.ts, server/test_transcribe_server.py, docs/16
+확인자: 사용자 확인 필요 (소리로 비교, 서비스 적용 여부)

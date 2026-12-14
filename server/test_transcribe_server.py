@@ -2,7 +2,7 @@
 
 import unittest
 
-from transcribe_server import classify, shorts_id
+from transcribe_server import CaptionsFailed, NoCaptions, classify, clean_events, pick_track, shorts_id
 
 
 class DownloadError(Exception):
@@ -31,6 +31,31 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(classify(DownloadError("Video unavailable")), "video_unavailable")
         self.assertEqual(classify(RuntimeError("yt-dlp could not fetch this video")), "video_unavailable")
         self.assertEqual(classify(RuntimeError("CUDA out of memory")), "transcription_failed")
+
+
+class CaptionTrackTest(unittest.TestCase):
+    J = {"ext": "json3", "url": "https://x/ko"}
+
+    def test_uses_only_the_spoken_korean_track(self):
+        self.assertIs(pick_track({"automatic_captions": {"ko-orig": [{"ext": "vtt", "url": "v"}, self.J], "ko": [self.J]}}, []), self.J)
+
+    def test_translated_korean_is_not_used(self):
+        with self.assertRaisesRegex(NoCaptions, "in en, not Korean"):
+            pick_track({"automatic_captions": {"en-orig": [self.J], "ko": [self.J]}}, [])
+
+    def test_none_listed_is_no_captions(self):
+        with self.assertRaises(NoCaptions):
+            pick_track({"automatic_captions": {}}, [])
+
+    def test_dropped_tracks_are_a_failure_not_absence(self):
+        with self.assertRaises(CaptionsFailed):
+            pick_track({}, ["KrTt0B_3xrk: Some web client subtitles require a PO Token which was not provided."])
+
+    def test_events_keep_text_and_times_as_sent(self):
+        data = {"events": [{"tStartMs": 0, "dDurationMs": 3000, "id": 1, "segs": [{"utf8": "앨범"}, {"utf8": " 저", "tOffsetMs": 360, "acAsrConf": 0}]}, {"tStartMs": 3000, "aAppend": 1, "segs": [{"utf8": "\n"}]}, {"tStartMs": 9}]}
+        self.assertEqual(clean_events(data), [{"tStartMs": 0, "dDurationMs": 3000, "segs": [{"utf8": "앨범"}, {"utf8": " 저", "tOffsetMs": 360}]}])
+        with self.assertRaises(CaptionsFailed):
+            clean_events({"events": []})
 
 
 if __name__ == "__main__":

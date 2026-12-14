@@ -54,6 +54,77 @@ def classify(error: Exception) -> str:
     return "transcription_failed"
 
 
+class NoCaptions(Exception):
+    """YouTube answered and lists no Korean original automatic captions for the video."""
+
+
+class CaptionsFailed(Exception):
+    """Captions could not be read; whether the video has them is unknown."""
+
+
+def pick_track(info: dict, warnings: list[str]) -> dict:
+    """The Korean original-language automatic caption track (json3). Plain "ko" may be YouTube's machine
+    translation of another language (yt-dlp marks the spoken language with "-orig"), so only ko-orig is used."""
+    auto = info.get("automatic_captions") or {}
+    track = next((f for f in auto.get("ko-orig", []) if f.get("ext") == "json3" and f.get("url")), None)
+    if track:
+        return track
+    if auto.get("ko-orig"):
+        raise CaptionsFailed("Korean automatic captions exist but not in the json3 format.")
+    skipped = [w for w in warnings if "subtitle" in w.lower()]
+    if skipped:  # yt-dlp dropped some caption tracks: absence is not confirmed
+        raise CaptionsFailed(f"YouTube did not hand over all caption tracks: {skipped[0][:200]}")
+    spoken = sorted(k[: -len("-orig")] for k in auto if k.endswith("-orig"))
+    if spoken:
+        raise NoCaptions(f"This video's automatic captions are in {', '.join(spoken)}, not Korean.")
+    raise NoCaptions("YouTube lists no Korean automatic captions for this video.")
+
+
+def clean_events(data: dict) -> list[dict]:
+    """The json3 events as YouTube sent them, keeping only time and text fields (nothing is merged or fixed)."""
+    events = []
+    for e in data.get("events") or []:
+        segs = [{"utf8": str(s.get("utf8", "")), **({"tOffsetMs": int(s["tOffsetMs"])} if "tOffsetMs" in s else {})} for s in e.get("segs") or []]
+        if isinstance(e.get("tStartMs"), (int, float)) and any(s["utf8"].strip() for s in segs):
+            events.append({"tStartMs": int(e["tStartMs"]), "dDurationMs": int(e.get("dDurationMs") or 0), "segs": segs})
+    if not events:
+        raise CaptionsFailed("The caption file had no text.")
+    return events
+
+
+def fetch_captions(url: str) -> tuple[str | None, list[dict]]:
+    """Reads only the automatic caption file: no audio or video is downloaded, no login or cookies are used.
+    Unofficial (yt-dlp), for local testing only (D-055)."""
+    import yt_dlp
+
+    warnings: list[str] = []
+
+    class Log:
+        def debug(self, msg):
+            pass
+
+        info = debug
+
+        def warning(self, msg):
+            warnings.append(str(msg))
+
+        error = warning
+
+    # writeautomaticsub only makes yt-dlp report caption tracks it had to drop; with download=False nothing is written.
+    opts = {"skip_download": True, "writeautomaticsub": True, "subtitleslangs": ["ko-orig"], "subtitlesformat": "json3", "logger": Log(), "noplaylist": True}
+    with yt_dlp.YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(url, download=False)  # DownloadError -> video_unavailable (classify)
+        track = pick_track(info, warnings)
+        try:
+            data = json.loads(ydl.urlopen(track["url"]).read().decode("utf-8"))
+        except Exception as e:
+            raise CaptionsFailed(f"Could not read the caption file ({type(e).__name__}).") from e
+    return info.get("title"), clean_events(data)
+
+
+SOURCES = ("whisper", "youtube-auto")
+
+
 # shortcut: jobs are never evicted and vanish on restart; fine for a demo, add expiry before any shared hosting.
 jobs: dict[str, dict] = {}
 jobs_lock = threading.Lock()
@@ -83,6 +154,17 @@ def worker() -> None:
         started = time.monotonic()
         audio = None
         try:
+            if job.get("source") == "youtube-auto":
+                update(job_id, status="processing", stage="captions")
+                title, events = fetch_captions(job["url"])
+                update(
+                    job_id,
+                    status="done",
+                    stage=None,
+                    elapsedSec=round(time.monotonic() - started, 1),
+                    result={"videoId": job["videoId"], "title": title, "source": "youtube-auto", "engine": "YouTube automatic captions (ko)", "captions": {"lang": "ko", "kind": "asr", "events": events}},
+                )
+                continue
             if setup_error:
                 raise RuntimeError(setup_error)
             update(job_id, status="processing", stage="downloading")
@@ -110,7 +192,10 @@ def worker() -> None:
                 )
         except Exception as e:  # report every failure to the app instead of leaving the job hanging
             print(f"[job {job_id}] {type(e).__name__}: {e}", file=sys.stderr)
-            update(job_id, status="failed", stage=None, error={"kind": classify(e), "message": str(e)[:300]}, elapsedSec=round(time.monotonic() - started, 1))
+            kind = "no_captions" if isinstance(e, NoCaptions) else "captions_failed" if isinstance(e, CaptionsFailed) else classify(e)
+            if job.get("source") == "youtube-auto" and kind == "transcription_failed":
+                kind = "captions_failed"
+            update(job_id, status="failed", stage=None, error={"kind": kind, "message": str(e)[:300]}, elapsedSec=round(time.monotonic() - started, 1))
         finally:
             if audio and os.path.exists(audio):
                 try:
@@ -162,15 +247,19 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
             if length > 4096:
                 raise ValueError
-            url = str(json.loads(self.rfile.read(length) or b"{}").get("url", ""))
-        except (ValueError, json.JSONDecodeError):
+            body = json.loads(self.rfile.read(length) or b"{}")
+            url = str(body.get("url", ""))
+            source = str(body.get("source") or "whisper")
+            if source not in SOURCES:
+                raise ValueError
+        except (ValueError, json.JSONDecodeError, AttributeError):
             return self._send(400, {"error": {"kind": "invalid_url", "message": "Send JSON like {\"url\": \"...\"}."}})
         video_id = shorts_id(url)
         if not video_id:
             return self._send(400, {"error": {"kind": "invalid_url", "message": "Only YouTube Shorts links (youtube.com/shorts/...) are supported."}})
         job_id = uuid.uuid4().hex
         with jobs_lock:
-            jobs[job_id] = {"jobId": job_id, "videoId": video_id, "url": f"https://www.youtube.com/shorts/{video_id}", "status": "queued", "stage": None, "createdAt": time.time()}
+            jobs[job_id] = {"jobId": job_id, "videoId": video_id, "url": f"https://www.youtube.com/shorts/{video_id}", "source": source, "status": "queued", "stage": None, "createdAt": time.time()}
         work.put(job_id)
         self._send(202, {"jobId": job_id, "videoId": video_id, "status": "queued"})
 

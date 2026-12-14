@@ -7,6 +7,8 @@ export interface Piece {
   start: number;
   end: number;
   text: string;
+  /** The caption source marked a possible speaker change before this piece (D-055); never joined to the one before. */
+  turn?: boolean;
 }
 
 export type Boundary =
@@ -66,7 +68,7 @@ export function suspectTiming(a: Piece, b: Piece): boolean {
 
 export function boundary(a: Piece, b: Piece, group: { start: number; words: number }, limits = LIMITS): Boundary {
   if (/[.?!]["'”’)]*$/.test(a.text.trim())) return 'punctuation';
-  if (REPLY_OPENERS.includes(firstWord(b.text))) return 'reply';
+  if (b.turn || REPLY_OPENERS.includes(firstWord(b.text))) return 'reply';
   if (suspectTiming(a, b)) return 'timing';
   if (b.start - a.end > limits.maxGapSec) return 'gap';
   if (!soundsOpen(a.text)) return 'complete';

@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button } from '../../components/ui';
-import type { Clip, ClipErrorKind, GenerationErrorKind } from '../../data/clips';
+import type { Clip, ClipErrorKind, ClipSource, GenerationErrorKind } from '../../data/clips';
 import { eojeols, maskedTokens, shortsId, type Token } from '../../domain/clips/clips';
 import { hideAnswers, MAX_QUESTIONS, questionProblems, replaceable, type ShortQuestion } from '../../domain/clips/questions';
 import { utterances } from '../../domain/clips/utterances';
@@ -17,9 +17,13 @@ const ERRORS: Record<ClipErrorKind, string> = {
   no_speech: 'No speech was found in this video.',
   transcription_failed: 'Making the transcript failed.',
   job_lost: 'The transcript server restarted before it finished. Try again.',
+  no_captions: 'YouTube lists no Korean automatic captions for this video.',
+  captions_failed: 'The YouTube captions could not be read. Whether this video has them is not known.',
 };
 
-const STAGES = { queued: 'Waiting in line…', downloading: 'Getting the audio…', transcribing: 'Writing the transcript…' };
+const STAGES = { queued: 'Waiting in line…', downloading: 'Getting the audio…', transcribing: 'Writing the transcript…', captions: 'Getting the YouTube captions…' };
+
+const SOURCE_LABEL: Record<ClipSource, string> = { whisper: 'Speech recognition (Whisper)', 'youtube-auto': 'YouTube automatic captions · experiment' };
 
 function Status({ clip }: { clip: Clip }) {
   if (clip.status === 'ready') return <span className="text-green-800">Ready</span>;
@@ -38,12 +42,12 @@ export function ClipList() {
     clips.list().then(setList, () => setError('Could not open local storage.'));
   }, []);
 
-  async function submit(e: FormEvent) {
+  async function submit(e: FormEvent, source: ClipSource = 'whisper') {
     e.preventDefault();
     if (!shortsId(url)) return setError(ERRORS.invalid_url);
     setBusy(true);
     try {
-      const clip = await clips.create(url);
+      const clip = await clips.create(url, source);
       navigate(`/clips/${clip.clipId}`);
     } catch {
       setError('Could not save. Nothing was started.');
@@ -78,6 +82,12 @@ export function ClipList() {
         <p className="text-xs text-slate-500">
           The audio is sent to a transcript server and turned into text by speech recognition. The transcript can be wrong; check it against the video.
         </p>
+        <Button type="button" className="w-full" disabled={busy || !url.trim()} onClick={(e) => void submit(e, 'youtube-auto')}>
+          Try YouTube automatic captions
+        </Button>
+        <p className="text-xs text-slate-500">
+          Local experiment: reads the Korean captions YouTube made automatically, without the audio, and saves them as a separate Short. Unofficial method; not cleared for use in the service.
+        </p>
       </form>
       <h2 className="section-title">Your Shorts</h2>
       {list?.length === 0 && <p className="px-1 text-slate-600">Nothing yet.</p>}
@@ -87,6 +97,7 @@ export function ClipList() {
             <Link to={`/clips/${c.clipId}`} className="row row-link">
               <span className="min-w-0 flex-1 truncate">{c.title ?? c.videoId}</span>
               <span className="text-sm">
+                {c.source === 'youtube-auto' && <span className="text-slate-500">YouTube captions · </span>}
                 <Status clip={c} />
                 {c.blanks.length > 0 && ` · ${c.blanks.length} blanks`}
               </span>
@@ -140,6 +151,9 @@ export function ClipPage() {
         ‹ Shorts
       </Link>
       <h1 className="truncate text-lg font-extrabold">{clip.title ?? 'YouTube Short'}</h1>
+      <p data-testid="clip-source" className="text-xs text-slate-600">
+        Transcript: {SOURCE_LABEL[clip.source ?? 'whisper']}
+      </p>
       {/* Official embedded player (D-049), nothing drawn over it; at least 200 px wide (YouTube minimum player size). */}
       <iframe
         key={seek?.n ?? 0}
@@ -393,7 +407,9 @@ function Transcript({ clip, onPlay, update }: { clip: Clip; onPlay: (start: numb
     <>
       <section className="space-y-1 pt-2">
         <p data-testid="auto-notice" className="rounded bg-amber-100 px-2 py-1 text-sm text-amber-900">
-          Made automatically by speech recognition ({clip.engine}). It can be wrong: check it against the video and fix a line before you study it.
+          {clip.source === 'youtube-auto'
+            ? "From YouTube's automatic captions (not checked by anyone). Lines are split at sentence ends and at YouTube's \">>\" mark, which only guesses a speaker change. Captions give no end times: each end is estimated from the next word's start (at most 1.5 s after a line's last word). It can be wrong: check it against the video."
+            : `Made automatically by speech recognition (${clip.engine}). It can be wrong: check it against the video and fix a line before you study it.`}
         </p>
         <p className="text-xs text-slate-500">
           Pieces that seem to continue each other are grouped (no speaker detection). Each piece keeps its own text and time.

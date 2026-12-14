@@ -1,3 +1,4 @@
+import { captionPieces, type CaptionEvent } from '../domain/clips/captions';
 import { blankParts, checkClipAnswer, shortsId } from '../domain/clips/clips';
 import { acceptQuestions, eligibleLines, mergeQuestions, type Rejected, type ShortQuestion } from '../domain/clips/questions';
 import type { KorvocaDb } from './db';
@@ -11,7 +12,12 @@ export type ClipErrorKind =
   | 'video_unavailable' // private, removed, too long, or blocked for download
   | 'no_speech' // no speech found in the audio
   | 'transcription_failed' // anything else on the server
-  | 'job_lost'; // the server restarted and forgot the job
+  | 'job_lost' // the server restarted and forgot the job
+  | 'no_captions' // YouTube answered and lists no Korean original automatic captions (D-055)
+  | 'captions_failed'; // captions could not be read; whether they exist is unknown
+
+/** Where the transcript came from. Missing on clips saved before D-055: speech recognition. */
+export type ClipSource = 'whisper' | 'youtube-auto';
 
 export interface ClipLine {
   start: number;
@@ -20,6 +26,10 @@ export interface ClipLine {
   text: string;
   /** What speech recognition produced, kept so a correction is never mistaken for the machine output. */
   auto: string;
+  /** YouTube captions only: the end time is estimated (they give no end), and how. */
+  estimatedEnd?: 'next-word' | 'cap';
+  /** YouTube captions only: ">>" before this line, YouTube's guess at a speaker change. */
+  turn?: boolean;
 }
 
 export interface ClipBlank {
@@ -39,7 +49,10 @@ export interface Clip {
   createdAt: number;
   status: 'processing' | 'ready' | 'failed';
   jobId: string | null;
-  stage: 'queued' | 'downloading' | 'transcribing' | null;
+  stage: 'queued' | 'downloading' | 'transcribing' | 'captions' | null;
+  source?: ClipSource;
+  /** YouTube captions only: the caption events exactly as the server received them (the lines are derived from these). */
+  captions?: { lang: string; kind: 'asr'; events: CaptionEvent[] };
   error: { kind: ClipErrorKind; message: string } | null;
   title: string | null;
   engine: string | null;
@@ -75,7 +88,7 @@ interface Job {
   stage?: Clip['stage'];
   elapsedSec?: number;
   error?: { kind: ClipErrorKind; message: string };
-  result?: { title: string; engine: string; segments: { start: number; end: number; text: string }[] };
+  result?: { title: string; engine: string; segments?: { start: number; end: number; text: string }[]; captions?: Clip['captions'] };
 }
 
 /** The transcript server's address: a build setting, not a secret (server/README.md). */
@@ -107,7 +120,7 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
     remove: (clipId: string) => db.clips.delete(clipId),
 
     /** Sends a link to the server. A failure is still saved, so the learner sees what went wrong. */
-    async create(url: string): Promise<Clip> {
+    async create(url: string, source: ClipSource = 'whisper'): Promise<Clip> {
       const videoId = shortsId(url);
       if (!videoId) throw new Error('invalid_url');
       const clip: Clip = {
@@ -123,9 +136,10 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
         elapsedSec: null,
         lines: [],
         blanks: [],
+        source,
       };
       try {
-        const res = await fetcher(`${server}/jobs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+        const res = await fetcher(`${server}/jobs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, source }) });
         const body = await res.json();
         if (!res.ok) return save({ ...clip, status: 'failed', stage: null, error: body.error ?? { kind: 'transcription_failed', message: `HTTP ${res.status}` } });
         return save({ ...clip, jobId: body.jobId });
@@ -144,6 +158,10 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
       const job = (await res.json()) as Job;
       if (job.status === 'done' && job.result) {
         const r = job.result;
+        const lines: ClipLine[] = r.captions
+          ? captionPieces(r.captions.events).map((p) => ({ start: p.start, end: p.end, text: p.text, auto: p.text, estimatedEnd: p.estimatedEnd, ...(p.turn && { turn: true }) }))
+          : (r.segments ?? []).map((s) => ({ start: s.start, end: s.end, text: s.text, auto: s.text }));
+        if (!lines.length) return save({ ...clip, status: 'failed', stage: null, error: { kind: r.captions ? 'captions_failed' : 'no_speech', message: 'The transcript had no text.' } });
         return save({
           ...clip,
           status: 'ready',
@@ -151,7 +169,8 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
           title: r.title,
           engine: r.engine,
           elapsedSec: job.elapsedSec ?? null,
-          lines: r.segments.map((s) => ({ start: s.start, end: s.end, text: s.text, auto: s.text })),
+          lines,
+          ...(r.captions && { captions: r.captions }),
         });
       }
       if (job.status === 'failed') return save({ ...clip, status: 'failed', stage: null, elapsedSec: job.elapsedSec ?? null, error: job.error ?? { kind: 'transcription_failed', message: '' } });
