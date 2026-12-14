@@ -35,3 +35,29 @@ class ClassifyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class QuestionGeneratorTest(unittest.TestCase):
+    def test_clean_lines_keeps_only_line_and_text(self):
+        from question_generator import clean_lines, user_message
+
+        lines = clean_lines({"lines": [{"line": 3, "start": 1.0, "end": 2.0, "text": "저는 승소율이 매우 높죠"}]})
+        self.assertEqual(lines, [{"line": 3, "text": "저는 승소율이 매우 높죠"}])
+        self.assertNotIn("start", user_message(lines))
+
+    def test_clean_lines_rejects_bad_input(self):
+        from question_generator import clean_lines
+
+        for body in [{}, {"lines": []}, {"lines": [{"line": "0", "text": "a"}]}, {"lines": ["a"]}]:
+            with self.assertRaises(ValueError):
+                clean_lines(body)
+
+    def test_not_configured_without_sdk(self):
+        import sys
+        from unittest import mock
+
+        import question_generator
+
+        with mock.patch.dict(sys.modules, {"anthropic": None}):
+            with self.assertRaises(question_generator.NotConfigured):
+                question_generator.generate([{"line": 0, "text": "안녕하세요"}])

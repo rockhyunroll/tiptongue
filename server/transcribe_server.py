@@ -19,6 +19,8 @@ import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import question_generator
+
 # Fixed settings for Korean Shorts; set before reel_digest reads its config (its .env does not override these).
 os.environ.setdefault("WHISPER_MODEL_SIZE", "medium")
 os.environ.setdefault("WHISPER_LANGUAGE", "ko")
@@ -152,6 +154,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, job)
 
     def do_POST(self) -> None:
+        if self.path == "/questions":
+            return self._questions()
         if self.path != "/jobs":
             return self._send(404, {"error": {"kind": "not_found", "message": "Unknown path."}})
         try:
@@ -169,6 +173,24 @@ class Handler(BaseHTTPRequestHandler):
             jobs[job_id] = {"jobId": job_id, "videoId": video_id, "url": f"https://www.youtube.com/shorts/{video_id}", "status": "queued", "stage": None, "createdAt": time.time()}
         work.put(job_id)
         self._send(202, {"jobId": job_id, "videoId": video_id, "status": "queued"})
+
+    def _questions(self) -> None:
+        """Generates questions from transcript lines the app sends (D-053). Synchronous: one AI call per request."""
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if length > 200_000:
+                raise ValueError("request too large")
+            lines = question_generator.clean_lines(json.loads(self.rfile.read(length) or b"{}"))
+        except (ValueError, json.JSONDecodeError) as e:
+            return self._send(400, {"error": {"kind": "invalid_request", "message": str(e)}})
+        try:
+            output, model = question_generator.generate(lines)
+        except question_generator.NotConfigured as e:
+            return self._send(503, {"error": {"kind": "generator_not_configured", "message": str(e)}})
+        except Exception as e:  # the transcript is never printed, only the error type
+            print(f"[questions] {type(e).__name__}", file=sys.stderr)
+            return self._send(502, {"error": {"kind": "generation_failed", "message": f"{type(e).__name__}: {str(e)[:200]}"}})
+        self._send(200, {"output": output, "model": model})
 
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write("%s %s\n" % (self.log_date_time_string(), fmt % args))

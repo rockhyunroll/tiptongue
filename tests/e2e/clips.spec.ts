@@ -276,3 +276,48 @@ test('after a reload the player sits at the shown utterance, without playing; ba
   await expect(page.getByTestId('utterance-text')).toHaveText('편하게 들어가거든요');
   await expect(player(page)).toHaveAttribute('src', /start=15&end=18$/);
 });
+
+test('automatic questions: not-configured server, checked output, unreviewed label, hidden answer, review; test input labelled as not AI', async ({ page }) => {
+  let questions: { status: number; json: object } = { status: 503, json: { error: { kind: 'generator_not_configured', message: 'no SDK' } } };
+  let sent: { lines: { line: number }[] } | null = null;
+  await page.route(`${SERVER}/questions`, (r) => ((sent = r.request().postDataJSON()), r.fulfill(questions)));
+  await page.setViewportSize({ width: 320, height: 740 });
+  await seed(page);
+  await page.goto('/clips/s?u=1');
+  const box = page.getByTestId('questions');
+  await box.getByRole('button', { name: 'Make questions with AI' }).click();
+  await expect(box.getByTestId('generation-error')).toContainText('not set up on the server yet');
+  expect(sent!.lines.map((l) => l.line)).toEqual([0, 1, 2]);
+
+  // One good question (the ending 거든요 inside 들어가거든요) and one whose answer is not at its position.
+  const good = { line: 1, charStart: 7, charEnd: 10, answer: '거든요', choices: ['거든요', '는데요', '잖아요', '더라고요'], targetType: 'ending', target: '-거든요 (giving a reason)', translationEn: 'It makes you feel at ease.', explanationEn: '-거든요 gives a reason the listener may not know.' };
+  questions = { status: 200, json: { model: 'claude-test', output: { questions: [good, { ...good, charStart: 0, charEnd: 2 }], note: 'Other lines were too short.' } } };
+  await box.getByRole('button', { name: 'Make questions with AI' }).click();
+  const card = box.getByTestId('question');
+  await expect(card).toHaveCount(1); // the failing one is only counted, never stored
+  await expect(card.first().getByTestId('question-origin')).toHaveText('AI-generated (claude-test) · not reviewed');
+  await expect(box.getByTestId('generation-note')).toContainText('Only 1 question could be made. Other lines were too short. 1 failed the automatic checks.');
+  await expect(page.getByTestId('utterance-text')).not.toContainText('거든요'); // answer hidden in the sentence above too
+  await expect(page.getByTestId('utterance-text')).toContainText('들어가＿');
+
+  await card.first().getByRole('button', { name: '▶ Play this line' }).click();
+  await expect(player(page)).toHaveAttribute('src', /start=15&end=18&autoplay=1/);
+  await card.first().getByRole('button', { name: '잖아요' }).click();
+  await expect(card.first().getByRole('status')).toContainText('Not what was said');
+  await card.first().getByRole('button', { name: '거든요' }).click();
+  await expect(card.first().getByRole('status')).toContainText('It makes you feel at ease.');
+  await expect(card.first().getByRole('status')).toContainText('not checked yet');
+  await expect(page.getByTestId('utterance-text')).toContainText('들어가거든요');
+
+  await card.first().getByTestId('question-review').locator('summary').click();
+  await card.first().getByRole('button', { name: 'Mark checked' }).click();
+  await expect(card.first().getByTestId('question-origin')).toHaveText('AI-generated (claude-test) · checked by you');
+  await page.reload();
+  await expect(page.getByTestId('question').first().getByTestId('question-origin')).toHaveText('AI-generated (claude-test) · checked by you');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+
+  await page.getByText('Developer: load test questions (not AI)').click();
+  await page.getByLabel('Test questions JSON').fill(JSON.stringify({ questions: [good], note: '' }));
+  await page.getByRole('button', { name: 'Load test questions' }).click();
+  await expect(page.getByTestId('question-origin')).toHaveText('Test input, not AI-generated · not reviewed');
+});

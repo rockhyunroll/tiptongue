@@ -1,4 +1,5 @@
 import { blankParts, checkClipAnswer, shortsId } from '../domain/clips/clips';
+import { acceptQuestions, eligibleLines, type Rejected, type ShortQuestion } from '../domain/clips/questions';
 import type { KorvocaDb } from './db';
 
 // Study material made from a YouTube Short (D-049). Stored in its own table; it never touches word study,
@@ -45,7 +46,16 @@ export interface Clip {
   elapsedSec: number | null;
   lines: ClipLine[];
   blanks: ClipBlank[];
+  /** Automatic questions (D-053). Missing on clips saved before D-053; treated as none. */
+  questions?: ShortQuestion[];
+  /** Result of the last generation request, so a failure or a short list can be explained. */
+  generation?: { ok: true; at: number; note: string; rejected: Rejected[] } | { ok: false; at: number; kind: GenerationErrorKind; message: string };
 }
+
+export type GenerationErrorKind =
+  | 'server_unreachable' // the server did not answer
+  | 'generator_not_configured' // the server has no AI service set up (no key or SDK)
+  | 'generation_failed'; // the AI service failed or refused
 
 interface Job {
   status: 'queued' | 'processing' | 'done' | 'failed';
@@ -60,6 +70,8 @@ export const SERVER = (import.meta.env.VITE_TRANSCRIPT_SERVER as string | undefi
 
 export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetch = (...a) => fetch(...a)) {
   const save = (clip: Clip) => db.clips.put(clip).then(() => clip);
+  const keep = (clip: Clip, r: ReturnType<typeof acceptQuestions>) =>
+    save({ ...clip, questions: r.questions, generation: { ok: true, at: Date.now(), note: r.note, rejected: r.rejected } });
 
   return {
     list: () => db.clips.orderBy('createdAt').reverse().toArray(),
@@ -137,6 +149,49 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
     async removeBlank(clipId: string, blankId: string) {
       const clip = await db.clips.get(clipId);
       return clip && save({ ...clip, blanks: clip.blanks.filter((b) => b.blankId !== blankId) });
+    },
+
+    /** Asks the server's AI generator for questions. Replaces earlier questions; called only when the learner asks. */
+    async generateQuestions(clipId: string) {
+      const clip = await db.clips.get(clipId);
+      if (!clip || clip.status !== 'ready') return clip;
+      const fail = (kind: GenerationErrorKind, message: string) => save({ ...clip, generation: { ok: false, at: Date.now(), kind, message } });
+      let res: Response;
+      try {
+        res = await fetcher(`${server}/questions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lines: eligibleLines(clip.lines) }),
+        });
+      } catch {
+        return fail('server_unreachable', 'Could not reach the server.');
+      }
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) return fail(body.error?.kind === 'generator_not_configured' ? 'generator_not_configured' : 'generation_failed', body.error?.message ?? `HTTP ${res.status}`);
+      return keep(clip, acceptQuestions(body.output, clip.lines, { kind: 'ai', model: body.model ?? null, createdAt: Date.now() }));
+    },
+
+    /** Loads hand-written test questions through the same checks. They are labelled as test input, never as AI output. */
+    async loadTestQuestions(clipId: string, json: string) {
+      const clip = await db.clips.get(clipId);
+      if (!clip || clip.status !== 'ready') return clip;
+      let raw: unknown;
+      try {
+        raw = JSON.parse(json);
+      } catch {
+        raw = null;
+      }
+      return keep(clip, acceptQuestions(raw, clip.lines, { kind: 'test', model: null, createdAt: Date.now() }));
+    },
+
+    async reviewQuestion(clipId: string, questionId: string, review: ShortQuestion['review']) {
+      const clip = await db.clips.get(clipId);
+      return clip && save({ ...clip, questions: clip.questions?.map((q) => (q.questionId === questionId ? { ...q, review } : q)) });
+    },
+
+    async answerQuestion(clipId: string, questionId: string, choice: string) {
+      const clip = await db.clips.get(clipId);
+      return clip && save({ ...clip, questions: clip.questions?.map((q) => (q.questionId === questionId ? { ...q, tried: choice, correct: choice === q.answer } : q)) });
     },
 
     async answer(clipId: string, blankId: string, input: string) {

@@ -1,8 +1,9 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button } from '../../components/ui';
-import type { Clip, ClipErrorKind } from '../../data/clips';
+import type { Clip, ClipErrorKind, GenerationErrorKind } from '../../data/clips';
 import { eojeols, maskedTokens, shortsId, type Token } from '../../domain/clips/clips';
+import { hideAnswers, MAX_QUESTIONS, questionProblems, usable, type ShortQuestion } from '../../domain/clips/questions';
 import { utterances } from '../../domain/clips/utterances';
 import { clips } from '../app-study';
 
@@ -239,7 +240,7 @@ function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: U
         </p>
         {/* An unanswered blank's words are hidden here too; answered (correct) ones are shown. */}
         <p lang="ko" data-testid="utterance-text" className="font-serif text-2xl leading-relaxed break-words">
-          <Masked tokens={maskedTokens(clip.lines.slice(u.from, u.to + 1).map((l) => l.text), u.from, clip.blanks, (id) => !clip.blanks.find((b) => b.blankId === id)?.correct)} />
+          <Masked tokens={maskedTokens(shownLines(clip, u.from, u.to), u.from, clip.blanks, (id) => !clip.blanks.find((b) => b.blankId === id)?.correct)} />
         </p>
         <p className="text-xs text-slate-500">Automatic transcript: it can be wrong. No translation yet.</p>
         <div className="grid grid-cols-[1fr_auto_1fr] gap-1.5 whitespace-nowrap [&>button]:px-2.5">
@@ -257,6 +258,7 @@ function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: U
       {blanks.map((b) => (
         <BlankCard key={b.blankId} clip={clip} blank={b} update={update} />
       ))}
+      <Questions clip={clip} onPlay={(s, e) => onSeek(s, e, true)} update={update} />
       <details className="card" ref={picker}>
         <summary className="min-h-11 cursor-pointer content-center font-bold">Make a blank from this sentence</summary>
         <Picker onMade={() => picker.current?.removeAttribute('open')} key={`${u.from}-${u.to}-${clip.lines.slice(u.from, u.to + 1).map((l) => l.text).join('|')}`} clip={clip} from={u.from} to={u.to} update={update} />
@@ -278,8 +280,8 @@ function Picker({ clip, from, to, update, onMade }: { clip: Clip; from: number; 
     <div className="space-y-2 pt-2">
       <p className="text-sm text-slate-600">Tap a word, then another in the same part to blank everything between.</p>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Words in this sentence">
-        {clip.lines.slice(from, to + 1).flatMap((l, k) =>
-          eojeols(l.text).map((w, i) => {
+        {shownLines(clip, from, to).flatMap((text, k) =>
+          eojeols(text).map((w, i) => {
             if (clip.blanks.some((b) => b.line === from + k && i >= b.from && i <= b.to && !b.correct))
               return (
                 <span key={`${k}-${i}`} aria-label="blank" className="min-h-11 content-center rounded-xl bg-slate-50 px-3 text-slate-400">
@@ -432,7 +434,7 @@ function BlankCard({ clip, blank, update }: { clip: Clip; blank: Clip['blanks'][
   const [shown, setShown] = useState(false);
   const u = utterances(clip.lines).find((x) => blank.line >= x.from && blank.line <= x.to)!;
   const tokens = maskedTokens(
-    clip.lines.slice(u.from, u.to + 1).map((l) => l.text),
+    shownLines(clip, u.from, u.to),
     u.from,
     clip.blanks,
     (id) => id === blank.blankId || !clip.blanks.find((b) => b.blankId === id)?.correct,
@@ -481,5 +483,146 @@ function BlankCard({ clip, blank, update }: { clip: Clip; blank: Clip['blanks'][
         <Button onClick={() => void update(clips.removeBlank(clip.clipId, blank.blankId))}>Delete</Button>
       </div>
     </form>
+  );
+}
+
+/** Texts of lines [from, to] as the learner sees them: unanswered question answers hidden. */
+const shownLines = (clip: Clip, from: number, to: number) => clip.lines.slice(from, to + 1).map((_, k) => hideAnswers(clip.lines, from + k, clip.questions ?? []));
+
+const GEN_ERRORS: Record<GenerationErrorKind, string> = {
+  server_unreachable: 'Could not reach the server.',
+  generator_not_configured: 'Automatic questions are not set up on the server yet (no AI service connected).',
+  generation_failed: 'The AI service could not make questions this time.',
+};
+
+/** Automatic listening questions (D-053): max 3 per video, from transcript lines as they are. */
+function Questions({ clip, onPlay, update }: { clip: Clip; onPlay: (start: number, end: number) => void; update: Update }) {
+  const [busy, setBusy] = useState(false);
+  const [json, setJson] = useState('');
+  const qs = clip.questions ?? [];
+  const g = clip.generation;
+  const shown = qs.filter((q) => usable(q, clip.lines));
+  const run = (p: Promise<Clip | undefined>) => (setBusy(true), void update(p).finally(() => setBusy(false)));
+  return (
+    <section data-testid="questions" aria-label="Listening questions" className="card space-y-3">
+      <h2 className="font-bold">Listening questions</h2>
+      <p className="text-sm text-slate-600">Each question asks what was actually said in the video. Play the line, then pick the form you heard.</p>
+      {g && !g.ok && (
+        <p role="alert" data-testid="generation-error" className="text-sm text-red-700">
+          {GEN_ERRORS[g.kind]} <span className="text-xs break-words text-slate-500">({g.message})</span>
+        </p>
+      )}
+      {g?.ok && shown.length < MAX_QUESTIONS && (
+        <p data-testid="generation-note" className="text-sm text-slate-600">
+          {shown.length === 0 ? 'No questions could be made.' : `Only ${shown.length} question${shown.length > 1 ? 's' : ''} could be made.`}{' '}
+          {g.note || 'No reason was given.'}
+          {g.rejected.length > 0 && ` ${g.rejected.length} failed the automatic checks.`}
+        </p>
+      )}
+      {qs.map((q) => (
+        <QuestionCard key={q.questionId} clip={clip} q={q} onPlay={onPlay} update={update} />
+      ))}
+      <Button disabled={busy} onClick={() => run(clips.generateQuestions(clip.clipId))}>
+        {busy ? 'Making questions…' : qs.length ? 'Make questions again (replaces these)' : 'Make questions with AI'}
+      </Button>
+      <p className="text-xs text-slate-500">
+        Sends this transcript's text (no video, no answers of yours) to the transcript server, which asks an AI service once. Lines with swear words are not sent.
+      </p>
+      <details>
+        <summary className="min-h-11 cursor-pointer content-center text-sm font-bold text-slate-600">Developer: load test questions (not AI)</summary>
+        <label className="block text-sm">
+          Test questions JSON
+          <textarea className="mt-1 w-full rounded-xl border border-slate-300 p-2 font-mono text-xs" rows={4} value={json} onChange={(e) => setJson(e.target.value)} />
+        </label>
+        <Button disabled={busy || !json.trim()} onClick={() => run(clips.loadTestQuestions(clip.clipId, json))}>
+          Load test questions
+        </Button>
+      </details>
+    </section>
+  );
+}
+
+function origin(q: ShortQuestion) {
+  if (q.generator.kind === 'test') return `Test input, not AI-generated · ${q.review === 'approved' ? 'checked by you' : 'not reviewed'}`;
+  return `AI-generated${q.generator.model ? ` (${q.generator.model})` : ''} · ${q.review === 'approved' ? 'checked by you' : 'not reviewed'}`;
+}
+
+function QuestionCard({ clip, q, onPlay, update }: { clip: Clip; q: ShortQuestion; onPlay: (start: number, end: number) => void; update: Update }) {
+  const problems = questionProblems(q, clip.lines);
+  const ok = problems.length === 0 && q.review !== 'rejected';
+  return (
+    <div data-testid="question" className={`study-card space-y-2 ${q.correct ? 'ok' : ''}`}>
+      <p data-testid="question-origin" className="text-xs font-bold text-amber-800">
+        {q.review === 'rejected' ? 'Rejected in review' : origin(q)}
+      </p>
+      {!ok && problems.length > 0 && <p className="text-sm text-red-700">Not used: {problems.join('; ')}.</p>}
+      {ok && (
+        <>
+          <p className="text-sm font-bold">What did you hear?</p>
+          <p lang="ko" className="font-serif text-xl leading-loose break-words">
+            {q.sourceText.slice(0, q.charStart)}
+            {q.correct ? <b>{q.answer}</b> : <span data-testid="hidden-blank" aria-label="blank" className="inline-block w-10 border-b-2 border-slate-400">&nbsp;</span>}
+            {q.sourceText.slice(q.charEnd)}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => onPlay(q.start, q.end)}>▶ Play this line</Button>
+          </div>
+          <div className="grid grid-cols-2 gap-2" role="group" aria-label="Choices">
+            {q.choices.map((c) => (
+              <Button key={c} primary={q.tried === c} onClick={() => void update(clips.answerQuestion(clip.clipId, q.questionId, c))}>
+                <span lang="ko">{c}</span>
+              </Button>
+            ))}
+          </div>
+          {q.tried !== null && (
+            <div role="status" className="space-y-1">
+              <p className={q.correct ? 'font-bold text-green-800' : 'font-bold text-red-700'}>{q.correct ? 'Correct!' : 'Not what was said. Play the line again.'}</p>
+              {q.correct && (
+                <>
+                  <p className="text-sm">{q.translationEn}</p>
+                  <p className="text-sm text-slate-600">{q.explanationEn}</p>
+                  {q.review !== 'approved' && <p className="text-xs text-slate-500">Translation and explanation are not checked yet and may be wrong.</p>}
+                </>
+              )}
+            </div>
+          )}
+        </>
+      )}
+      <details data-testid="question-review">
+        <summary className="min-h-11 cursor-pointer content-center text-sm font-bold text-slate-600">Review</summary>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm break-words [&>dt]:font-bold">
+          <dt>Line</dt>
+          <dd lang="ko">
+            #{q.line + 1} · {q.start.toFixed(1)}–{q.end.toFixed(1)}s · {q.sourceText}
+          </dd>
+          <dt>Blank</dt>
+          <dd lang="ko">
+            chars {q.charStart}–{q.charEnd}: “{q.answer}”
+          </dd>
+          <dt>Choices</dt>
+          <dd lang="ko">{q.choices.join(' / ')}</dd>
+          <dt>Target</dt>
+          <dd>
+            {q.targetType}: <span lang="ko">{q.target}</span>
+          </dd>
+          <dt>English</dt>
+          <dd>{q.translationEn}</dd>
+          <dt>Why</dt>
+          <dd>{q.explanationEn}</dd>
+          <dt>Checks</dt>
+          <dd>{problems.length ? problems.join('; ') : 'Format checks passed. Meaning, translation and choices are not checked automatically.'}</dd>
+          <dt>Review</dt>
+          <dd data-testid="review-status">{q.review === 'approved' ? 'Checked by you' : q.review === 'rejected' ? 'Rejected' : 'Not reviewed'}</dd>
+        </dl>
+        <div className="flex flex-wrap gap-2 pt-2">
+          <Button disabled={q.review === 'approved' || problems.length > 0} onClick={() => void update(clips.reviewQuestion(clip.clipId, q.questionId, 'approved'))}>
+            Mark checked
+          </Button>
+          <Button disabled={q.review === 'rejected'} onClick={() => void update(clips.reviewQuestion(clip.clipId, q.questionId, 'rejected'))}>
+            Reject
+          </Button>
+        </div>
+      </details>
+    </div>
   );
 }

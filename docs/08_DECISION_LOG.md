@@ -716,3 +716,9 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 영향을 받는 문서 및 코드: clips.ts(maskedTokens), Clips.tsx, tests/unit/clips.test.ts, tests/e2e/clips.spec.ts, docs/16
 확인자: 사용자
 
+날짜: 2026-12-14
+결정 ID: D-053
+상태: 프로토타입 (외부 AI 미연결, 유료 호출 0회)
+결정 내용: 쇼츠 영상 문제 자동 생성에 한해 외부 LLM 호출 정책의 예외를 둔다 (사용자 요청). 1) 범위: 대본이 준비된 뒤 학습자가 "Make questions with AI"를 누를 때 서버(server/question_generator.py)가 AI 서비스를 1회 호출한다. 문제를 다시 풀 때, 단어 학습·복습·온보딩 등 다른 기능에서는 호출하지 않는다. 기존 "실시간 LLM/AI 호출 금지"(CLAUDE.md, docs/01·02·03·05)는 그 밖의 모든 기능에 그대로 유지된다. 2) 키: 서버 환경(ANTHROPIC_API_KEY 또는 ant auth login)에서만 읽는다. 앱·로그·Git에 넣지 않는다. 3) 전송 데이터: 욕설 목록에 걸리지 않은 대본 줄의 번호와 글만. 시각·제목·영상 ID·학습자 답은 보내지 않는다. 4) 문제: 영상당 최대 3개, "영상에서 실제로 들은 형태" 4지선다. 한 문제 한 목표(조사/어미/문법/단어). 빈칸은 원본 줄의 글자 위치(charStart–charEnd)라 어절 안의 조사·어미만 가릴 수 있다. 5) 앱의 자동 검사(src/domain/clips/questions.ts): 해당 위치 글자 = 정답, 범위가 글 안이고 비어 있지 않음, 보기 4개·중복 없음·정답 정확히 1회, 필수 항목, 시각이 원본 줄과 일치, 원본 줄이 수정되면 무효, 욕설 줄 제외, 겹침 제외, 3개 초과 제외. 원문·시각은 AI 출력이 아니라 대본에서 복사한다. 검사를 통과해도 번역·설명·보기의 적절성은 보장하지 않는다. 6) 표시: 모든 문항에 "AI-generated · not reviewed" 또는 "Test input, not AI-generated"를 표시하고, Review에서 "Mark checked"를 눌러야 "checked by you"가 된다. 3개보다 적으면 생성기가 준 이유와 검사 탈락 수를 보인다. 7) 미완료: 업체 이용 조건, 대본 외부 전송에 따른 데이터 보관·개인정보 검토, 비용 승인, SDK 설치. 현재 서버에는 anthropic 패키지와 키가 없어 생성 요청은 "not set up" 오류로 끝난다. 8) 기존 수동 빈칸·저장 자료는 그대로(Clip에 questions·generation 필드만 추가, DB 버전 변경 없음).
+영향을 받는 문서 및 코드: server/question_generator.py, server/transcribe_server.py(POST /questions), src/domain/clips/questions.ts, src/data/clips.ts, Clips.tsx, tests(questions.test.ts, test_transcribe_server.py, clips.spec.ts), docs/16, server/README.md
+확인자: 사용자 확인 필요 (정책 예외, 비용, 데이터 전송)
