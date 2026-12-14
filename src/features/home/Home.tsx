@@ -136,6 +136,9 @@ export function Home() {
             </Button>
           )}
         </div>
+        <Link to="/clips" className="btn btn-plain flex min-h-13 w-full items-center justify-center">
+          Learn from a YouTube Short
+        </Link>
         {!todayOpen &&
           (settings.plan === "free" ? (
             <Link to="/profile/plans" className="btn btn-plain flex min-h-13 w-full items-center justify-center">

@@ -1,3 +1,4 @@
+import { createClips } from '../data/clips';
 import { content } from '../data/content';
 import { createDb } from '../data/db';
 import { createGrowth } from '../data/growth';
@@ -10,3 +11,4 @@ export const study = createStudy(db, content);
 export const onboarding = createOnboarding(db, study);
 export const growth = createGrowth(db, content);
 export const records = createRecords(db, content, study);
+export const clips = createClips(db);

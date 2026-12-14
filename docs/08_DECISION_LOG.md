@@ -687,3 +687,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 점프·대기 동작을 만든다 (사용자 결정): 오르기 점프(웅크림→도약→공중→낙하→착지, 도약 때 웃는 표정), 대기(호흡·눈 깜빡임), 탭하면 제자리 점프, 착지 먼지. 속도는 계단당 0.4초 그대로. 프레임은 SPRITE를 코드로 변형해 만든다. 이번 커밋까지: 프레임 생성 코드(traveler-frames.ts)와 시안(docs/design/phase13-jump-frames.html)만 있고 앱 동작에는 아직 연결하지 않았다. 남은 일: stair-art.ts·StairWorld.tsx 연결, 탭 점프, 먼지, 프레임 단위 테스트.
 영향을 받는 문서 및 코드: traveler-frames.ts (연결은 다음 단계)
 확인자: 사용자
+
+날짜: 2026-12-14
+결정 ID: D-049
+상태: 합의 (구현·로컬 검증 완료, 공개 배포 미정)
+결정 내용: 유튜브 쇼츠로 배우는 새 학습 경로를 기존 앱에 추가한다 (사용자 승인). 1) MVP 범위 변경: 영상 대본화용 음성 인식과 대본 처리 서버를 넣는다. 학습자 발음 평가(음성 인식 제외 항목)와 학습 기록 서버 동기화는 계속 제외한다. 2) 대본: ReelDigest(yt-dlp로 음성 다운로드 + faster-whisper medium, CPU int8, ko)를 쓰는 로컬 Python 서버(server/transcribe_server.py, 표준 라이브러리만). 링크는 youtube.com/shorts/ 만, 길이 180초 이하. 오디오는 받아쓰기 후 바로 지운다. 3) 재생: 공식 임베드 플레이어(youtube.com/embed). 4) 빈칸: 방식 A. 학습자가 줄을 골라 어절 하나 또는 이어진 구간을 빈칸으로 만든다. 고른 원문과 같아야 정답(띄어쓰기·문장부호 무시), 활용형·유의어 미지원. 자동 추천은 미구현. 5) 상태 구분: 준비 중(대기/음성 받는 중/받아쓰는 중), 서버 연결 안 됨, 영상 접근 실패, 음성 없음, 대본 실패, 서버 재시작으로 작업 분실. 6) 저장: DB v6 새 테이블 clips만 추가. FSRS·복습·보상과 연결하지 않음(연결 가능성은 미검토). 7) 정책: yt-dlp 다운로드는 유튜브 약관상 명시 허용 방식이 아니다. 기술적으로 된다고 공개·상용 이용이 허용된 것이 아니다. 상세: docs/16_SHORTS.md
+영향을 받는 문서 및 코드: docs/01, docs/05, docs/16, server/, src/domain/clips, src/data/clips.ts, src/data/db.ts(v6), src/features/clips, App.tsx, Home.tsx, tests(clips*.test.ts, clips.spec.ts)
+확인자: 사용자

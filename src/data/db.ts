@@ -1,4 +1,5 @@
 import { Dexie, type EntityTable } from 'dexie';
+import type { Clip } from './clips';
 import type {
   Achievement,
   CueCarry,
@@ -32,6 +33,7 @@ export type KorvocaDb = Dexie & {
   achievements: EntityTable<Achievement, 'badgeId'>;
   leagueWeeks: EntityTable<LeagueWeek, 'weekKey'>;
   reports: EntityTable<ProblemReport, 'reportId'>;
+  clips: EntityTable<Clip, 'clipId'>;
 };
 
 export function createDb(name = 'korvoca'): KorvocaDb {
@@ -84,6 +86,8 @@ export function createDb(name = 'korvoca'): KorvocaDb {
   db.version(4).stores({ diagnoses: 'diagnosisId, status' });
   // 5: problem reports (Phase 7, D-023). A new table only.
   db.version(5).stores({ reports: 'reportId, at' });
+  // 6: study material from YouTube Shorts (D-049). A new table only; word study data is not touched.
+  db.version(6).stores({ clips: 'clipId, createdAt' });
   return db;
 }
 
