@@ -87,8 +87,13 @@ export function LessonPage() {
   const lesson = lessonFor(videoId);
   const [seek, setSeek] = useState<Seek | null>(null);
   const [playerError, setPlayerError] = useState<number | null>(null);
-  const player = useRangePlayer(seek?.n ?? 0, setPlayerError);
   const [index, setIndex] = useState(0);
+  // Each sentence plays by itself and stops at its end, so the learner answers right after hearing it.
+  // Browsers may block sound before any tap on the page (e.g. opening the link directly); Listen still works then.
+  const player = useRangePlayer(seek?.n ?? 0, setPlayerError, () => {
+    const q = lesson?.questions[index];
+    if (q) player.play(q.start, q.end);
+  });
 
   if (!lesson)
     return (
@@ -138,7 +143,11 @@ export function LessonPage() {
         </p>
       )}
       {q ? (
-        <LessonCard key={q.id} q={q} position={`${index + 1} / ${lesson.questions.length}`} onPlay={play} onNext={() => setIndex(index + 1)} />
+        <LessonCard key={q.id} q={q} position={`${index + 1} / ${lesson.questions.length}`} onPlay={play} onNext={() => {
+            const next = lesson.questions[index + 1];
+            setIndex(index + 1);
+            if (next) play(next.start, next.end);
+          }} />
       ) : (
         <div className="study-card space-y-2 text-center">
           <p className="font-bold">You finished all {lesson.questions.length} sentences.</p>

@@ -44,13 +44,15 @@ test('a first-time visitor opens the prepared lesson from a watch link with no s
   await expect(page.getByTestId('lesson-sentence')).toContainText("In court, too, you have to read the judge's mood carefully.");
   expect(await outsideChoices(page)).not.toContain('눈치를');
 
-  // Listen plays the sentence's own range in the original video, through the player API, and stops at its end.
-  await expect.poll(() => page.evaluate(() => 'YT' in window)).toBe(true);
-  await page.waitForTimeout(200);
+  // The first sentence plays by itself once the player is ready, through the player API, and stops at its end.
+  const paused = () => page.evaluate(() => (window as unknown as { __paused?: number }).__paused);
+  const calls = () => page.evaluate(() => (window as unknown as { __calls: unknown[] }).__calls);
+  await expect.poll(paused, { timeout: 8000 }).toBeGreaterThan(1.62);
+  expect(await paused()).toBeLessThan(1.72); // the next phrase starts at ~1.75 s
+  expect(await calls()).toEqual([['seekTo', 0], ['play']]);
+  // Listen plays it again.
   await page.getByRole('button', { name: '▶ Listen to this sentence' }).click();
-  await expect.poll(() => page.evaluate(() => (window as unknown as { __paused?: number }).__paused), { timeout: 8000 }).toBeGreaterThan(1.62);
-  expect(await page.evaluate(() => (window as unknown as { __paused: number }).__paused)).toBeLessThan(1.72); // the next phrase starts at ~1.75 s
-  expect(await page.evaluate(() => (window as unknown as { __calls: unknown[] }).__calls)).toEqual([['seekTo', 0], ['play']]);
+  await expect.poll(calls).toEqual([['seekTo', 0], ['play'], ['seekTo', 0], ['play']]);
 
   const choices = page.getByRole('group', { name: 'Choices' });
   await choices.getByRole('button', { name: '기분을' }).click();
@@ -62,6 +64,7 @@ test('a first-time visitor opens the prepared lesson from a watch link with no s
 
   await page.getByRole('button', { name: 'Next sentence ›' }).click();
   await expect(page.getByTestId('position')).toHaveText('2 / 3');
+  await expect.poll(calls).toContainEqual(['seekTo', 20.05]); // the next sentence plays by itself too
   expect(await outsideChoices(page)).not.toContain('여쭤봐도');
   await page.getByRole('button', { name: 'Show answer' }).click();
   await expect(page.getByRole('status')).toContainText('The answer is 여쭤봐도.');

@@ -44,10 +44,13 @@ export function loadYouTubeApi(): Promise<YTNamespace> {
 /**
  * Plays a time range of the embedded video and pauses at its fractional end (D-054).
  * `onError` gets the player's error code (e.g. 101/150: the owner does not allow embedding).
+ * `onReady` runs once the player can take calls.
  */
-export function useRangePlayer(embed: number, onError?: (code: number) => void) {
+export function useRangePlayer(embed: number, onError?: (code: number) => void, onReady?: () => void) {
   const error = useRef(onError);
   error.current = onError;
+  const ready = useRef(onReady);
+  ready.current = onReady;
   const frame = useRef<HTMLIFrameElement>(null);
   const api = useRef<YTPlayer | null>(null);
   const range = useRef<{ end: number; since: number } | null>(null);
@@ -71,7 +74,7 @@ export function useRangePlayer(embed: number, onError?: (code: number) => void) 
         if (gone || !frame.current) return;
         const p = new YT.Player(frame.current, {
           events: {
-            onReady: () => void (api.current = p),
+            onReady: () => ((api.current = p), ready.current?.()),
             onError: ({ data }) => error.current?.(data),
             onStateChange: ({ data }) => {
               if (data === PLAYING) return stopAtEnd();
