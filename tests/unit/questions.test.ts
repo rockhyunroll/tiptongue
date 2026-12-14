@@ -110,9 +110,121 @@ test('test input goes through the same checks and is labelled as test, not AI', 
 
 test('unanswered answers are hidden in the transcript text without changing its word count', async () => {
   const { hideAnswers } = await import('../../src/domain/clips/questions');
-  const [q] = acceptQuestions({ questions: [particle], note: '' }, lines, gen, id).questions;
+  const [raw] = acceptQuestions({ questions: [particle], note: '' }, lines, gen, id).questions;
+  expect(hideAnswers(lines, 0, [raw!])).toBe(lines[0]!.text); // unchecked questions are not answerable, nothing to hide
+  const q = { ...raw!, review: 'approved' as const };
   expect(hideAnswers(lines, 0, [q!])).toBe('저는 승소율＿ 매우 높죠');
   expect(hideAnswers(lines, 0, [{ ...q!, correct: true }])).toBe(lines[0]!.text);
   expect(hideAnswers(lines, 0, [{ ...q!, review: 'rejected' }])).toBe(lines[0]!.text);
   expect(hideAnswers(lines, 1, [q!])).toBe(lines[1]!.text);
+});
+
+// --- D-053 protection: existing questions, answers and reviews are never lost to a failed, empty or late generation.
+
+const grammar = { ...particle, line: 1, charStart: 5, charEnd: 6, answer: '적', choices: ['적', '줄', '수', '데'], targetType: 'grammar', target: '-ㄴ 적 있다' };
+
+/** A fetcher whose answer arrives only when release() is called, to act while the request is in flight. */
+function deferred() {
+  let release!: (r: Response) => void;
+  const fetcher = (() => new Promise<Response>((ok) => (release = ok))) as typeof fetch;
+  return { fetcher, release: (status: number, body: unknown) => release(new Response(JSON.stringify(body), { status })) };
+}
+
+test('a failed, empty or all-invalid generation keeps existing questions, answers and reviews', async () => {
+  let res: () => Promise<Response> = () => reply(200, { model: 'm', usage: { inputTokens: 10, outputTokens: 20 }, output: { questions: [particle, grammar], note: '' } });
+  const { db, clips } = await readyClip((() => res()) as typeof fetch, 'keep-on-fail');
+  const first = (await clips.generateQuestions('c'))!;
+  const [a, b] = first.questions!;
+  await clips.reviewQuestion('c', a!.questionId, 'approved');
+  await clips.answerQuestion('c', a!.questionId, '이');
+  const before = (await clips.get('c'))!.questions;
+
+  for (const next of [
+    () => reply(503, { error: { kind: 'generator_not_configured', message: 'no model' } }),
+    () => reply(502, { error: { kind: 'generation_failed', message: 'x' }, model: 'm', usage: { inputTokens: 5, outputTokens: 1 } }),
+    () => reply(200, { model: 'm', output: { questions: [], note: 'nothing usable' } }),
+    () => reply(200, { model: 'm', output: { questions: [{ ...particle, answer: 'x' }], note: '' } }),
+    () => reply(200, { model: 'm', output: 'garbage' }),
+    () => Promise.reject(new TypeError('offline')),
+  ]) {
+    res = next;
+    expect((await clips.generateQuestions('c'))!.questions).toEqual(before);
+  }
+  const failed = (await clips.get('c'))!;
+  expect(failed.generation).toMatchObject({ ok: false, kind: 'server_unreachable' });
+  expect(b!.review).toBe('unreviewed');
+  await db.delete();
+});
+
+test('a successful generation keeps checked questions (with answers) and replaces only unchecked ones; the usage is kept', async () => {
+  let output: object = { questions: [particle, grammar], note: '' };
+  const { db, clips } = await readyClip((() => reply(200, { model: 'm-served', usage: { inputTokens: 1200, outputTokens: 900 }, output })) as typeof fetch, 'replace');
+  const [a, b] = (await clips.generateQuestions('c'))!.questions!;
+  await clips.reviewQuestion('c', a!.questionId, 'approved');
+  await clips.answerQuestion('c', a!.questionId, '이');
+  await clips.answerQuestion('c', b!.questionId, '줄');
+
+  // The new set repeats the checked particle (overlap → dropped) and brings one new question.
+  output = { questions: [particle, { ...grammar, charStart: 0, charEnd: 1, answer: '나', choices: ['나', '너', '저', '우리'] }], note: '' };
+  const c = (await clips.generateQuestions('c'))!;
+  expect(c.questions!.map((q) => [q.answer, q.review, q.tried])).toEqual([
+    ['이', 'approved', '이'],
+    ['나', 'unreviewed', null],
+  ]);
+  expect(c.generation).toMatchObject({ ok: true, added: 1, replaced: 1, rejected: [{ index: 0 }], usage: { model: 'm-served', inputTokens: 1200, outputTokens: 900 } });
+  await db.delete();
+});
+
+test('a late answer never overwrites what changed meanwhile, and is not used if the transcript changed', async () => {
+  const d = deferred();
+  const { db, clips } = await readyClip(d.fetcher, 'late');
+  // Earlier state: one checked question and one manual blank.
+  await clips.loadTestQuestions('c', JSON.stringify({ questions: [particle], note: '' }));
+  const q = (await clips.get('c'))!.questions![0]!;
+  await clips.reviewQuestion('c', q.questionId, 'approved');
+
+  // Request in flight → the learner answers, adds a blank, then the server answers.
+  const pending = clips.generateQuestions('c');
+  await clips.answerQuestion('c', q.questionId, '이');
+  await clips.addBlank('c', 1, 1, 1);
+  d.release(200, { model: 'm', output: { questions: [grammar], note: '' } });
+  const after = (await pending)!;
+  expect(after.questions!.map((x) => [x.answer, x.tried])).toEqual([
+    ['이', '이'],
+    ['적', null],
+  ]);
+  expect(after.blanks).toHaveLength(1);
+
+  // Request in flight → a line is fixed → the answer is not used; the fix, answers and blanks stay.
+  const d2 = deferred();
+  const late = createClips(db, 'http://srv', d2.fetcher);
+  const pending2 = late.generateQuestions('c');
+  await late.editLine('c', 2, '아 진짜');
+  d2.release(200, { model: 'm', output: { questions: [{ ...grammar, charStart: 0, charEnd: 1, answer: '나', choices: ['나', '너', '저', '우리'] }], note: '' } });
+  const final = (await pending2)!;
+  expect(final.generation).toMatchObject({ ok: false, kind: 'transcript_changed' });
+  expect(final.lines[2]!.text).toBe('아 진짜');
+  expect(final.questions).toEqual(after.questions);
+  expect(final.blanks).toEqual(after.blanks);
+
+  // A failure arriving late also keeps everything done meanwhile.
+  const d3 = deferred();
+  const third = createClips(db, 'http://srv', d3.fetcher);
+  const pending3 = third.generateQuestions('c');
+  await third.reviewQuestion('c', after.questions![1]!.questionId, 'rejected');
+  d3.release(502, { error: { kind: 'generation_failed', message: 'x' } });
+  expect((await pending3)!.questions![1]!.review).toBe('rejected');
+  await db.delete();
+});
+
+test('a Short saved before D-053 (no questions fields) keeps its lines and blanks through a generation', async () => {
+  const { db, clips } = await readyClip((() => reply(200, { model: 'm', output: { questions: [grammar], note: '' } })) as typeof fetch, 'old-format');
+  await clips.addBlank('c', 0, 3, 3);
+  const old = (await clips.get('c'))!;
+  expect(old.questions).toBeUndefined();
+  const c = (await clips.generateQuestions('c'))!;
+  expect(c.lines).toEqual(old.lines);
+  expect(c.blanks).toEqual(old.blanks);
+  expect(c.questions).toHaveLength(1);
+  await db.delete();
 });

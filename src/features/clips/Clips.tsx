@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button } from '../../components/ui';
 import type { Clip, ClipErrorKind, GenerationErrorKind } from '../../data/clips';
 import { eojeols, maskedTokens, shortsId, type Token } from '../../domain/clips/clips';
-import { hideAnswers, MAX_QUESTIONS, questionProblems, usable, type ShortQuestion } from '../../domain/clips/questions';
+import { hideAnswers, MAX_QUESTIONS, questionProblems, replaceable, type ShortQuestion } from '../../domain/clips/questions';
 import { utterances } from '../../domain/clips/utterances';
 import { clips } from '../app-study';
 
@@ -493,6 +493,7 @@ const GEN_ERRORS: Record<GenerationErrorKind, string> = {
   server_unreachable: 'Could not reach the server.',
   generator_not_configured: 'Automatic questions are not set up on the server yet (no AI service connected).',
   generation_failed: 'The AI service could not make questions this time.',
+  transcript_changed: 'The transcript was changed while the questions were being made, so they were not used.',
 };
 
 /** Automatic listening questions (D-053): max 3 per video, from transcript lines as they are. */
@@ -501,28 +502,42 @@ function Questions({ clip, onPlay, update }: { clip: Clip; onPlay: (start: numbe
   const [json, setJson] = useState('');
   const qs = clip.questions ?? [];
   const g = clip.generation;
-  const shown = qs.filter((q) => usable(q, clip.lines));
-  const run = (p: Promise<Clip | undefined>) => (setBusy(true), void update(p).finally(() => setBusy(false)));
+  const replacing = replaceable(qs).length;
+  const run = (p: () => Promise<Clip | undefined>) => {
+    if (replacing && !window.confirm(`Questions you checked are kept. ${replacing} unchecked question(s) and their answers will be replaced if new questions pass the checks. Continue?`)) return;
+    setBusy(true);
+    void update(p()).finally(() => setBusy(false));
+  };
   return (
     <section data-testid="questions" aria-label="Listening questions" className="card space-y-3">
       <h2 className="font-bold">Listening questions</h2>
       <p className="text-sm text-slate-600">Each question asks what was actually said in the video. Play the line, then pick the form you heard.</p>
       {g && !g.ok && (
         <p role="alert" data-testid="generation-error" className="text-sm text-red-700">
-          {GEN_ERRORS[g.kind]} <span className="text-xs break-words text-slate-500">({g.message})</span>
+          {GEN_ERRORS[g.kind]} Existing questions were not changed. <span className="text-xs break-words text-slate-500">({g.message})</span>
         </p>
       )}
-      {g?.ok && shown.length < MAX_QUESTIONS && (
+      {g?.ok && (
         <p data-testid="generation-note" className="text-sm text-slate-600">
-          {shown.length === 0 ? 'No questions could be made.' : `Only ${shown.length} question${shown.length > 1 ? 's' : ''} could be made.`}{' '}
-          {g.note || 'No reason was given.'}
+          {g.added === 0 ? 'No new questions could be made; existing questions were not changed.' : `${g.added} new question${g.added > 1 ? 's' : ''}${g.replaced ? `, replacing ${g.replaced} unchecked` : ''}.`}{' '}
+          {g.added < MAX_QUESTIONS && (g.note || 'No reason was given.')}
           {g.rejected.length > 0 && ` ${g.rejected.length} failed the automatic checks.`}
+        </p>
+      )}
+      {g?.usage && (
+        <p data-testid="generation-usage" className="text-xs text-slate-500">
+          Last AI call: {g.usage.model ?? 'unknown model'} · {g.usage.inputTokens ?? '?'} input / {g.usage.outputTokens ?? '?'} output tokens
         </p>
       )}
       {qs.map((q) => (
         <QuestionCard key={q.questionId} clip={clip} q={q} onPlay={onPlay} update={update} />
       ))}
-      <Button disabled={busy} onClick={() => run(clips.generateQuestions(clip.clipId))}>
+      {replacing > 0 && (
+        <p className="text-xs text-slate-500">
+          Making questions again keeps the ones you checked and replaces the {replacing} unchecked one(s), with their answers, only if new questions pass the checks.
+        </p>
+      )}
+      <Button disabled={busy} onClick={() => run(() => clips.generateQuestions(clip.clipId))}>
         {busy ? 'Making questions…' : qs.length ? 'Make questions again (replaces these)' : 'Make questions with AI'}
       </Button>
       <p className="text-xs text-slate-500">
@@ -534,7 +549,7 @@ function Questions({ clip, onPlay, update }: { clip: Clip; onPlay: (start: numbe
           Test questions JSON
           <textarea className="mt-1 w-full rounded-xl border border-slate-300 p-2 font-mono text-xs" rows={4} value={json} onChange={(e) => setJson(e.target.value)} />
         </label>
-        <Button disabled={busy || !json.trim()} onClick={() => run(clips.loadTestQuestions(clip.clipId, json))}>
+        <Button disabled={busy || !json.trim()} onClick={() => run(() => clips.loadTestQuestions(clip.clipId, json))}>
           Load test questions
         </Button>
       </details>
@@ -549,13 +564,15 @@ function origin(q: ShortQuestion) {
 
 function QuestionCard({ clip, q, onPlay, update }: { clip: Clip; q: ShortQuestion; onPlay: (start: number, end: number) => void; update: Update }) {
   const problems = questionProblems(q, clip.lines);
-  const ok = problems.length === 0 && q.review !== 'rejected';
+  // Only questions the owner checked are answerable (D-053); the rest are shown for review only.
+  const ok = problems.length === 0 && q.review === 'approved';
   return (
     <div data-testid="question" className={`study-card space-y-2 ${q.correct ? 'ok' : ''}`}>
       <p data-testid="question-origin" className="text-xs font-bold text-amber-800">
         {q.review === 'rejected' ? 'Rejected in review' : origin(q)}
       </p>
-      {!ok && problems.length > 0 && <p className="text-sm text-red-700">Not used: {problems.join('; ')}.</p>}
+      {problems.length > 0 && <p className="text-sm text-red-700">Not used: {problems.join('; ')}.</p>}
+      {problems.length === 0 && q.review === 'unreviewed' && <p className="text-sm text-slate-600">Not shown as a question until you check it in Review.</p>}
       {ok && (
         <>
           <p className="text-sm font-bold">What did you hear?</p>
@@ -581,7 +598,6 @@ function QuestionCard({ clip, q, onPlay, update }: { clip: Clip; q: ShortQuestio
                 <>
                   <p className="text-sm">{q.translationEn}</p>
                   <p className="text-sm text-slate-600">{q.explanationEn}</p>
-                  {q.review !== 'approved' && <p className="text-xs text-slate-500">Translation and explanation are not checked yet and may be wrong.</p>}
                 </>
               )}
             </div>

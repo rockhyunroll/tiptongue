@@ -52,12 +52,43 @@ class QuestionGeneratorTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 clean_lines(body)
 
-    def test_not_configured_without_sdk(self):
+    def test_no_call_without_model_or_key(self):
+        import os
         import sys
         from unittest import mock
 
         import question_generator
 
-        with mock.patch.dict(sys.modules, {"anthropic": None}):
-            with self.assertRaises(question_generator.NotConfigured):
-                question_generator.generate([{"line": 0, "text": "안녕하세요"}])
+        fake = mock.MagicMock()  # stands in for the SDK: must never be reached
+        line = [{"line": 0, "text": "안녕하세요"}]
+        for env in [{}, {"KORVOCA_QUESTION_MODEL": "m"}, {"ANTHROPIC_API_KEY": "k"}, {"KORVOCA_QUESTION_MODEL": " ", "ANTHROPIC_API_KEY": "k"}]:
+            with mock.patch.dict(os.environ, env, clear=True), mock.patch.dict(sys.modules, {"anthropic": fake}):
+                with self.assertRaises(question_generator.NotConfigured):
+                    question_generator.generate(line)
+        fake.Anthropic.assert_not_called()
+        with mock.patch.dict(os.environ, {"KORVOCA_QUESTION_MODEL": "m", "ANTHROPIC_API_KEY": "k"}, clear=True), mock.patch.dict(sys.modules, {"anthropic": None}):
+            with self.assertRaisesRegex(question_generator.NotConfigured, "not installed"):
+                question_generator.generate(line)
+
+    def test_request_has_set_model_no_fallback_and_reports_usage(self):
+        import json
+        import os
+        import sys
+        from types import SimpleNamespace as NS
+        from unittest import mock
+
+        import question_generator
+
+        fake = mock.MagicMock()
+        text = json.dumps({"questions": [], "note": "none"})
+        fake.Anthropic.return_value.messages.create.return_value = NS(
+            stop_reason="end_turn", model="m-served", usage=NS(input_tokens=1200, output_tokens=900), content=[NS(type="text", text=text)]
+        )
+        with mock.patch.dict(os.environ, {"KORVOCA_QUESTION_MODEL": "m", "ANTHROPIC_API_KEY": "k"}, clear=True), mock.patch.dict(sys.modules, {"anthropic": fake}):
+            result = question_generator.generate([{"line": 0, "text": "안녕하세요"}])
+        kwargs = fake.Anthropic.return_value.messages.create.call_args.kwargs
+        self.assertEqual(kwargs["model"], "m")
+        self.assertNotIn("fallbacks", kwargs)
+        self.assertNotIn("betas", kwargs)
+        self.assertEqual(fake.Anthropic.call_args.kwargs["max_retries"], 0)
+        self.assertEqual(result, {"output": {"questions": [], "note": "none"}, "model": "m-served", "usage": {"inputTokens": 1200, "outputTokens": 900}, "stopReason": "end_turn"})

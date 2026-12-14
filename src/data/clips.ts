@@ -1,5 +1,5 @@
 import { blankParts, checkClipAnswer, shortsId } from '../domain/clips/clips';
-import { acceptQuestions, eligibleLines, type Rejected, type ShortQuestion } from '../domain/clips/questions';
+import { acceptQuestions, eligibleLines, mergeQuestions, type Rejected, type ShortQuestion } from '../domain/clips/questions';
 import type { KorvocaDb } from './db';
 
 // Study material made from a YouTube Short (D-049). Stored in its own table; it never touches word study,
@@ -49,13 +49,26 @@ export interface Clip {
   /** Automatic questions (D-053). Missing on clips saved before D-053; treated as none. */
   questions?: ShortQuestion[];
   /** Result of the last generation request, so a failure or a short list can be explained. */
-  generation?: { ok: true; at: number; note: string; rejected: Rejected[] } | { ok: false; at: number; kind: GenerationErrorKind; message: string };
+  generation?: GenerationResult;
 }
+
+/** Usage the server reported for one AI call, so cost can be checked. */
+export interface GenerationUsage {
+  model: string | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+}
+
+export type GenerationResult = (
+  | { ok: true; added: number; replaced: number; note: string; rejected: Rejected[] }
+  | { ok: false; kind: GenerationErrorKind; message: string }
+) & { at: number; source: 'ai' | 'test'; usage?: GenerationUsage };
 
 export type GenerationErrorKind =
   | 'server_unreachable' // the server did not answer
-  | 'generator_not_configured' // the server has no AI service set up (no key or SDK)
-  | 'generation_failed'; // the AI service failed or refused
+  | 'generator_not_configured' // the server has no model, key or SDK set up: nothing was called
+  | 'generation_failed' // the AI service failed or refused
+  | 'transcript_changed'; // the transcript was edited while waiting: the answer was not used
 
 interface Job {
   status: 'queued' | 'processing' | 'done' | 'failed';
@@ -70,8 +83,23 @@ export const SERVER = (import.meta.env.VITE_TRANSCRIPT_SERVER as string | undefi
 
 export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetch = (...a) => fetch(...a)) {
   const save = (clip: Clip) => db.clips.put(clip).then(() => clip);
-  const keep = (clip: Clip, r: ReturnType<typeof acceptQuestions>) =>
-    save({ ...clip, questions: r.questions, generation: { ok: true, at: Date.now(), note: r.note, rejected: r.rejected } });
+  /** Read-modify-write of one clip in a single transaction, so changes made meanwhile are never overwritten. */
+  const patch = (clipId: string, change: (clip: Clip) => Clip) =>
+    db.transaction('rw', db.clips, async () => {
+      const clip = await db.clips.get(clipId);
+      return clip && save(change(clip));
+    });
+  /** Stores checked generator output on the clip as it is NOW; existing questions follow mergeQuestions. */
+  const store = (clipId: string, raw: unknown, source: 'ai' | 'test', sentLines: string, usage?: GenerationUsage) =>
+    patch(clipId, (clip) => {
+      const at = Date.now();
+      if (linesKey(clip) !== sentLines)
+        return { ...clip, generation: { ok: false, at, source, usage, kind: 'transcript_changed', message: 'The transcript changed while the questions were being made.' } };
+      const kept = (clip.questions ?? []).filter((q) => q.review === 'approved');
+      const r = acceptQuestions(raw, clip.lines, { kind: source, model: usage?.model ?? null, createdAt: at }, undefined, kept);
+      const m = mergeQuestions(clip.questions ?? [], r.questions);
+      return { ...clip, questions: m.questions, generation: { ok: true, at, source, usage, added: r.questions.length, replaced: m.replaced, note: r.note, rejected: r.rejected } };
+    });
 
   return {
     list: () => db.clips.orderBy('createdAt').reverse().toArray(),
@@ -155,7 +183,10 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
     async generateQuestions(clipId: string) {
       const clip = await db.clips.get(clipId);
       if (!clip || clip.status !== 'ready') return clip;
-      const fail = (kind: GenerationErrorKind, message: string) => save({ ...clip, generation: { ok: false, at: Date.now(), kind, message } });
+      const sent = linesKey(clip);
+      // A failure only records what happened; questions, answers and reviews are left as they are.
+      const fail = (kind: GenerationErrorKind, message: string, usage?: GenerationUsage) =>
+        patch(clipId, (c) => ({ ...c, generation: { ok: false, at: Date.now(), source: 'ai', usage, kind, message } }));
       let res: Response;
       try {
         res = await fetcher(`${server}/questions`, {
@@ -167,8 +198,9 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
         return fail('server_unreachable', 'Could not reach the server.');
       }
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) return fail(body.error?.kind === 'generator_not_configured' ? 'generator_not_configured' : 'generation_failed', body.error?.message ?? `HTTP ${res.status}`);
-      return keep(clip, acceptQuestions(body.output, clip.lines, { kind: 'ai', model: body.model ?? null, createdAt: Date.now() }));
+      const usage: GenerationUsage | undefined = body.model || body.usage ? { model: body.model ?? null, inputTokens: body.usage?.inputTokens ?? null, outputTokens: body.usage?.outputTokens ?? null } : undefined;
+      if (!res.ok) return fail(body.error?.kind === 'generator_not_configured' ? 'generator_not_configured' : 'generation_failed', body.error?.message ?? `HTTP ${res.status}`, usage);
+      return store(clipId, body.output, 'ai', sent, usage);
     },
 
     /** Loads hand-written test questions through the same checks. They are labelled as test input, never as AI output. */
@@ -181,7 +213,7 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
       } catch {
         raw = null;
       }
-      return keep(clip, acceptQuestions(raw, clip.lines, { kind: 'test', model: null, createdAt: Date.now() }));
+      return store(clipId, raw, 'test', linesKey(clip));
     },
 
     async reviewQuestion(clipId: string, questionId: string, review: ShortQuestion['review']) {
@@ -202,5 +234,8 @@ export function createClips(db: KorvocaDb, server = SERVER, fetcher: typeof fetc
     },
   };
 }
+
+/** The transcript as it affects questions: any change to a line's text or time changes this. */
+const linesKey = (clip: Clip) => JSON.stringify(clip.lines.map((l) => [l.start, l.end, l.text]));
 
 export type Clips = ReturnType<typeof createClips>;

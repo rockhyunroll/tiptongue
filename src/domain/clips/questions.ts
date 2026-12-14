@@ -89,7 +89,14 @@ export interface Rejected {
  * Turns generator output into stored questions: the first MAX_QUESTIONS that pass every check.
  * Nothing in the output is trusted: the source text and times are copied from the transcript, not from the generator.
  */
-export function acceptQuestions(raw: unknown, lines: readonly Line[], generator: ShortQuestion['generator'], newId: () => string = () => crypto.randomUUID()) {
+export function acceptQuestions(
+  raw: unknown,
+  lines: readonly Line[],
+  generator: ShortQuestion['generator'],
+  newId: () => string = () => crypto.randomUUID(),
+  /** Questions that stay (checked ones): they count toward the limit and new ones may not overlap them. */
+  kept: readonly ShortQuestion[] = [],
+) {
   const parsed = output.safeParse(raw);
   if (!parsed.success) return { questions: [] as ShortQuestion[], rejected: [{ index: -1, problems: ['output is not { questions: [...] }'] }], note: '' };
   const questions: ShortQuestion[] = [];
@@ -100,16 +107,28 @@ export function acceptQuestions(raw: unknown, lines: readonly Line[], generator:
     const l = lines[d.data.line];
     const q = { ...d.data, choices: d.data.choices.map((c) => c.trim()), sourceText: l?.text ?? '', start: l?.start ?? NaN, end: l?.end ?? NaN };
     const problems = questionProblems(q, lines);
-    if (questions.length >= MAX_QUESTIONS) problems.push(`more than ${MAX_QUESTIONS} questions`);
-    if (questions.some((x) => x.line === q.line && x.charStart < q.charEnd && q.charStart < x.charEnd)) problems.push('overlaps another question');
+    if (kept.length + questions.length >= MAX_QUESTIONS) problems.push(`more than ${MAX_QUESTIONS} questions`);
+    if ([...kept, ...questions].some((x) => x.line === q.line && x.charStart < q.charEnd && q.charStart < x.charEnd)) problems.push('overlaps another question');
     if (problems.length) return rejected.push({ index, problems });
     questions.push({ ...q, questionId: newId(), generator, review: 'unreviewed', tried: null, correct: null });
   });
   return { questions, rejected, note: parsed.data.note };
 }
 
-/** A question a learner may see: passes the checks now and was not rejected in review. */
-export const usable = (q: ShortQuestion, lines: readonly Line[]) => q.review !== 'rejected' && questionProblems(q, lines).length === 0;
+/** A question a learner may answer: checked by the owner in review (D-053) and still passing the checks. */
+export const usable = (q: ShortQuestion, lines: readonly Line[]) => q.review === 'approved' && questionProblems(q, lines).length === 0;
+
+/**
+ * What a new generation does to the questions already there (D-053): checked questions always stay;
+ * the rest (unchecked or rejected, with their answers) are replaced only if at least one new question passed.
+ * A failed or empty generation changes nothing.
+ */
+export const replaceable = (questions: readonly ShortQuestion[]) => questions.filter((q) => q.review !== 'approved');
+export function mergeQuestions(existing: readonly ShortQuestion[], fresh: readonly ShortQuestion[]) {
+  if (fresh.length === 0) return { questions: [...existing], replaced: 0 };
+  const kept = existing.filter((q) => q.review === 'approved');
+  return { questions: [...kept, ...fresh], replaced: existing.length - kept.length };
+}
 
 /**
  * A line's text with unanswered question answers replaced by ＿, so the transcript view does not give them away.

@@ -184,13 +184,18 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, json.JSONDecodeError) as e:
             return self._send(400, {"error": {"kind": "invalid_request", "message": str(e)}})
         try:
-            output, model = question_generator.generate(lines)
+            result = question_generator.generate(lines)
         except question_generator.NotConfigured as e:
             return self._send(503, {"error": {"kind": "generator_not_configured", "message": str(e)}})
+        except question_generator.GenerationError as e:
+            print(f"[questions] failed model={e.model} usage={e.usage} {e}", file=sys.stderr)
+            return self._send(502, {"error": {"kind": "generation_failed", "message": str(e)}, "model": e.model, "usage": e.usage})
         except Exception as e:  # the transcript is never printed, only the error type
             print(f"[questions] {type(e).__name__}", file=sys.stderr)
-            return self._send(502, {"error": {"kind": "generation_failed", "message": f"{type(e).__name__}: {str(e)[:200]}"}})
-        self._send(200, {"output": output, "model": model})
+            return self._send(502, {"error": {"kind": "generation_failed", "message": type(e).__name__}})
+        # Usage is logged so cost can be checked; the transcript and key are not.
+        print(f"[questions] model={result['model']} usage={result['usage']} lines={len(lines)}", file=sys.stderr)
+        self._send(200, result)
 
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write("%s %s\n" % (self.log_date_time_string(), fmt % args))

@@ -718,7 +718,15 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 
 날짜: 2026-12-14
 결정 ID: D-053
-상태: 프로토타입 (외부 AI 미연결, 유료 호출 0회)
-결정 내용: 쇼츠 영상 문제 자동 생성에 한해 외부 LLM 호출 정책의 예외를 둔다 (사용자 요청). 1) 범위: 대본이 준비된 뒤 학습자가 "Make questions with AI"를 누를 때 서버(server/question_generator.py)가 AI 서비스를 1회 호출한다. 문제를 다시 풀 때, 단어 학습·복습·온보딩 등 다른 기능에서는 호출하지 않는다. 기존 "실시간 LLM/AI 호출 금지"(CLAUDE.md, docs/01·02·03·05)는 그 밖의 모든 기능에 그대로 유지된다. 2) 키: 서버 환경(ANTHROPIC_API_KEY 또는 ant auth login)에서만 읽는다. 앱·로그·Git에 넣지 않는다. 3) 전송 데이터: 욕설 목록에 걸리지 않은 대본 줄의 번호와 글만. 시각·제목·영상 ID·학습자 답은 보내지 않는다. 4) 문제: 영상당 최대 3개, "영상에서 실제로 들은 형태" 4지선다. 한 문제 한 목표(조사/어미/문법/단어). 빈칸은 원본 줄의 글자 위치(charStart–charEnd)라 어절 안의 조사·어미만 가릴 수 있다. 5) 앱의 자동 검사(src/domain/clips/questions.ts): 해당 위치 글자 = 정답, 범위가 글 안이고 비어 있지 않음, 보기 4개·중복 없음·정답 정확히 1회, 필수 항목, 시각이 원본 줄과 일치, 원본 줄이 수정되면 무효, 욕설 줄 제외, 겹침 제외, 3개 초과 제외. 원문·시각은 AI 출력이 아니라 대본에서 복사한다. 검사를 통과해도 번역·설명·보기의 적절성은 보장하지 않는다. 6) 표시: 모든 문항에 "AI-generated · not reviewed" 또는 "Test input, not AI-generated"를 표시하고, Review에서 "Mark checked"를 눌러야 "checked by you"가 된다. 3개보다 적으면 생성기가 준 이유와 검사 탈락 수를 보인다. 7) 미완료: 업체 이용 조건, 대본 외부 전송에 따른 데이터 보관·개인정보 검토, 비용 승인, SDK 설치. 현재 서버에는 anthropic 패키지와 키가 없어 생성 요청은 "not set up" 오류로 끝난다. 8) 기존 수동 빈칸·저장 자료는 그대로(Clip에 questions·generation 필드만 추가, DB 버전 변경 없음).
-영향을 받는 문서 및 코드: server/question_generator.py, server/transcribe_server.py(POST /questions), src/domain/clips/questions.ts, src/data/clips.ts, Clips.tsx, tests(questions.test.ts, test_transcribe_server.py, clips.spec.ts), docs/16, server/README.md
-확인자: 사용자 확인 필요 (정책 예외, 비용, 데이터 전송)
+상태: 프로토타입, c1480b3 조건부 수용 후 보완 (외부 AI 미연결, 유료 호출 0회, 대본 외부 전송 0회)
+결정 내용: 쇼츠 영상 문제를 AI로 자동 생성한다는 제품 방향은 사용자가 정했다. 특정 업체(현재 연결 코드는 Anthropic)로 타인 영상의 대본을 보내는 것과 유료 호출은 업체 이용 조건·데이터 보관·개인정보·저작권 확인과 사용자 별도 승인 전이다. 기존 단어 학습·복습·온보딩의 "실시간 LLM/AI 호출 금지"(CLAUDE.md, docs/01·02·03·05)는 바꾸지 않는다.
+1) 호출 범위: 대본이 준비된 뒤 사용자가 "Make questions with AI"를 누를 때 서버가 1회 호출. 다시 풀 때·다른 기능에서는 호출하지 않는다.
+2) 비용·모델 통제: 서버 환경변수 KORVOCA_QUESTION_MODEL(기본값 없음)과 ANTHROPIC_API_KEY가 둘 다 있어야 호출한다. 하나라도 없으면 SDK를 부르지 않고 "not set up"으로 끝난다. 다른 모델로의 자동 전환(fallback) 없음, SDK 자동 재시도 0회, 출력 상한 8,000토큰. 응답 모델과 입력·출력 토큰을 앱(Last AI call)과 서버 로그에 남긴다. 대본과 키는 로그에 남기지 않는다.
+3) 전송 데이터: 욕설 목록에 걸리지 않은 대본 줄의 번호와 글만. 시각·제목·영상 ID·학습자 답은 보내지 않는다.
+4) 문제: 영상당 최대 3개, "영상에서 실제로 들은 형태" 4지선다, 한 문제 한 목표, 빈칸은 원본 줄의 글자 위치(어절 안 조사·어미 가능).
+5) 자동 검사: 위치 글자 = 정답, 범위, 보기 4개·중복 없음·정답 1회, 필수 항목, 시각 일치, 원본 줄 수정 시 무효, 욕설 줄 제외, 겹침·3개 초과 제외. 원문·시각은 대본에서 복사. 검사 통과 ≠ 번역·설명·보기가 맞음.
+6) 검수: 출처 표시("AI-generated (모델) · not reviewed" / "Test input, not AI-generated"). 사용자가 Review에서 "Mark checked"를 누른 문제만 풀 수 있고 위 문장에서 정답을 가린다. 미검수 문제는 검수용으로만 보인다.
+7) 기존 자료 보호: 실패·빈 결과·형식 검사 전부 탈락이면 기존 문제·답·검수를 그대로 둔다. 성공하면 확인한 문제(답 포함)는 남기고 미확인 문제(답 포함)만 바꾸며, 그 전에 확인 창으로 알린다. 응답 저장은 그 시점의 자료를 다시 읽어 한 트랜잭션으로 하므로 기다리는 동안의 풀이·검수·빈칸 변경을 덮어쓰지 않는다. 요청 뒤 대본(줄 글·시각)이 바뀌었으면 결과를 쓰지 않고 "transcript_changed"로 표시한다. Clip에 questions·generation 필드만 추가, DB 버전 변경 없음.
+8) 미완료: 업체 이용 조건·데이터 보관 기간, 대본 외부 전송의 개인정보·저작권 검토, 비용 승인, anthropic 패키지 설치(서버 Python = ReelDigest venv).
+영향을 받는 문서 및 코드: server/question_generator.py, server/transcribe_server.py(POST /questions), src/domain/clips/questions.ts, src/data/clips.ts, Clips.tsx, tests(questions.test.ts, test_transcribe_server.py, clips.spec.ts), docs/01, docs/16, server/README.md
+확인자: 사용자 (제품 방향). 업체 전송·유료 호출은 미승인
