@@ -136,15 +136,20 @@
 
 /* On a PC the app sits in a phone-shaped frame; phones keep the full screen. */
 @media (min-width: 640px) and (min-height: 500px) {
+  /* The page itself never scrolls: the frame stays centred and only the screen inside it scrolls. */
   body {
     background: #f2f4f6;
+    margin: 0;
+    height: 100dvh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
   }
   #root {
     /* An iPhone screen's 390 × 844 ratio, shrunk to fit short windows. */
     box-sizing: content-box;
     height: min(844px, calc(100dvh - 3.25rem));
     aspect-ratio: 390 / 844;
-    margin: 1rem auto;
     overflow-y: auto;
     scrollbar-width: none;
     border-radius: 3.25rem;
