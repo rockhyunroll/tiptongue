@@ -6,7 +6,7 @@ export type Entry =
   | { kind: 'typing'; value: string; readOnly: boolean; appKeyboard: boolean; onChange: (value: string) => void; onEnter: () => void }
   | { kind: 'cards'; value: string };
 
-export function Sentence({ question, blank, peek, entry }: { question: Question; blank: string; peek?: boolean; entry?: Entry }) {
+export function Sentence({ question, blank, peek, entry }: { question: Pick<Question, 'koreanText'>; blank: string; peek?: boolean; entry?: Entry }) {
   const [before, after] = question.koreanText.split('{{blank}}');
   const value = entry?.value ?? '';
   return (
@@ -55,7 +55,7 @@ export function Sentence({ question, blank, peek, entry }: { question: Question;
   );
 }
 
-export function Translation({ question, highlight }: { question: Question; highlight: boolean }) {
+export function Translation({ question, highlight }: { question: Pick<Question, 'englishText' | 'targetHighlight'>; highlight: boolean }) {
   const target = highlight ? question.targetHighlight : undefined;
   const at = target ? question.englishText.indexOf(target) : -1;
   return (

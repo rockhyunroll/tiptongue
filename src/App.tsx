@@ -82,7 +82,7 @@ export function App() {
             key={t.path}
             to={t.path}
             end={t.path === '/'}
-            className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive ? 'bg-green-100 font-bold text-green-900' : 'text-slate-600'}`}
+            className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive || (t.path === '/clips' && path.startsWith('/lessons/')) ? 'bg-green-100 font-bold text-green-900' : 'text-slate-600'}`}
           >
             <svg viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true" className="mx-auto my-1 size-5 fill-current">
               {t.icon.flatMap((row, y) => [...row].map((c, x) => c === '#' && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />))}

@@ -54,6 +54,7 @@ test('every prepared question is well formed', () => {
       if (i > 0) expect(q.start, q.id).toBeGreaterThanOrEqual(l.questions[i - 1]!.end); // ranges in order, no overlap
       expect(q.meaningEn && q.explanationEn).toBeTruthy();
       expect(q.meaningEn, q.id).not.toMatch(/[가-힣]/); // the meaning never gives the Korean answer away
+      expect(q.meaningEn, q.id).toContain(q.answerEn); // the highlight has to find its words
       if (q.start !== q.source.captions[0] || q.end !== q.source.captions[1]) expect(q.adjusted, q.id).toBeTruthy();
     });
   }

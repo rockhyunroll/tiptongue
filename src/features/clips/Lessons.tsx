@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Button } from '../../components/ui';
 import { lessonFor, lessonUrl, VIDEO_LESSONS, type LessonQuestion } from '../../data/videoLessons';
 import { youtubeId } from '../../domain/clips/clips';
+import { emptyBlank, Sentence, Translation } from '../study/Question';
 import { embedUrl, useRangePlayer, type Seek } from './youtube';
 
 // Prepared video lessons (D-056): open a chosen video by its link, listen to each sentence in the original
@@ -150,58 +151,60 @@ export function LessonPage() {
   );
 }
 
+/** The study screen's card (sentence with its blank, then the English) and its word cards, for a video sentence. */
 function LessonCard({ q, position, onPlay, onNext }: { q: LessonQuestion; position: string; onPlay: (start: number, end: number) => void; onNext: () => void }) {
-  const [tried, setTried] = useState<string | null>(null);
+  const [tried, setTried] = useState<string[]>([]);
   const [shown, setShown] = useState(false);
-  const correct = tried === q.answer;
+  const correct = tried.includes(q.answer);
   const done = correct || shown;
-  const at = q.sentence.indexOf(q.answer);
+  const koreanText = q.sentence.replace(q.answer, '{{blank}}');
   return (
-    <div data-testid="lesson-question" className={`study-card space-y-2 ${correct ? 'ok' : ''}`}>
+    <div data-testid="lesson-question" className="space-y-3">
       <p className="flex justify-between text-sm font-bold text-slate-600">
         <span data-testid="position">{position}</span>
         <span>
           {q.start.toFixed(1)}–{q.end.toFixed(1)}s
         </span>
       </p>
-      <p className="text-sm font-bold">Listen to the video and choose the words you hear.</p>
-      <p lang="ko" data-testid="lesson-sentence" className="font-serif text-xl leading-loose break-words">
-        {q.sentence.slice(0, at)}
-        {done ? <b className="text-green-800">{q.answer}</b> : <span aria-label="blank" className="inline-block w-12 border-b-2 border-slate-400">&nbsp;</span>}
-        {q.sentence.slice(at + q.answer.length)}
-      </p>
-      <Button onClick={() => onPlay(q.start, q.end)}>▶ Listen to this sentence</Button>
-      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Choices">
-        {q.choices.map((c) => (
-          <Button key={c} primary={tried === c} disabled={done} onClick={() => setTried(c)}>
-            <span lang="ko">{c}</span>
-          </Button>
-        ))}
+      <div data-testid="lesson-sentence" className={`study-card py-5! ${correct ? 'ok' : ''}`}>
+        <Sentence question={{ koreanText }} blank={done ? q.answer : emptyBlank(q.answer, true)} />
+        <hr className="my-4 border-t-2 border-dashed border-slate-200" />
+        <Translation question={{ englishText: q.meaningEn, targetHighlight: q.answerEn }} highlight />
       </div>
-      <div role="status" className="space-y-1">
-        {tried !== null && !correct && !shown && <p className="font-bold text-red-700">Not what was said. Listen again and try another.</p>}
-        {correct && <p className="font-bold text-green-800">Correct!</p>}
-        {shown && !correct && (
-          <p className="font-bold text-slate-700">
-            The answer is <span lang="ko">{q.answer}</span>.
-          </p>
-        )}
-        {done && (
-          <>
-            <p className="text-sm">{q.meaningEn}</p>
-            <p className="text-sm text-slate-600">{q.explanationEn}</p>
-            <p className="text-xs text-slate-500">Text check: {q.textCheck}</p>
-          </>
-        )}
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {!done && <Button onClick={() => setShown(true)}>Show answer</Button>}
-        {done && (
-          <Button primary onClick={onNext}>
+      <Button className="w-full" onClick={() => onPlay(q.start, q.end)}>▶ Listen to this sentence</Button>
+      {done ? (
+        <section role="status" className="sheet">
+          <h2 className={`text-xl font-extrabold ${correct ? 'text-[#14804d]' : 'text-orange-700'}`}>{correct ? 'Correct!' : 'Not this time'}</h2>
+          {!correct && (
+            <p>
+              The answer is <b lang="ko">{q.answer}</b>.
+            </p>
+          )}
+          <p className="text-sm text-slate-600">{q.explanationEn}</p>
+          <p className="text-xs text-slate-500">Text check: {q.textCheck}</p>
+          <Button primary className="min-h-13 w-full" onClick={onNext}>
             Next sentence ›
           </Button>
-        )}
-      </div>
+        </section>
+      ) : (
+        <>
+          {tried.length > 0 && (
+            <p role="status" className="rounded-2xl bg-[#ffe3a6] p-3">
+              Not what was said. Listen again and try another.
+            </p>
+          )}
+          <div className="grid grid-cols-2 gap-3" role="group" aria-label="Choices">
+            {q.choices.map((c) => (
+              <Button key={c} className="tile" disabled={tried.includes(c)} onClick={() => setTried([...tried, c])}>
+                <span lang="ko">{c}</span>
+              </Button>
+            ))}
+          </div>
+          <Button className="w-full" onClick={() => setShown(true)}>
+            Show answer
+          </Button>
+        </>
+      )}
     </div>
   );
 }

@@ -11,6 +11,8 @@ export interface LessonQuestion {
   /** Four options, the answer among them. */
   choices: readonly string[];
   meaningEn: string;
+  /** The words in `meaningEn` that translate the blank; highlighted like the study screen. */
+  answerEn: string;
   explanationEn: string;
   /** Which written sources agree on the sentence; none of it was checked by ear. */
   textCheck: string;
@@ -51,6 +53,7 @@ export const VIDEO_LESSONS: readonly VideoLesson[] = [
         answer: '눈치를',
         choices: ['기분을', '눈치를', '말씀을', '표정을'],
         meaningEn: "In court, too, you have to read the judge's mood carefully.",
+        answerEn: 'mood',
         explanationEn:
           '눈치를 보다 means watching how someone feels and acting carefully around them; 눈치 is that sense of the mood. -아/어야 되다 means "have to".',
         textCheck: "Same in YouTube's captions and the creator's on-screen subtitles. Whisper heard 판사님이 눈치 잘 (no 를).",
@@ -65,6 +68,7 @@ export const VIDEO_LESSONS: readonly VideoLesson[] = [
         answer: '여쭤봐도',
         choices: ['물어봐도', '말씀드려도', '여쭤봐도', '들어봐도'],
         meaningEn: 'If it is not rude, may I ask you a little about your win rate?',
+        answerEn: 'ask',
         explanationEn:
           '여쭤보다 is the humble form of 물어보다 (to ask), used when asking someone you respect. -아/어도 될까요? means "May I …?"',
         textCheck: "Same in YouTube's captions, Whisper and the creator's on-screen subtitles.",
@@ -79,6 +83,7 @@ export const VIDEO_LESSONS: readonly VideoLesson[] = [
         answer: '높죠',
         choices: ['높아요', '낮죠', '좋죠', '높죠'],
         meaningEn: 'My win rate is very high.',
+        answerEn: 'high',
         explanationEn:
           '-죠 (short for -지요) says something as if the listener should agree or already knows it, so it sounds confident here. 높다 means "to be high".',
         textCheck: "Same in YouTube's captions, Whisper and the creator's on-screen subtitles (which end in !).",

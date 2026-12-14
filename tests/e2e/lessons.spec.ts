@@ -39,7 +39,9 @@ test('a first-time visitor opens the prepared lesson from a watch link with no s
   await expect(page.getByTestId('position')).toHaveText('1 / 3');
 
   // The answer is nowhere on screen except among the choices.
-  await expect(page.getByTestId('lesson-sentence')).toHaveText(/^법정도 판사님\s+잘 봐야 돼요\.$/);
+  // The study screen's card: the Korean with its blank (one slot per syllable), then the English.
+  await expect(page.getByTestId('blank')).toHaveText('○○○');
+  await expect(page.getByTestId('lesson-sentence')).toContainText("In court, too, you have to read the judge's mood carefully.");
   expect(await outsideChoices(page)).not.toContain('눈치를');
 
   // Listen plays the sentence's own range in the original video, through the player API, and stops at its end.
@@ -56,15 +58,14 @@ test('a first-time visitor opens the prepared lesson from a watch link with no s
   expect(await outsideChoices(page)).not.toContain('눈치를');
   await choices.getByRole('button', { name: '눈치를' }).click();
   await expect(page.getByRole('status')).toContainText('Correct!');
-  await expect(page.getByRole('status')).toContainText("read the judge's mood");
-  await expect(page.getByTestId('lesson-sentence')).toHaveText('법정도 판사님 눈치를 잘 봐야 돼요.');
+  await expect(page.getByTestId('lesson-sentence')).toContainText('법정도 판사님 눈치를 잘 봐야 돼요.');
 
   await page.getByRole('button', { name: 'Next sentence ›' }).click();
   await expect(page.getByTestId('position')).toHaveText('2 / 3');
   expect(await outsideChoices(page)).not.toContain('여쭤봐도');
   await page.getByRole('button', { name: 'Show answer' }).click();
   await expect(page.getByRole('status')).toContainText('The answer is 여쭤봐도.');
-  await expect(page.getByRole('button', { name: '물어봐도' })).toBeDisabled();
+  await expect(page.getByRole('group', { name: 'Choices' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Next sentence ›' }).click();
   await page.getByRole('group', { name: 'Choices' }).getByRole('button', { name: '높죠' }).click();
   await page.getByRole('button', { name: 'Next sentence ›' }).click();
