@@ -83,7 +83,7 @@
     "senseId": "kpop-ipdeokhada-1",
     "type": "dialogue",
     "koreanText": "가: 이 무대 한번 보세요. 보면 바로 {{blank}}.\n나: 벌써 봤어요. 저도 그 무대 때문에 팬이 됐어요.",
-    "englishText": "A: Watch this stage just once. You'll become a fan right away.\nB: I already did. That stage is what got me into them too.",
+    "englishText": "A: Watch this performance. You'll become a fan in no time.\nB: I've already seen it. That performance is what got me into the group, too.",
     "targetHighlight": "become a fan",
     "expectedAnswer": "입덕할 거예요",
     "acceptedAnswers": [
@@ -121,7 +121,7 @@
     "senseId": "kpop-jikcam-1",
     "type": "dialogue",
     "koreanText": "가: 어제 콘서트에서 리더만 따라 찍은 {{blank}}을 봤어요?\n나: 네, 벌써 열 번 넘게 봤어요.",
-    "englishText": "A: Did you see the fancam that followed only the leader at yesterday's concert?\nB: Yes, I've already watched it more than ten times.",
+    "englishText": "A: Did you see the fancam of the group's leader from yesterday's concert?\nB: Yes, I've already watched it more than ten times.",
     "targetHighlight": "fancam",
     "expectedAnswer": "직캠",
     "acceptedAnswers": [],

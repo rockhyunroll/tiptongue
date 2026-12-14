@@ -54,6 +54,7 @@ test('the fan content passes the content checks: 3 words × 3 questions, drafts,
     expect(q.reviewStatus).toBe('draft');
     expect(q.englishText, q.questionId).not.toMatch(/[가-힣]/); // the clue never shows the Korean answer
     expect(q.hintData.meaning, q.questionId).not.toMatch(/[가-힣]/);
+    expect(q.englishText.split(q.targetHighlight).length - 1, q.questionId).toBe(1); // highlighted exactly once
   }
 });
 

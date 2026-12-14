@@ -43,10 +43,10 @@ test('Home → fan lesson → type the expression → graded → when to use it;
   await expect(page.getByTestId('usage-note')).toContainText('When to use it: Fan slang');
 
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByText(/Did you see the fancam that followed only the leader/)).toBeVisible();
+  await expect(page.getByText(/Did you see the fancam of the group's leader from yesterday's concert\?/)).toBeVisible();
   await field(page).fill('직캠');
   await check(page).click();
-  await expect(page.getByTestId('usage-note')).toContainText('a video a fan filmed themselves');
+  await expect(page.getByTestId('usage-note')).toContainText('Fans and official music shows both post fancams.');
   await page.getByRole('button', { name: 'Continue' }).click();
   await field(page).fill('최애');
   await check(page).click();
