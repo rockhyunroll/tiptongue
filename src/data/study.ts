@@ -318,7 +318,7 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
     },
 
     /** At most one unfinished session per date; asking again returns it. */
-    async start(type: 'daily' | 'extraAuto' | 'extraReview' | 'favorites', count = 0): Promise<StartResult> {
+    async start(type: Session['type'], count = 0): Promise<StartResult> {
       const s = await settings();
       const fsrs = await scheduler;
       return db.transaction('rw', [db.sessions, db.dailyUsage, db.wordStates, db.favorites], async (): Promise<StartResult> => {
@@ -326,12 +326,15 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         const active = await repo.getActiveSessions();
         const open = active.find((x) => x.learningDate === date);
         if (open) return { session: open };
-        // Free: today's words only. Extra and saved-word study are paid (D-019, D-028).
-        if (type !== 'daily' && s.plan !== 'paid') return { reason: 'locked' };
+        // Free: today's words and the fan lesson (D-060). Extra and saved-word study are paid (D-019, D-028).
+        const fan = type === 'fanLesson';
+        if (type !== 'daily' && !fan && s.plan !== 'paid') return { reason: 'locked' };
+        const fanWords = content.vocabulary.filter((v) => v.course === 'kpop-fan');
         const saved = new Set((await db.favorites.toArray()).map((f) => f.wordId));
 
         const usage = await usageOf(date, s.dailyGoal);
-        const wanted = type === 'daily' ? s.dailyGoal - usage.completedWordIds.length : count;
+        // The fan lesson offers all its words; the free limit below still applies to each new one.
+        const wanted = type === 'daily' ? s.dailyGoal - usage.completedWordIds.length : fan ? fanWords.length : count;
         if (wanted <= 0) {
           if (!usage.goalMetAt && usage.completedWordIds.length) await meet(usage, s.dailyGoal);
           return { reason: 'goalDone' };
@@ -341,13 +344,14 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
           type,
           wanted,
           // Saved-word study: the mixed extra-study order, limited to saved words (docs/12 6).
-          vocabulary: type === 'favorites' ? content.vocabulary.filter((v) => saved.has(v.wordId)) : content.vocabulary,
+          vocabulary: type === 'favorites' ? content.vocabulary.filter((v) => saved.has(v.wordId)) : fan ? fanWords : content.vocabulary,
           ...pool(states, await db.dailyUsage.toArray(), date, fsrs),
-          excluded: new Set([...active.flatMap((x) => x.wordIds), ...(type === 'daily' ? usage.completedWordIds : [])]),
+          excluded: new Set([...active.flatMap((x) => x.wordIds), ...(type === 'daily' || fan ? usage.completedWordIds : [])]),
           // A word the learner saved on purpose is studied whatever its level.
           level: type === 'favorites' ? 'advanced' : s.level,
           plan: s.plan,
           counted: usage.countedWordIds,
+          ...(fan && { course: 'kpop-fan' as const }),
         });
         if (!wordIds.length) {
           if (type === 'daily') await meetGoalIfExhausted(date, s.level, s.dailyGoal);
@@ -393,7 +397,8 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         const charged = chargeWord(usage, session.queue[0]!.wordId, s.plan);
         if (!charged) return 'limit';
         await db.dailyUsage.put(charged);
-        return repo.saveSession(openItem(session, s.inputMode));
+        // The fan lesson is about writing the expression yourself (D-060); the learner can still switch method.
+        return repo.saveSession(openItem(session, session.type === 'fanLesson' ? 'typing' : s.inputMode));
       });
     },
 

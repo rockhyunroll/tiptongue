@@ -19,6 +19,8 @@ export const vocabularySchema = z.strictObject({
   antonyms: z.array(text).optional(),
   nuance: text.optional(),
   romanization: text.optional(),
+  /** A separate course (D-059). Absent: the basic course, the only one new daily words come from. */
+  course: z.enum(['kpop-fan']).optional(),
   audioRef: text.optional(),
   sourceRefs: z.array(text).min(1),
   license: text,

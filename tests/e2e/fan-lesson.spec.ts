@@ -1,0 +1,105 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// The K-pop fan lesson (D-060) on the real nine questions shipped with the app.
+const field = (page: Page) => page.getByLabel('Your answer in Korean');
+const check = (page: Page) => page.getByRole('button', { name: 'Check' });
+const counted = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<string[]>((ok) => {
+        const o = indexedDB.open('korvoca');
+        o.onsuccess = () => {
+          const r = o.result.transaction('dailyUsage').objectStore('dailyUsage').getAll();
+          r.onsuccess = () => (o.result.close(), ok(r.result.flatMap((u: { countedWordIds: string[] }) => u.countedWordIds)));
+        };
+      }),
+  );
+
+test('Home → fan lesson → type the expression → graded → when to use it; a reload returns to the same session', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /K-pop Fan Korean/ }).click();
+  await expect(page).toHaveURL(/\/study\//);
+  const url = page.url();
+  await expect(page.getByTestId('lesson-title')).toHaveText('K-pop Fan Korean · How I became a fan');
+
+  // Typed in place, with the English clue; the Korean answer is nowhere on screen yet.
+  await expect(field(page)).toBeVisible();
+  await expect(page.getByText('When did you first become a fan of this group?')).toBeVisible();
+  expect(await page.locator('body').innerText()).not.toContain('입덕');
+
+  // Reload in the middle: same session, the word is not charged twice.
+  await page.reload();
+  await expect(page).toHaveURL(url);
+  await expect(field(page)).toBeVisible();
+  expect(await counted(page)).toEqual(['kpop-ipdeokhada']);
+
+  // Plain speech is named as an ending problem, then the polite form is correct.
+  await field(page).fill('입덕했어');
+  await check(page).click();
+  await expect(page.getByRole('status')).toContainText('match the polite style of this conversation');
+  await field(page).fill('입덕했어요');
+  await check(page).click();
+  await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
+  await expect(page.getByTestId('usage-note')).toContainText('When to use it: Fan slang');
+
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText(/Did you see the fancam that followed only the leader/)).toBeVisible();
+  await field(page).fill('직캠');
+  await check(page).click();
+  await expect(page.getByTestId('usage-note')).toContainText('a video a fan filmed themselves');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await field(page).fill('최애');
+  await check(page).click();
+  await expect(page.getByTestId('usage-note')).toContainText('the member you like most');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  // The first word was missed once, so it comes back at the end with the same sentence (the usual rule).
+  await expect(page.getByText('When did you first become a fan of this group?')).toBeVisible();
+  await field(page).fill('입덕하게 됐어요');
+  await check(page).click();
+  await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Session complete' })).toBeVisible();
+  expect(await counted(page)).toEqual(['kpop-ipdeokhada', 'kpop-jikcam', 'kpop-choeae']);
+  await page.getByRole('link', { name: 'Back to Home' }).click();
+  await page.getByRole('button', { name: /K-pop Fan Korean/ }).click();
+  await expect(page.getByRole('status')).toHaveText('You have studied every expression in this lesson. They come back in your reviews.');
+});
+
+test('a learner who used today’s free words sees the usual limit notice', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(
+    () =>
+      new Promise((ok) => {
+        const d = new Date();
+        const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const o = indexedDB.open('korvoca');
+        o.onsuccess = () => {
+          const tx = o.result.transaction('dailyUsage', 'readwrite');
+          tx.objectStore('dailyUsage').put({
+            localDate: date,
+            countedWordIds: ['a', 'b', 'c', 'd', 'e'],
+            completedWordIds: [],
+            rewardedWordIds: [],
+            goalSnapshot: 5,
+            goalMetAt: null,
+          });
+          tx.oncomplete = () => (o.result.close(), ok(null));
+        };
+      }),
+  );
+  await page.reload();
+  await page.getByRole('button', { name: /K-pop Fan Korean/ }).click();
+  await expect(page.getByRole('status')).toHaveText('You have used today’s 5 free words.');
+  await expect(page).not.toHaveURL(/\/study\//);
+});
+
+test('at 320 px the lesson can be typed and submitted without sideways scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await page.getByRole('button', { name: /K-pop Fan Korean/ }).click();
+  await field(page).fill('입덕했어요');
+  await check(page).click();
+  await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

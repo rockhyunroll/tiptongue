@@ -319,6 +319,11 @@ function Study({ sessionId }: { sessionId: string }) {
             </div>
           </details>
         </header>
+        {session.type === 'fanLesson' && (
+          <p data-testid="lesson-title" className="-mt-2 text-center text-sm font-bold text-slate-600">
+            K-pop Fan Korean · How I became a fan
+          </p>
+        )}
 
         <div className={`study-card mt-3 py-5! ${finished && right ? 'ok' : ''}`}>
           {/* A missed or hinted word comes back in this session; its long-term date is not the news here. */}
@@ -348,6 +353,11 @@ function Study({ sessionId }: { sessionId: string }) {
             <p>
               <b lang="ko" className="font-serif">{word.lemma}</b> · {word.pos} · {word.meaningsEn.join(', ')}
             </p>
+            {word.nuance && (
+              <p data-testid="usage-note" className="text-sm text-slate-700">
+                <b>When to use it:</b> {word.nuance}
+              </p>
+            )}
             {hasVoice ? (
               <div className="grid grid-cols-2 gap-2">
                 <Button onClick={() => speak(word.lemma, settings.speechRate)}>Play word</Button>

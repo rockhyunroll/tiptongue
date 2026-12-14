@@ -76,8 +76,8 @@ export function Words() {
   const [level, setLevel] = useState<Level>('beginner');
   const [query, setQuery] = useState('');
   if (!lib) return <p>Loading…</p>;
-  // A search looks through every level.
-  const list = study.content.vocabulary.filter((v) => (query.trim() ? matches(v, query) : v.level === level));
+  // A search looks through every level and course; a level tab lists the basic course only (D-060).
+  const list = study.content.vocabulary.filter((v) => (query.trim() ? matches(v, query) : v.level === level && !v.course));
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Words</h1>

@@ -21,6 +21,8 @@ export interface SelectInput {
   level: Level;
   plan: UserSettings['plan'];
   counted: string[];
+  /** New words come only from this course (absent: the basic course). Reviews come from every course. */
+  course?: Vocabulary['course'];
 }
 
 /**
@@ -29,7 +31,7 @@ export interface SelectInput {
  * schedule (history only). The goal is never raised for reviews: `wanted` bounds every list.
  */
 export function selectWords(input: SelectInput): string[] {
-  const { type, wanted, vocabulary, learned, cards, seen, excluded, level, plan, counted } = input;
+  const { type, wanted, vocabulary, learned, cards, seen, excluded, level, plan, counted, course } = input;
   const open = vocabulary.filter((v) => !excluded.has(v.wordId));
   const due = open
     .filter((v) => cards.get(v.wordId)?.due)
@@ -38,9 +40,13 @@ export function selectWords(input: SelectInput): string[] {
   const cardless = byLastSeen(open.filter((v) => learned.has(v.wordId) && !cards.has(v.wordId)));
   const early = byLastSeen(open.filter((v) => learned.has(v.wordId) && cards.has(v.wordId) && !cards.get(v.wordId)!.due));
   // Not yet completed, chosen level first, then lower levels; higher levels are not introduced.
-  const unlearned = LEVELS.slice(0, LEVELS.indexOf(level) + 1)
-    .reverse()
-    .flatMap((l) => open.filter((v) => v.level === l && !learned.has(v.wordId) && !cards.get(v.wordId)?.due));
+  // Another course's words are never new here (D-059); a course lesson takes its own words whatever the level.
+  const isNew = (v: Vocabulary) => v.course === course && !learned.has(v.wordId) && !cards.get(v.wordId)?.due;
+  const unlearned = course
+    ? open.filter(isNew)
+    : LEVELS.slice(0, LEVELS.indexOf(level) + 1)
+        .reverse()
+        .flatMap((l) => open.filter((v) => v.level === l && isNew(v)));
   const inProgress = unlearned.filter((v) => seen.has(v.wordId));
   // Every level opens with the same five for the class demo.
   // Skipped unless all five exist, so the small test sample keeps its own order.
@@ -48,7 +54,7 @@ export function selectWords(input: SelectInput): string[] {
   const rank = (v: Vocabulary) => demo.indexOf(v.wordId) + 1 || demo.length + 1;
   const fresh = unlearned.filter((v) => !seen.has(v.wordId)).sort((a, b) => rank(a) - rank(b));
   const ordered =
-    type === 'daily'
+    type === 'daily' || type === 'fanLesson'
       ? [...due, ...cardless, ...inProgress, ...fresh]
       : type === 'extraReview'
         ? [...due, ...cardless, ...early]

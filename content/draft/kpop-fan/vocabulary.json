@@ -1,0 +1,59 @@
+[
+  {
+    "wordId": "kpop-ipdeokhada",
+    "lemma": "입덕하다",
+    "senseId": "kpop-ipdeokhada-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to become a fan (of an idol or group)"
+    ],
+    "nuance": "Fan slang: 입 (to enter) + 덕 (from 덕후, a devoted fan). Use it with other fans to say when or how you got into a group. It is casual, so it does not belong in formal writing.",
+    "romanization": "ipdeokhada",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-jikcam",
+    "lemma": "직캠",
+    "senseId": "kpop-jikcam-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "fancam (a performance video that follows one member)"
+    ],
+    "nuance": "Short for 직접 찍은 캠, a video a fan filmed themselves. Fans now also use it for focus videos, even official ones, that follow a single member through a whole performance.",
+    "romanization": "jikkaem",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-choeae",
+    "lemma": "최애",
+    "senseId": "kpop-choeae-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "favorite member (the one you like most)"
+    ],
+    "nuance": "From 최 (most) and 애 (love): the member you like most in a group. Casual fan talk; the second favorite is 차애.",
+    "romanization": "choeae",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  }
+]

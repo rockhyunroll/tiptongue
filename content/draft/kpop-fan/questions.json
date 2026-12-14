@@ -1,0 +1,292 @@
+[
+  {
+    "questionId": "kpop-ipdeokhada-1",
+    "wordId": "kpop-ipdeokhada",
+    "senseId": "kpop-ipdeokhada-1",
+    "type": "dialogue",
+    "koreanText": "가: 이 그룹에 언제 처음 {{blank}}?\n나: 2년 전에 콘서트 영상을 보고요.",
+    "englishText": "A: When did you first become a fan of this group?\nB: Two years ago, after watching a concert video.",
+    "targetHighlight": "become a fan",
+    "expectedAnswer": "입덕했어요",
+    "acceptedAnswers": [
+      "입덕하셨어요",
+      "입덕하게 됐어요",
+      "입덕하게 되셨어요"
+    ],
+    "distractors": [
+      "탈덕했어요",
+      "데뷔했어요",
+      "컴백했어요"
+    ],
+    "tenseErrors": [
+      "입덕해요",
+      "입덕할 거예요"
+    ],
+    "inflectionErrors": [
+      "입덕했어"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to become a fan (verb, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "The word is right, but match the polite style of this conversation."
+    }
+  },
+  {
+    "questionId": "kpop-ipdeokhada-2",
+    "wordId": "kpop-ipdeokhada",
+    "senseId": "kpop-ipdeokhada-1",
+    "type": "sentence",
+    "koreanText": "저는 친구가 보내 준 직캠을 보고 {{blank}}.",
+    "englishText": "I became a fan after watching a fancam my friend sent me.",
+    "targetHighlight": "became a fan",
+    "expectedAnswer": "입덕했어요",
+    "acceptedAnswers": [
+      "입덕했습니다",
+      "입덕하게 됐어요",
+      "입덕하게 되었어요"
+    ],
+    "distractors": [
+      "탈덕했어요",
+      "데뷔했어요",
+      "컴백했어요"
+    ],
+    "tenseErrors": [
+      "입덕해요",
+      "입덕할 거예요"
+    ],
+    "inflectionErrors": [
+      "입덕했어"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to become a fan (verb, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "The word is right, but match the polite style of this conversation."
+    }
+  },
+  {
+    "questionId": "kpop-ipdeokhada-3",
+    "wordId": "kpop-ipdeokhada",
+    "senseId": "kpop-ipdeokhada-1",
+    "type": "dialogue",
+    "koreanText": "가: 이 무대 한번 보세요. 보면 바로 {{blank}}.\n나: 벌써 봤어요. 저도 그 무대 때문에 팬이 됐어요.",
+    "englishText": "A: Watch this stage just once. You'll become a fan right away.\nB: I already did. That stage is what got me into them too.",
+    "targetHighlight": "become a fan",
+    "expectedAnswer": "입덕할 거예요",
+    "acceptedAnswers": [
+      "입덕하실 거예요",
+      "입덕할걸요",
+      "입덕하게 될 거예요"
+    ],
+    "distractors": [
+      "탈덕할 거예요",
+      "데뷔할 거예요",
+      "컴백할 거예요"
+    ],
+    "tenseErrors": [
+      "입덕했어요"
+    ],
+    "inflectionErrors": [
+      "입덕할 거야"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to become a fan (verb, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "The word is right, but match the polite style of this conversation."
+    }
+  },
+  {
+    "questionId": "kpop-jikcam-1",
+    "wordId": "kpop-jikcam",
+    "senseId": "kpop-jikcam-1",
+    "type": "dialogue",
+    "koreanText": "가: 어제 콘서트에서 리더만 따라 찍은 {{blank}}을 봤어요?\n나: 네, 벌써 열 번 넘게 봤어요.",
+    "englishText": "A: Did you see the fancam that followed only the leader at yesterday's concert?\nB: Yes, I've already watched it more than ten times.",
+    "targetHighlight": "fancam",
+    "expectedAnswer": "직캠",
+    "acceptedAnswers": [],
+    "distractors": [
+      "앨범",
+      "응원봉",
+      "공연"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "팬캠"
+    ],
+    "hintData": {
+      "meaning": "fancam (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-jikcam-2",
+    "wordId": "kpop-jikcam",
+    "senseId": "kpop-jikcam-1",
+    "type": "sentence",
+    "koreanText": "이 {{blank}}은 한 멤버만 계속 따라가서 표정이 다 보여요.",
+    "englishText": "This fancam stays on one member the whole time, so you can see every expression.",
+    "targetHighlight": "fancam",
+    "expectedAnswer": "직캠",
+    "acceptedAnswers": [],
+    "distractors": [
+      "앨범",
+      "응원봉",
+      "공연"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "팬캠"
+    ],
+    "hintData": {
+      "meaning": "fancam (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-jikcam-3",
+    "wordId": "kpop-jikcam",
+    "senseId": "kpop-jikcam-1",
+    "type": "dialogue",
+    "koreanText": "가: 그 그룹은 처음인데 뭐부터 볼까요?\n나: 마음에 드는 멤버 {{blank}}부터 보세요.",
+    "englishText": "A: I'm new to that group. What should I watch first?\nB: Start with a fancam of a member who catches your eye.",
+    "targetHighlight": "fancam",
+    "expectedAnswer": "직캠",
+    "acceptedAnswers": [],
+    "distractors": [
+      "앨범",
+      "응원봉",
+      "공연"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "팬캠"
+    ],
+    "hintData": {
+      "meaning": "fancam (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-choeae-1",
+    "wordId": "kpop-choeae",
+    "senseId": "kpop-choeae-1",
+    "type": "dialogue",
+    "koreanText": "가: 이 그룹에서 {{blank}}가 누구예요?\n나: 저는 막내를 제일 좋아해요.",
+    "englishText": "A: Who is your favorite member in this group?\nB: I like the youngest one the most.",
+    "targetHighlight": "favorite member",
+    "expectedAnswer": "최애",
+    "acceptedAnswers": [],
+    "distractors": [
+      "리더",
+      "멤버",
+      "가수"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "원픽"
+    ],
+    "hintData": {
+      "meaning": "favorite member (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-choeae-2",
+    "wordId": "kpop-choeae",
+    "senseId": "kpop-choeae-1",
+    "type": "sentence",
+    "koreanText": "제 {{blank}}는 춤출 때 표정이 정말 멋있어요.",
+    "englishText": "When my favorite member dances, their expressions are really cool.",
+    "targetHighlight": "favorite member",
+    "expectedAnswer": "최애",
+    "acceptedAnswers": [],
+    "distractors": [
+      "리더",
+      "멤버",
+      "가수"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "원픽"
+    ],
+    "hintData": {
+      "meaning": "favorite member (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-choeae-3",
+    "wordId": "kpop-choeae",
+    "senseId": "kpop-choeae-1",
+    "type": "sentence",
+    "koreanText": "그 직캠을 보고 {{blank}}가 바뀌었어요.",
+    "englishText": "After watching that fancam, my favorite member changed.",
+    "targetHighlight": "favorite member",
+    "expectedAnswer": "최애",
+    "acceptedAnswers": [],
+    "distractors": [
+      "리더",
+      "멤버",
+      "가수"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "원픽"
+    ],
+    "hintData": {
+      "meaning": "favorite member (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  }
+]

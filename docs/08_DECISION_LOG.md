@@ -773,3 +773,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 영향을 받는 문서 및 코드: 없음 (기록만)
 확인자: 사용자 확인 필요 (분량, 선정·검수 기준)
 
+
+날짜: 2026-12-15
+결정 ID: D-060
+상태: 구현 (로컬). 콘텐츠는 draft, 사람 검수 전
+결정 내용: 첫 K-pop 팬 레슨 'How I became a fan'(입덕하다, 직캠, 최애 × 문항 3개 = 9문항)을 기존 학습 엔진으로 제공한다. 1) 콘텐츠는 content/draft/kpop-fan/에 따로 두고 단어에 course: 'kpop-fan'을 붙인다(단어 형식에 선택 필드 추가, 기존 300단어·900문항은 그대로). ID는 kpop- 접두어. 2) selectWords에 course를 추가했다. 새 단어는 지정한 코스에서만 나온다(없으면 기본 코스). 복습 대상(기한이 된 카드, 카드 없는 완료 단어, 앞당긴 복습)은 코스와 관계없이 고른다. 따라서 일일 학습과 목표 판정(meetGoalIfExhausted)은 팬 단어를 새 단어로 넣지 않고, 배운 팬 단어는 기한이 되면 일일 복습에 나온다. 3) 세션 종류 fanLesson을 추가했다. 무료 플랜도 시작할 수 있고, 새 단어마다 기존 무료 한도(하루 5개)를 차감한다. 한도를 다 쓰면 기존 한도 안내가 나온다. 날짜당 열린 세션 하나 규칙은 그대로라 새로고침하면 같은 세션으로 돌아온다. 홈 버튼은 다른 세션이 열려 있지 않을 때만 보인다. 4) 레슨은 세 단어 전부를 고르고, 세션은 단어마다 문항 하나(다음 세션·복습 때 다음 문항)를 내므로 한 세션은 3문항이다. 틀린 단어는 기존 규칙대로 세션 끝에 한 번 더 나온다. 5) 완료한 팬 단어는 그날 학습 수(completedWordIds)에 들어간다. 무료 한도와 같은 기준이며, 그만큼 일일 학습의 새 단어 수가 줄어든다. 6) 팬 레슨 문항은 직접 입력(typing)으로 시작한다. 다른 입력 방식으로 바꿀 수 있다. 7) 풀이 뒤 결과 화면에 단어의 nuance('When to use it')를 보여 준다. 기존 단어에는 nuance가 없어 화면이 바뀌지 않는다. 8) 단어 목록의 레벨 탭에는 기본 코스만 나오고, 검색으로는 팬 표현도 찾는다. 9) 문장은 직접 썼고 가사·팬 게시글·아티스트 발언은 쓰지 않았다. 반말 답은 inflection으로, 시제가 다른 답은 tense로 안내하고, 자연스러운 다른 공손한 형태는 허용 답에 넣었다.
+영향을 받는 문서 및 코드: CLAUDE.md, content/draft/kpop-fan/*, src/data/content.ts, content-schema.ts, study.ts, types.ts, src/domain/learning/select.ts, src/domain/report/export-format.ts, src/features/home/Home.tsx, study/Study.tsx, words/Words.tsx, tests/unit/fan-lesson.test.ts, tests/e2e/fan-lesson.spec.ts
+확인자: 사용자 확인 필요 (9문항 검수, 학습 수 포함 방식)

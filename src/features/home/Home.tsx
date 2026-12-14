@@ -15,6 +15,9 @@ const REASONS = {
   locked: "Extra study is part of the paid plan.",
 };
 
+// Every expression already studied: they come back through the usual reviews (D-060).
+const FAN_REASONS = { ...REASONS, nothing: "You have studied every expression in this lesson. They come back in your reviews." };
+
 export function Home() {
   const [data, setData] = useState<Overview | null>(null);
   const [notice, setNotice] = useState("");
@@ -65,12 +68,12 @@ export function Home() {
     };
   }, []);
 
-  async function open(request: () => Promise<StartResult>) {
+  async function open(request: () => Promise<StartResult>, reasons = REASONS) {
     try {
       void navigator.storage?.persist?.(); // ask the browser not to evict study history
       const result = await request();
       if ("session" in result) navigate(`/study/${result.session.sessionId}`);
-      else setNotice(REASONS[result.reason]);
+      else setNotice(reasons[result.reason]);
     } catch (error) {
       console.error(error);
       setNotice("Could not save. Nothing was started.");
@@ -83,7 +86,7 @@ export function Home() {
   const done = usage.completedWordIds.length;
   const resume = (s: Overview["active"][number]) => (
     <Button key={s.sessionId} primary className="min-h-13 w-full flex-1" onClick={() => navigate(`/study/${s.sessionId}`)}>
-      Continue {s.learningDate === date ? "study" : `session from ${s.learningDate}`} ({Object.keys(s.completed).length}/{s.target})
+      Continue {s.type === "fanLesson" ? "fan lesson" : s.learningDate === date ? "study" : `session from ${s.learningDate}`} ({Object.keys(s.completed).length}/{s.target})
     </Button>
   );
   return (
@@ -136,6 +139,15 @@ export function Home() {
             </Button>
           )}
         </div>
+        {!todayOpen && (
+          <Button
+            className="min-h-13 w-full"
+            onClick={() => open(() => study.start("fanLesson"), FAN_REASONS)}
+          >
+            <span className="block">K-pop Fan Korean</span>
+            <span className="block text-xs font-semibold text-slate-600">Lesson 1 · How I became a fan</span>
+          </Button>
+        )}
         {!todayOpen &&
           (settings.plan === "free" ? (
             <Link to="/profile/plans" className="btn btn-plain flex min-h-13 w-full items-center justify-center">

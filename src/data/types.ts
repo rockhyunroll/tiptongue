@@ -170,7 +170,7 @@ export interface ReviewLog {
 export interface Session {
   sessionId: string;
   learningDate: string;
-  type: 'daily' | 'extraAuto' | 'extraReview' | 'favorites';
+  type: 'daily' | 'extraAuto' | 'extraReview' | 'favorites' | 'fanLesson';
   target: number;
   /** Daily goal when the session was created; later goal changes do not affect it. */
   goal: number;

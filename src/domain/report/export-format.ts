@@ -6,7 +6,7 @@ export const EXPORT_VERSION = 1;
 
 const row = z.object({
   learningDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  sessionType: z.enum(['daily', 'extraAuto', 'extraReview', 'favorites']),
+  sessionType: z.enum(['daily', 'extraAuto', 'extraReview', 'favorites', 'fanLesson']),
   sessionStatus: z.enum(['active', 'completed', 'abandoned']),
   wordId: z.string(),
   level: z.enum(['beginner', 'intermediate', 'advanced', '']),
