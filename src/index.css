@@ -144,11 +144,14 @@
     overflow: hidden;
     display: grid;
     place-items: center;
+    /* Sits a little above the middle, as asked: more room below than above. */
+    box-sizing: border-box;
+    padding-bottom: 3rem;
   }
   #root {
     /* An iPhone screen's 390 × 844 ratio, shrunk to fit short windows. */
     box-sizing: content-box;
-    height: min(844px, calc(100dvh - 3.25rem));
+    height: min(844px, calc(100dvh - 6.5rem));
     aspect-ratio: 390 / 844;
     overflow-y: auto;
     scrollbar-width: none;
