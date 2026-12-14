@@ -6,6 +6,7 @@ import { eojeols, maskedTokens, shortsId, type Token } from '../../domain/clips/
 import { hideAnswers, MAX_QUESTIONS, questionProblems, replaceable, type ShortQuestion } from '../../domain/clips/questions';
 import { utterances } from '../../domain/clips/utterances';
 import { clips } from '../app-study';
+import { BUFFERING, loadYouTubeApi, PLAYING, type YTPlayer } from './youtube';
 
 // Learning from a YouTube Short (D-049): link → processing → video and transcript → pick words → blanks.
 
@@ -104,6 +105,7 @@ export function ClipPage() {
   const [seek, setSeek] = useState<Seek | null>(null);
   const [params] = useSearchParams();
   const navigate = useNavigate();
+  const player = useRangePlayer(seek?.n ?? 0);
 
   const load = useCallback(() => clips.get(clipId).then((c) => setClip(c ?? null)), [clipId]);
   useEffect(() => {
@@ -141,6 +143,7 @@ export function ClipPage() {
       {/* Official embedded player (D-049), nothing drawn over it; at least 200 px wide (YouTube minimum player size). */}
       <iframe
         key={seek?.n ?? 0}
+        ref={player.frame}
         title="YouTube video player"
         src={embedUrl(clip.videoId, seek ?? cueFor(clip, params.get('u')))}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -163,9 +166,75 @@ export function ClipPage() {
           <Button onClick={() => void clips.remove(clip.clipId).then(() => navigate('/clips'))}>Remove</Button>
         </div>
       )}
-      {clip.status === 'ready' && <Study clip={clip} onSeek={(start, end, play) => setSeek((o) => ({ start, end, play, n: (o?.n ?? 0) + 1 }))} update={update} />}
+      {clip.status === 'ready' && <Study
+          clip={clip}
+          // Play stops at the exact (fractional) end through the player API; without it, the embed is reloaded with whole-second start/end.
+          onSeek={(start, end, play) => (play && player.play(start, end)) || setSeek((o) => ({ start, end, play, n: (o?.n ?? 0) + 1 }))}
+          update={update}
+        />}
     </div>
   );
+}
+
+/**
+ * Attaches the YouTube player API to the embed (re-attached whenever the embed reloads) and plays a range,
+ * pausing at its fractional end with a local timer. `play` returns false if the API is not ready, so the caller falls back.
+ */
+function useRangePlayer(embed: number) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const api = useRef<YTPlayer | null>(null);
+  const range = useRef<{ end: number; since: number } | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    let gone = false;
+    const stopAtEnd = () => {
+      clearTimeout(timer.current);
+      const p = api.current;
+      const r = range.current;
+      if (!p || !r) return;
+      const left = r.end - p.getCurrentTime();
+      if (left <= 0.03) {
+        range.current = null;
+        p.pauseVideo();
+      } else timer.current = window.setTimeout(stopAtEnd, Math.min(left * 1000, 250) / (p.getPlaybackRate() || 1)); // re-check at least every 250 ms
+    };
+    loadYouTubeApi().then(
+      (YT) => {
+        if (gone || !frame.current) return;
+        const p = new YT.Player(frame.current, {
+          events: {
+            onReady: () => void (api.current = p),
+            onStateChange: ({ data }) => {
+              if (data === PLAYING) return stopAtEnd();
+              clearTimeout(timer.current);
+              // The learner paused, ended or took over: stop managing the range (but not right after we started it).
+              if (data !== BUFFERING && range.current && Date.now() - range.current.since > 1000) range.current = null;
+            },
+          },
+        });
+      },
+      () => undefined, // no API: Play falls back to reloading the embed
+    );
+    return () => {
+      gone = true;
+      clearTimeout(timer.current);
+      api.current = null;
+      range.current = null;
+    };
+  }, [embed]);
+
+  return {
+    frame,
+    play(start: number, end: number) {
+      const p = api.current;
+      if (!p) return false;
+      range.current = { end, since: Date.now() };
+      p.seekTo(start, true);
+      p.playVideo();
+      return true;
+    },
+  };
 }
 
 /** A request to show the player at a time range. A new `n` reloads the embed. */
@@ -176,14 +245,17 @@ interface Seek {
   n: number;
 }
 
-// The embed takes whole seconds only: start is rounded down and end up, so a little of the
-// neighbouring speech can be heard. `end` stops playback there (official player parameter).
+// Cueing sets only the start (rounded down). The fallback Play, used when the player API is unavailable, adds
+// `end` rounded up, so up to ~1 s of the next speech can be heard there. Play normally uses useRangePlayer.
 function embedUrl(videoId: string, seek: Seek | null) {
-  const q = new URLSearchParams({ playsinline: '1' });
+  const q = new URLSearchParams({ playsinline: '1', enablejsapi: '1', origin: window.location.origin });
   if (seek) {
     q.set('start', String(Math.floor(seek.start)));
-    q.set('end', String(Math.max(Math.ceil(seek.end), Math.floor(seek.start) + 1)));
-    if (seek.play) q.set('autoplay', '1');
+    // Only the fallback Play sets `end`: on a cued embed it would also cut later API ranges at that whole second.
+    if (seek.play) {
+      q.set('end', String(Math.max(Math.ceil(seek.end), Math.floor(seek.start) + 1)));
+      q.set('autoplay', '1');
+    }
   }
   return `https://www.youtube.com/embed/${videoId}?${q}`;
 }

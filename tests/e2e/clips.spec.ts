@@ -95,10 +95,10 @@ test('one utterance at a time under the player; prev/next move the player; trans
   await page.getByRole('button', { name: 'Next ›' }).click();
   await expect(page.getByTestId('position')).toHaveText('2 / 2');
   await expect(current).toContainText('네 맞아요'); // a likely reply is not joined
-  await expect(player(page)).toHaveAttribute('src', /start=17&end=19(?!.*autoplay)/);
+  await expect(player(page)).toHaveAttribute('src', /start=17$/);
   await expect(page.getByRole('button', { name: 'Next ›' })).toBeDisabled();
   await page.getByRole('button', { name: '‹ Prev' }).click();
-  await expect(player(page)).toHaveAttribute('src', /start=13&end=18$/);
+  await expect(player(page)).toHaveAttribute('src', /start=13$/);
   await page.getByRole('button', { name: '▶ Play' }).click();
   await expect(player(page)).toHaveAttribute('src', /start=13&end=18&autoplay=1/);
 
@@ -249,14 +249,14 @@ test('an unanswered blank is never shown above or in another card; only Show ans
 test('after a reload the player sits at the shown utterance, without playing; bad positions fall back safely', async ({ page }) => {
   await seed(page);
   const cases: [string, string, RegExp][] = [
-    ['?u=2', '2 / 2', /start=17&end=20$/],
-    ['?u=1', '1 / 2', /start=13&end=18$/],
-    ['?u=abc', '1 / 2', /start=13&end=18$/],
-    ['?u=0', '1 / 2', /start=13&end=18$/],
-    ['?u=-4', '1 / 2', /start=13&end=18$/],
-    ['?u=99', '2 / 2', /start=17&end=20$/],
-    ['?u=1.9', '1 / 2', /start=13&end=18$/],
-    ['', '1 / 2', /start=13&end=18$/],
+    ['?u=2', '2 / 2', /start=17$/],
+    ['?u=1', '1 / 2', /start=13$/],
+    ['?u=abc', '1 / 2', /start=13$/],
+    ['?u=0', '1 / 2', /start=13$/],
+    ['?u=-4', '1 / 2', /start=13$/],
+    ['?u=99', '2 / 2', /start=17$/],
+    ['?u=1.9', '1 / 2', /start=13$/],
+    ['', '1 / 2', /start=13$/],
   ];
   for (const [q, pos, src] of cases) {
     await page.goto(`/clips/s${q}`);
@@ -274,7 +274,7 @@ test('after a reload the player sits at the shown utterance, without playing; ba
   await page.reload();
   await expect(page.getByTestId('position')).toHaveText('2 / 3');
   await expect(page.getByTestId('utterance-text')).toHaveText('편하게 들어가거든요');
-  await expect(player(page)).toHaveAttribute('src', /start=15&end=18$/);
+  await expect(player(page)).toHaveAttribute('src', /start=15$/);
 });
 
 test('automatic questions: not-configured server, checked output, only checked questions answerable, hidden answer, usage; test input labelled as not AI', async ({ page }) => {
@@ -334,4 +334,34 @@ test('automatic questions: not-configured server, checked output, only checked q
   await expect(box.getByTestId('generation-error')).toContainText('Existing questions were not changed.');
   expect(asked).toContain('1 unchecked question(s) and their answers will be replaced');
   await expect(page.getByTestId('question')).toHaveCount(2);
+});
+
+test('with the player API, Play stops at the fractional end of the utterance without reloading the embed', async ({ page }) => {
+  await seed(page);
+  // A fake IFrame Player API whose clock runs in real time; the real one is checked by hand (docs/16, D-054).
+  await page.route('https://www.youtube.com/iframe_api', (r) =>
+    r.fulfill({
+      contentType: 'text/javascript',
+      body: `window.YT = { Player: function (el, o) {
+        let base = 0, since = null; window.__calls = [];
+        const now = () => base + (since === null ? 0 : (performance.now() - since) / 1000);
+        this.seekTo = (t) => { window.__calls.push(['seekTo', t]); base = t; if (since !== null) since = performance.now(); };
+        this.playVideo = () => { window.__calls.push(['play']); since = performance.now(); setTimeout(() => o.events.onStateChange({ data: 1 }), 30); };
+        this.pauseVideo = () => { base = now(); since = null; window.__paused = base; o.events.onStateChange({ data: 2 }); };
+        this.getCurrentTime = now; this.getPlaybackRate = () => 1; this.destroy = () => {};
+        setTimeout(() => o.events.onReady(), 0);
+      } }; window.onYouTubeIframeAPIReady();`,
+    }),
+  );
+  await page.goto('/clips/s?u=1');
+  const src = await player(page).getAttribute('src');
+  expect(src).toContain('enablejsapi=1');
+  await expect.poll(() => page.evaluate(() => 'YT' in window)).toBe(true);
+  await page.waitForTimeout(200);
+  await page.getByRole('button', { name: '▶ Play', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __paused?: number }).__paused), { timeout: 8000 }).toBeGreaterThan(17.8);
+  const paused = await page.evaluate(() => (window as unknown as { __paused: number }).__paused);
+  expect(paused).toBeLessThan(17.95); // utterance 1 ends at 17.84; the next one starts there
+  expect(await page.evaluate(() => (window as unknown as { __calls: unknown[] }).__calls)).toEqual([['seekTo', 13.6], ['play']]);
+  await expect(player(page)).toHaveAttribute('src', src!); // no reload, no autoplay parameter
 });

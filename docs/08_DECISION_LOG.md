@@ -730,3 +730,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 8) 미완료: 업체 이용 조건·데이터 보관 기간, 대본 외부 전송의 개인정보·저작권 검토, 비용 승인, anthropic 패키지 설치(서버 Python = ReelDigest venv).
 영향을 받는 문서 및 코드: server/question_generator.py, server/transcribe_server.py(POST /questions), src/domain/clips/questions.ts, src/data/clips.ts, Clips.tsx, tests(questions.test.ts, test_transcribe_server.py, clips.spec.ts), docs/01, docs/16, server/README.md
 확인자: 사용자 (제품 방향). 업체 전송·유료 호출은 미승인
+
+날짜: 2026-12-14
+결정 ID: D-054
+상태: 수정 완료 (데스크톱 Chromium과 모바일 에뮬레이션에서 재생 위치 확인, 실제 기기·귀로 듣기 미확인)
+결정 내용: 쇼츠 발화 재생이 다음 사람의 말까지 이어지던 문제 수정 (사용자 지적). 1) 원인(KrTt0B_3xrk 발화 1, 원본 조각 #1 0–3.08초, 묶이지 않은 한 조각): Whisper 끝 시각은 늦지 않았다(단어 "왔었어요" 끝 3.04초, 2.75–3.05초 무음, 다음 말 시작 약 3.10초, 이 PC에서 소리 크기로 계산). 발화 묶기도 원인이 아니다. 원인은 임베드 end 매개변수가 정수 초만 받아 3.08 → 4로 올림한 것이다. 실제 플레이어가 4.01초에 멈춰 다음 화자의 "그 말은 이제 유나님"(3.04–3.90초)이 재생됐다. 2) 수정: ▶ Play·Play line·Play this line은 YouTube IFrame Player API(seekTo, playVideo, 앱 타이머로 pauseVideo)로 소수 초 끝에서 멈춘다. iframe을 다시 불러오지 않는다. API를 못 불러오면 예전처럼 정수 초 start/end로 다시 불러온다. 3) 화면을 열 때·Prev/Next의 대기 위치는 start만 넣는다(end를 넣으면 API 재생도 그 정수 초에서 잘렸다). 자동 재생 없음. 그래서 유튜브 플레이어 자체의 재생 버튼을 누르면 발화 끝에서 멈추지 않고 계속 재생된다. 4) 결과: 같은 구간이 3.076–3.094초에 멈춤(3회), 모바일 에뮬레이션 3.095초. 원본 대본·시각·발화 묶기 규칙은 바꾸지 않았다. 5) 미해결: 같은 영상의 발화 2는 조각 #2 "…거고"와 #3 "그렇다고 볼 수 있죠"가 묶였는데, 다른 사람의 대답일 가능성이 있다(듣지 못해 미확인). 화자 구분이 없어 규칙으로 막지 못한다. 시연용 시작·끝 보정 기능은 제안만 했다.
+영향을 받는 문서 및 코드: src/features/clips/youtube.ts, Clips.tsx(useRangePlayer, embedUrl), tests/e2e/clips.spec.ts, docs/16
+확인자: 사용자 확인 필요 (실제 기기·소리)
