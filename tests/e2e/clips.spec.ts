@@ -70,3 +70,37 @@ test('server down, unavailable video and no speech are told apart', async ({ pag
     await expect(page.getByTestId('clip-status')).toContainText(text);
   }
 });
+
+test('pieces that continue each other are grouped; each piece keeps its time, fixes and blanks', async ({ page }) => {
+  const segments = [
+    { start: 13.6, end: 15.88, text: '그래야 마음이' },
+    { start: 15.88, end: 17.84, text: '편하게 들어가거든요' },
+    { start: 17.84, end: 19, text: '네 맞아요' },
+  ];
+  await stub(page, () => ({ status: 'done', elapsedSec: 5, result: { title: 'T', engine: 'e', segments } }));
+  await page.goto('/clips');
+  await page.getByLabel('YouTube Shorts link').fill(LINK);
+  await page.getByRole('button', { name: 'Make study material' }).click();
+
+  const groups = page.getByTestId('utterance');
+  await expect(groups).toHaveCount(2);
+  await expect(groups.first()).toContainText('2 pieces joined · 13.6–17.8s');
+  await expect(groups.first().getByRole('button', { name: /^14s그래야 마음이$/ })).toBeVisible();
+  await expect(groups.first().getByRole('button', { name: /^16s편하게 들어가거든요$/ })).toBeVisible();
+  await expect(groups.nth(1)).toContainText('네 맞아요'); // a likely reply is not joined
+
+  // A blank in the first piece, then a fix in the second: the blank stays, the grouping follows the fix.
+  await page.getByRole('button', { name: /그래야 마음이/ }).click();
+  await page.getByRole('group', { name: 'Words in this line' }).getByRole('button', { name: '마음이' }).click();
+  await page.getByRole('button', { name: 'Make blank' }).click();
+  await page.getByRole('button', { name: /편하게 들어가거든요/ }).click();
+  await page.getByRole('button', { name: 'Fix text' }).click();
+  await page.getByRole('textbox', { name: /Fix this line/ }).fill('편하게 들어가거든요.');
+  await page.getByRole('button', { name: 'Save line' }).click();
+  await expect(page.getByRole('button', { name: /편하게 들어가거든요\.\s*\(edited\)/ })).toBeVisible();
+  await expect(page.getByTestId('clip-blank')).toHaveCount(1);
+
+  await page.reload();
+  await expect(page.getByTestId('utterance')).toHaveCount(2);
+  await expect(page.getByTestId('clip-blank')).toContainText('그래야');
+});

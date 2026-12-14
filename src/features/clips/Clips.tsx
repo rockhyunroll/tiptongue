@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Button } from '../../components/ui';
 import type { Clip, ClipErrorKind } from '../../data/clips';
 import { blankParts, eojeols, shortsId } from '../../domain/clips/clips';
+import { utterances } from '../../domain/clips/utterances';
 import { clips } from '../app-study';
 
 // Learning from a YouTube Short (D-049): link → processing → video and transcript → pick words → blanks.
@@ -169,6 +170,9 @@ type Update = (p: Promise<Clip | undefined>) => Promise<void>;
 
 function Transcript({ clip, onPlay, update }: { clip: Clip; onPlay: (s: number) => void; update: Update }) {
   const [open, setOpen] = useState<number | null>(null);
+  const groups = utterances(clip.lines);
+  // Utterances on either side of an unreliable-timing boundary.
+  const unsure = new Set(groups.flatMap((u, i) => (u.endsBy === 'timing' ? [u.from, groups[i + 1]!.from] : [])));
   return (
     <>
       <section className="card space-y-1">
@@ -176,15 +180,33 @@ function Transcript({ clip, onPlay, update }: { clip: Clip; onPlay: (s: number) 
         <p data-testid="auto-notice" className="rounded bg-amber-100 px-2 py-1 text-sm text-amber-900">
           Made automatically by speech recognition ({clip.engine}). It can be wrong: check it against the video and fix a line before you study it.
         </p>
+        <p className="text-xs text-slate-500">
+          Pieces that seem to continue each other are grouped (no speaker detection). Each piece keeps its own text and time.
+        </p>
         <ol className="divide-y divide-slate-100">
-          {clip.lines.map((l, i) => (
-            <li key={i}>
-              <button type="button" className="w-full py-2 text-left font-serif text-lg" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
-                <span className="mr-2 font-sans text-xs text-slate-400">{l.start.toFixed(0)}s</span>
-                {l.text}
-                {l.text !== l.auto && <span className="ml-1 font-sans text-xs text-slate-500">(edited)</span>}
-              </button>
-              {open === i && <LineTools clip={clip} line={i} onPlay={onPlay} update={update} done={() => setOpen(null)} />}
+          {groups.map((u) => (
+            <li key={u.from} data-testid="utterance" className={u.to > u.from ? 'my-1 border-l-4 border-sky-200 pl-2' : ''}>
+              {u.to > u.from && (
+                <p className="pt-1 text-xs text-slate-500">
+                  {u.to - u.from + 1} pieces joined · {u.start.toFixed(1)}–{u.end.toFixed(1)}s
+                </p>
+              )}
+              {unsure.has(u.from) && <p className="pt-1 text-xs text-amber-800">Times here look unreliable; pieces not grouped.</p>}
+              <ol>
+                {clip.lines.slice(u.from, u.to + 1).map((l, k) => {
+                  const i = u.from + k;
+                  return (
+                    <li key={i}>
+                      <button type="button" className="w-full py-2 text-left font-serif text-lg" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
+                        <span className="mr-2 font-sans text-xs text-slate-400">{l.start.toFixed(0)}s</span>
+                        {l.text}
+                        {l.text !== l.auto && <span className="ml-1 font-sans text-xs text-slate-500">(edited)</span>}
+                      </button>
+                      {open === i && <LineTools clip={clip} line={i} onPlay={onPlay} update={update} done={() => setOpen(null)} />}
+                    </li>
+                  );
+                })}
+              </ol>
             </li>
           ))}
         </ol>
