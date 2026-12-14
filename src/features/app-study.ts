@@ -11,4 +11,5 @@ export const study = createStudy(db, content);
 export const onboarding = createOnboarding(db, study);
 export const growth = createGrowth(db, content);
 export const records = createRecords(db, content, study);
-export const clips = createClips(db);
+// Pure: if no screen uses it (videos off, D-058), the build leaves the Shorts client out.
+export const clips = /* @__PURE__ */ createClips(db);

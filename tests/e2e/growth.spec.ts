@@ -74,7 +74,7 @@ test('Report shows the streak and the earned badge from real records', async ({ 
 test('league: virtual players are labelled; the week closes on Monday 00:00', async ({ page }) => {
   await page.clock.install({ time: new Date(2026, 11, 3, 12, 0) }); // Thursday
   await finishSession(page);
-  await page.goto('/league'); // no longer in the tab bar; the screen stays reachable
+  await page.getByRole('link', { name: 'League' }).click();
   await expect(page.getByText(/Simulated league/)).toBeVisible();
   const rows = page.getByRole('list', { name: 'This week' }).getByRole('listitem');
   await expect(rows).toHaveCount(10);

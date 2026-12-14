@@ -758,3 +758,18 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 하단 탭에서 League를 빼고 그 자리에 Videos(/clips) 탭을 넣는다. 홈 화면의 "Learn from a YouTube Short" 버튼은 없앤다. 리그 화면과 데이터는 지우지 않고 /league 주소로 남긴다(탭에서만 빠짐). PC 프레임에서는 하단 탭 아래·양옆에 여백을 둬 둥근 모서리에 홈 탭 배경이 잘리지 않게 한다(폰 화면은 그대로).
 영향을 받는 문서 및 코드: src/App.tsx, src/features/home/Home.tsx, src/index.css, tests/e2e/smoke.spec.ts, growth.spec.ts, clips.spec.ts
 확인자: 사용자
+
+날짜: 2026-12-15
+결정 ID: D-058
+상태: 결정 (사용자). 구현 완료(로컬)
+결정 내용: 영상 링크 입력, 대본 서버·Whisper, YouTube 자동 자막 추출, AI 문제 생성 실험, 준비된 영상 학습 세트를 이번 제출용 MVP와 피치덱의 핵심 범위에서 제외한다. 이유: 대본 서버가 개인 PC에서만 돌아 공개 시연이 어렵고, 제3자 영상 이용 허락이 없으며 YouTube 정책·저작권 문제가 해결되지 않았고, 시연 문장은 귀로 검수하지 않았고, AI 문제 생성은 연결되지 않은 프로토타입이다. 코드·문서·저장 데이터는 보존하고 빌드 설정 VITE_VIDEOS=1일 때만 넣는다. 기본 빌드는 Videos 탭과 /clips·/lessons 경로가 없고 하단 탭은 League로 돌아간다(D-057의 탭 교체는 영상을 켠 빌드에만 해당). 상세는 docs/16 "제출 제외".
+영향을 받는 문서 및 코드: src/App.tsx, src/features/app-study.ts, playwright.config.ts, tests/e2e/onboarded.setup.ts, videos-off.spec.ts, clips.spec.ts, smoke.spec.ts·growth.spec.ts(D-057 이전으로 복원), .gitignore, docs/16
+확인자: 사용자
+
+날짜: 2026-12-15
+결정 ID: D-059
+상태: 검토 방향 (구현하지 않음)
+결정 내용: 다음 콘텐츠 방향으로 K-pop 팬이 팬 커뮤니티에서 접하는 한국어 표현 코스를 검토한다. 기존 300단어·900예문(content/draft/*)과 섞지 않고 별도 파일과 별도 ID로 추가하는 방향만 정한다. 기존 기록·복습은 wordId/questionId 기준이라 ID가 겹치지 않으면 같은 복습 흐름에 들어갈 수 있다. 현재 앱에는 코스 개념이 없어(새 단어는 레벨로만 고름) 코스 선택이 필요하다. 콘텐츠 분량, 표현 선정, 출처·저작권(가사·팬 게시글·아티스트 이름 직접 사용 금지 여부), 검수 기준은 다음 단계에서 정한다.
+영향을 받는 문서 및 코드: 없음 (기록만)
+확인자: 사용자 확인 필요 (분량, 선정·검수 기준)
+

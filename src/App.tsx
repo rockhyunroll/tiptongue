@@ -13,10 +13,17 @@ import { ChooseLevel, DailyGoal, InputTrial, Welcome } from './features/onboardi
 import { StudyPage } from './features/study/Study';
 import { SavedWords, WordDetail, Words, WordsPreview } from './features/words/Words';
 
+// Video experiments (D-049–D-057) are left out of the submission build (D-058). VITE_VIDEOS=1 builds them in;
+// the build drops the code and data it does not reach when the flag is off.
+const VIDEOS = import.meta.env.VITE_VIDEOS === '1';
+
+const league = { path: '/league', label: 'League', icon: ['#######', '#.###.#', '#.###.#', '.#####.', '...#...', '...#...', '.#####.'] };
+const videos = { path: '/clips', label: 'Videos', icon: ['.......', '#######', '##.####', '##..###', '##.####', '#######', '.......'] };
+
 const tabs = [
   { path: '/', label: 'Home', icon: ['...#...', '..###..', '.#####.', '#######', '.##.##.', '.##.##.', '.##.##.'] },
   { path: '/words', label: 'Words', icon: ['.......', '###.###', '#..#..#', '#..#..#', '#..#..#', '###.###', '...#...'] },
-  { path: '/clips', label: 'Videos', icon: ['.......', '#######', '##.####', '##..###', '##.####', '#######', '.......'] },
+  VIDEOS ? videos : league,
   { path: '/report', label: 'Report', icon: ['.....##', '.....##', '...#.##', '...#.##', '##.#.##', '##.#.##', '##.#.##'] },
   { path: '/profile', label: 'Profile', icon: ['..###..', '..###..', '..###..', '.......', '.#####.', '#######', '#######'] },
 ];
@@ -32,7 +39,8 @@ function Placeholder({ title }: { title: string }) {
 
 const screens: Record<string, ReactNode> = {
   '/': <Home />,
-  '/clips': <ClipList />,
+  '/league': <League />,
+  ...(VIDEOS && { '/clips': <ClipList /> }),
   '/words': <Words />,
   '/report': <Report />,
   '/profile': <Settings />,
@@ -59,9 +67,9 @@ export function App() {
           {tabs.map((t) => (
             <Route key={t.path} path={t.path} element={screens[t.path] ?? <Placeholder title={t.label} />} />
           ))}
-          <Route path="/league" element={<League />} />
-          <Route path="/clips/:clipId" element={<ClipPage />} />
-          <Route path="/lessons/:videoId" element={<LessonPage />} />
+          {VIDEOS && <Route path="/league" element={<League />} />}
+          {VIDEOS && <Route path="/clips/:clipId" element={<ClipPage />} />}
+          {VIDEOS && <Route path="/lessons/:videoId" element={<LessonPage />} />}
           <Route path="/words/saved" element={<SavedWords />} />
           <Route path="/words/mistakes" element={<WordsPreview kind="mistakes" />} />
           <Route path="/words/topics" element={<WordsPreview kind="topics" />} />
@@ -82,7 +90,7 @@ export function App() {
             key={t.path}
             to={t.path}
             end={t.path === '/'}
-            className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive || (t.path === '/clips' && path.startsWith('/lessons/')) ? 'bg-green-100 font-bold text-green-900' : 'text-slate-600'}`}
+            className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive || (VIDEOS && t.path === '/clips' && path.startsWith('/lessons/')) ? 'bg-green-100 font-bold text-green-900' : 'text-slate-600'}`}
           >
             <svg viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true" className="mx-auto my-1 size-5 fill-current">
               {t.icon.flatMap((row, y) => [...row].map((c, x) => c === '#' && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />))}

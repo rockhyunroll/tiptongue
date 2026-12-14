@@ -409,3 +409,10 @@ test('YouTube automatic captions open as a separate, labelled Short; a failure s
   await expect(page.getByRole('link', { name: /소녀시대 YouTube captions · Ready/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /YouTube captions · Failed/ })).toBeVisible();
 });
+
+test('with videos on, the Videos tab takes League\'s place and League still opens by its address', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Home', 'Words', 'Videos', 'Report', 'Profile']);
+  await page.goto('/league');
+  await expect(page.getByText(/Simulated league/)).toBeVisible();
+});

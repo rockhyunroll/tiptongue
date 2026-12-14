@@ -11,5 +11,7 @@ setup('finish setup with the default choices', async ({ page }) => {
   await expect(page.getByTestId('goal')).toContainText('5 words a day');
   await page.getByRole('button', { name: 'Start learning' }).click();
   await expect(page.getByRole('button', { name: 'Start study' })).toBeVisible();
-  await page.context().storageState({ path: 'playwright/.auth/onboarded.json', indexedDB: true });
+  // Browser state is per origin, so the build with videos on (another port) keeps its own copy.
+  const file = setup.info().project.name === 'setup-videos' ? 'onboarded-videos' : 'onboarded';
+  await page.context().storageState({ path: `playwright/.auth/${file}.json`, indexedDB: true });
 });
