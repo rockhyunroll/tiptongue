@@ -16,8 +16,6 @@ const REASONS = {
 };
 
 // Every expression already studied: they come back through the usual reviews (D-060).
-// The video lesson (D-062) is only in VITE_VIDEOS=1 builds: its sentences quote a real video.
-const VIDEOS = import.meta.env.VITE_VIDEOS === "1";
 const FAN_REASONS = { ...REASONS, nothing: "You have studied every expression in this lesson. They come back in your reviews." };
 
 export function Home() {
@@ -158,22 +156,7 @@ export function Home() {
               : "Lesson 1 · How I became a fan"}
           </span>
         </Button>
-        {VIDEOS && (
-          <Button
-            className="min-h-13 w-full"
-            disabled={!!today && today.type !== "videoLesson"}
-            aria-describedby={today && today.type !== "videoLesson" ? "fan-blocked" : undefined}
-            onClick={() => (today?.type === "videoLesson" ? navigate(`/study/${today.sessionId}`) : open(() => study.start("videoLesson"), FAN_REASONS))}
-          >
-            <span className="block">Korean on the road · V’s Drive Vlog</span>
-            <span className="block text-xs font-semibold text-slate-600">
-              {today?.type === "videoLesson"
-                ? `Continue (${Object.keys(today.completed).length}/${today.target})`
-                : "Video lesson · listen to the original"}
-            </span>
-          </Button>
-        )}
-        {(fanBlocked || (VIDEOS && today && today.type !== "videoLesson")) && (
+        {fanBlocked && (
           <p id="fan-blocked" className="-mt-1 text-center text-xs font-semibold text-slate-700">
             Finish or end your current study session to start this lesson.
           </p>

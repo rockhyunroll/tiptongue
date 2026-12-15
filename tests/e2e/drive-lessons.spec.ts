@@ -33,7 +33,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('listen to the original on request, fill the blank, then use it in a new sentence; a reload resumes the practice', async ({ page }) => {
+  // D-064: the lesson is on the Videos tab, not on Home.
   await page.goto('/');
+  await expect(page.getByRole('button', { name: /K-pop Fan Korean/ })).toBeVisible();
+  await expect(page.getByText(/V’s Drive Vlog/)).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Videos' }).click();
   await page.getByRole('button', { name: /Korean on the road · V’s Drive Vlog/ }).click();
   await expect(page).toHaveURL(/\/study\//);
   await expect(page.getByTestId('lesson-title')).toHaveText('Korean on the road · V’s Drive Vlog');
@@ -122,7 +126,7 @@ test.describe('one screen from listening to submitting', () => {
     }],
   ] as const) {
     test(`${mode}`, async ({ page }) => {
-      await page.goto('/');
+      await page.goto('/clips');
       await page.getByRole('button', { name: /V’s Drive Vlog/ }).click();
       await expect(page.getByLabel('Your answer in Korean').or(page.getByRole('button', { name: 'Listen to the original' })).first()).toBeVisible();
       // The keyboard is not opened for the learner: nothing is focused until they tap the blank.
@@ -140,7 +144,7 @@ test.describe('one screen from listening to submitting', () => {
   }
 
   test('with the keyboard open, the sentence, the answer and Check stay in view', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/clips');
     await page.getByRole('button', { name: /V’s Drive Vlog/ }).click();
     await page.getByLabel('Your answer in Korean').tap();
     // Emulation: the keyboard is stood in for by a shorter visible area (a real keyboard was not used here).

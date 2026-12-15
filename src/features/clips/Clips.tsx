@@ -1,3 +1,4 @@
+import { DriveLessonCard } from './DriveLesson';
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button } from '../../components/ui';
@@ -58,6 +59,8 @@ export function ClipList() {
 
   return (
     <div className="space-y-4">
+      {/* The prepared video lesson comes first; the Shorts experiments below stay as they were (D-064). */}
+      <DriveLessonCard />
       <h1 className="text-2xl font-extrabold">Learn from a Short</h1>
       <LessonOpener />
       <h2 className="section-title">Make your own (local transcript server)</h2>
