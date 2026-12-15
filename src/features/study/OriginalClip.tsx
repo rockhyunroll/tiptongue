@@ -14,7 +14,7 @@ export function OriginalClip({ clip }: { clip: NonNullable<Question['clip']> }) 
   // Without the player API (blocked, still loading) the embed is reloaded to play from the range's whole seconds.
   const listen = () => player.play(clip.start, clip.end) || setSeek((s) => ({ ...s, play: true, n: s.n + 1 }));
   return (
-    <div className="mb-3 space-y-2">
+    <div className="space-y-2">
       <iframe
         key={seek.n}
         ref={player.frame}
@@ -22,7 +22,8 @@ export function OriginalClip({ clip }: { clip: NonNullable<Question['clip']> }) 
         src={embedUrl(clip.videoId, seek)}
         allow="autoplay; encrypted-media; picture-in-picture"
         referrerPolicy="strict-origin-when-cross-origin"
-        className="block aspect-video w-full rounded-2xl bg-black"
+        // On a short screen the video gets smaller so the sentence and the answer still fit (D-063).
+        className="mx-auto block aspect-video max-h-[26dvh] w-full max-w-[calc(26dvh*16/9)] rounded-2xl bg-black"
       />
       <Button primary className="min-h-12 w-full" onClick={listen}>
         🔊 Listen to the original

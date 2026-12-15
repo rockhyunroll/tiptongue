@@ -795,3 +795,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 미결 사항: (1) 대사를 학습 문항으로 쓰는 공개 이용 허락이 확인되지 않아 공개 배포 여부는 별도로 결정해야 한다. (2) 세 구간의 음성과 정확한 시각은 아직 귀로 확인하지 않았다. (3) 임베드 플레이어의 자막(CC)이 켜져 있으면 원본 대사, 즉 빈칸 정답이 화면에 보일 수 있다. 공식 API로 끄는 방법은 확인하지 못했다.
 영향을 받는 문서 및 코드: content/draft/v-drive/, src/data/content.ts, src/data/content-schema.ts, src/data/types.ts, src/data/study.ts, src/domain/learning/session.ts, src/domain/learning/select.ts, src/domain/content/validate.ts, src/domain/report/rows.ts, src/domain/report/export-format.ts, src/features/study/OriginalClip.tsx, src/features/study/Study.tsx, src/features/home/Home.tsx, tests/unit/video-lesson.test.ts, tests/e2e/drive-lessons.spec.ts, tests/e2e/videos-off.spec.ts
 확인자: 사용자 확인 필요 (음성 검수, 공개 이용 허락)
+
+날짜: 2026-12-15
+결정 ID: D-063
+상태: 결정 (사용자), 구현 (로컬 검토용, VITE_VIDEOS=1 빌드만)
+결정 내용: 영상 레슨은 '한 문장 듣고 바로 답하기'를 한 화면에서 한다. 레슨 제목은 헤더(진행 표시 아래)로 옮기고, 'From the video' 보조 문구를 뺐다. 화면 여백과 카드 안쪽 여백을 줄였다. 화면이 낮으면 영상 높이를 26dvh까지만 쓴다. 입력 방식 선택(Words/Build/Type)을 빈칸 문장 바로 아래로 옮기고, 그 아래에 선택한 방식의 카드나 입력칸과 제출 버튼을 둔다. Hint는 맨 아래로 내렸다. 한글 글자 크기와 터치 버튼 크기는 그대로다. 키보드는 학습자가 빈칸을 눌렀을 때만 열린다(영상 레슨에서는 자동 포커스 해제). 키보드가 열리면 문장 카드가 보이는 영역 위쪽으로 오도록 스크롤해, 문장·입력칸·Check를 보여 준다. 영상은 위로 벗어나도 된다. 함께 고친 결함이 하나 있다. 빈칸의 반투명 밑줄 표시가 입력칸 위에 그려져, 빈칸을 눌러도 입력칸이 선택되지 않았다. 밑줄 표시가 터치를 통과하도록 고쳤으며, 이 수정은 모든 학습 화면에 적용된다. 문장 끝 자동 정지는 기존 동작(D-054 구간 재생)을 바꾸지 않았다. 1번 구간 끝 시각(46.51초)은 채널 자막상 다음 대사 자막이 시작되는 시각과 같다. 실제 플레이어에서 측정한 정지 위치는 46.53~46.66초로 그 뒤였다. 그래서 정지 직후 다음 자막이 보일 수 있다. 소리를 확인하지 않았으므로 끝 시각은 줄이지 않았다.
+영향을 받는 문서 및 코드: src/features/study/Study.tsx, src/features/study/Question.tsx, src/features/study/OriginalClip.tsx, tests/e2e/drive-lessons.spec.ts
+확인자: 사용자 확인 필요 (실기기 키보드, 1번 구간 말끝)

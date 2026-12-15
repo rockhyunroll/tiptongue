@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // The video lesson "Korean on the road · V’s Drive Vlog" (D-062), only in the VITE_VIDEOS=1 build.
 // The YouTube player API is faked: this checks what the app asks the player to do, not what is heard.
@@ -36,7 +36,7 @@ test('listen to the original on request, fill the blank, then use it in a new se
   await page.goto('/');
   await page.getByRole('button', { name: /Korean on the road · V’s Drive Vlog/ }).click();
   await expect(page).toHaveURL(/\/study\//);
-  await expect(page.getByTestId('lesson-title')).toContainText('From the video');
+  await expect(page.getByTestId('lesson-title')).toHaveText('Korean on the road · V’s Drive Vlog');
   const frame = page.locator('iframe[title="YouTube video player"]');
   await expect(frame).toHaveAttribute('src', /\/embed\/idcJbsGekhw\?.*start=45/);
   await expect(page.getByText("I haven't decided on a destination yet.")).toBeVisible();
@@ -95,4 +95,63 @@ test('listen to the original on request, fill the blank, then use it in a new se
   expect(await counted(page)).toEqual(['vdrive-jeonghada', 'vdrive-ga-boda', 'vdrive-bakke']);
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByTestId('today')).toHaveText(/^3\//);
+});
+
+// D-063: on a 390×844 phone, listening, choosing a method, answering and submitting all happen without scrolling.
+test.describe('one screen from listening to submitting', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  // Wholly on the first screen, with the page still at the top.
+  const inView = async (page: Page, name: string, target: Locator) => {
+    await expect(target, `${name} is on the first screen`).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => window.scrollY), `${name}: the page was not scrolled`).toBe(0);
+  };
+  for (const [mode, answerIt] of [
+    ['Type', async (page: Page) => {
+      await inView(page, 'blank', page.getByLabel('Your answer in Korean'));
+      await page.getByLabel('Your answer in Korean').tap();
+      await page.keyboard.type('정했어요');
+      await page.getByRole('button', { name: 'Check' }).tap();
+    }],
+    ['Words', async (page: Page) => {
+      for (const b of await page.getByRole('button', { name: /^(정했어요|갔어요|샀어요|먹었어요)$/ }).all()) await inView(page, 'word card', b);
+      await page.getByRole('button', { name: '정했어요', exact: true }).tap();
+    }],
+    ['Build', async (page: Page) => {
+      for (const t of await page.getByTestId('tile').all()) await inView(page, 'tile', t);
+      for (const s of ['정', '했', '어', '요']) await page.getByTestId('tile').getByText(s, { exact: true }).tap();
+    }],
+  ] as const) {
+    test(`${mode}`, async ({ page }) => {
+      await page.goto('/');
+      await page.getByRole('button', { name: /V’s Drive Vlog/ }).click();
+      await expect(page.getByLabel('Your answer in Korean').or(page.getByRole('button', { name: 'Listen to the original' })).first()).toBeVisible();
+      // The keyboard is not opened for the learner: nothing is focused until they tap the blank.
+      expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('INPUT');
+      const listen = page.getByRole('button', { name: 'Listen to the original' });
+      await inView(page, 'Listen', listen);
+      await listen.tap();
+      await expect.poll(() => calls(page)).toContainEqual(['pause', expect.any(Number)]);
+      const tabs = page.getByRole('group', { name: 'Input method' });
+      await inView(page, 'input methods', tabs);
+      if (mode !== 'Type') await tabs.getByRole('button', { name: mode, exact: true }).tap();
+      await answerIt(page);
+      await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
+    });
+  }
+
+  test('with the keyboard open, the sentence, the answer and Check stay in view', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /V’s Drive Vlog/ }).click();
+    await page.getByLabel('Your answer in Korean').tap();
+    // Emulation: the keyboard is stood in for by a shorter visible area (a real keyboard was not used here).
+    await page.setViewportSize({ width: 390, height: 500 });
+    // The page scrolls up (the video may leave the screen) until the sentence, the answer and Check all show.
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    await expect(page.locator('.study-card')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Check' })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByLabel('Your answer in Korean')).toBeFocused();
+    await page.keyboard.type('정했어요');
+    await page.getByRole('button', { name: 'Check' }).tap();
+    await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
+  });
 });

@@ -3,7 +3,17 @@ import { normalize } from '../../domain/grading/grade';
 
 /** What goes into the blank while answering: typed in place, or built from cards. */
 export type Entry =
-  | { kind: 'typing'; value: string; readOnly: boolean; appKeyboard: boolean; onChange: (value: string) => void; onEnter: () => void }
+  | {
+      kind: 'typing';
+      value: string;
+      readOnly: boolean;
+      appKeyboard: boolean;
+      onChange: (value: string) => void;
+      onEnter: () => void;
+      /** Default true. The video lesson opens the keyboard only when the learner taps the blank (D-063). */
+      autoFocus?: boolean;
+      onFocus?: () => void;
+    }
   | { kind: 'cards'; value: string };
 
 export function Sentence({ question, blank, peek, entry }: { question: Pick<Question, 'koreanText'>; blank: string; peek?: boolean; entry?: Entry }) {
@@ -14,7 +24,8 @@ export function Sentence({ question, blank, peek, entry }: { question: Pick<Ques
       {before}
       {/* The hint and the answer share one cell, so the blank is as wide as the longer of the two. */}
       <span data-testid="blank" className={`blank *:[grid-area:1/1] ${peek ? 'text-slate-400!' : ''}`}>
-        <span className={value ? 'invisible' : entry ? 'opacity-60' : ''}>
+        {/* pointer-events-none: the translucent hint is painted above the input; a tap must reach the input. */}
+        <span className={`pointer-events-none ${value ? 'invisible' : entry ? 'opacity-60' : ''}`}>
           {/* A hidden syllable is drawn as an underline (D-036). */}
           {[...blank].map((c, i) => (c === '○' ? <span key={i} className="slot">○</span> : c))}
         </span>
@@ -28,7 +39,8 @@ export function Sentence({ question, blank, peek, entry }: { question: Pick<Ques
             {/* Sizes the cell to the typed text without adding to the blank's text. */}
             <span aria-hidden="true" data-value={value} className="invisible whitespace-pre after:content-[attr(data-value)]" />
             <input
-              autoFocus
+              autoFocus={entry.autoFocus ?? true}
+              onFocus={entry.onFocus}
               readOnly={entry.readOnly}
               lang="ko"
               aria-label="Your answer in Korean"

@@ -26,6 +26,14 @@ const fanSize = study.content.vocabulary.filter((v) => v.course === 'kpop-fan').
 // The video lesson (D-062) exists only in VITE_VIDEOS=1 builds; the submission build drops its player.
 const VIDEOS = import.meta.env.VITE_VIDEOS === '1';
 
+/** Once the on-screen keyboard is open, puts the sentence at the top of what is still visible (D-063). */
+function keepInView(el: HTMLElement | null) {
+  const go = () => el?.scrollIntoView({ block: 'start' });
+  // The keyboard takes a moment to open; the visible area resizes when it does.
+  window.visualViewport?.addEventListener('resize', go, { once: true });
+  setTimeout(go, 400);
+}
+
 export function StudyPage() {
   const { sessionId } = useParams();
   return <Study key={sessionId} sessionId={sessionId!} />;
@@ -42,6 +50,7 @@ function Study({ sessionId }: { sessionId: string }) {
   const saved = useRef<Session | null>(null);
   const queue = useRef(Promise.resolve());
   const failed = useRef(false);
+  const card = useRef<HTMLDivElement>(null);
   const acting = useRef(false); // grading or continuing: no drafts, no second submit
   const alive = useRef(true);
   useEffect(() => {
@@ -303,19 +312,37 @@ function Study({ sessionId }: { sessionId: string }) {
         : item.hints.includes('initials')
           ? initials(answer)
           : emptyBlank(answer, settings.showSyllableCount);
-  const entry = finished
+  // Video lesson (D-063): one screen from listening to submitting. The keyboard opens on a tap, not by itself,
+  // and once open the sentence, the answer and Check are kept in view; the video may scroll away.
+  const compact = session.type === 'videoLesson';
+  const baseEntry = finished
     ? undefined
     : entryFor({ item, question, level: word.level, seed, useAppKeyboard: settings.useAppKeyboard, busy, onDraft: draft, onSubmit: submit });
+  const entry =
+    compact && baseEntry?.kind === 'typing'
+      ? { ...baseEntry, autoFocus: false, onFocus: () => keepInView(card.current) }
+      : baseEntry;
   const showAnswer = () => (item.hints.includes('reveal') ? setPeek(true) : takeHint(['reveal']));
 
   return (
     <div className="study-bg min-h-dvh">
-      <div className="mx-auto flex min-h-[inherit] max-w-md flex-col gap-4 p-4" data-question={item.questionId}>
+      <div
+        className={`mx-auto flex min-h-[inherit] max-w-md flex-col ${compact ? 'gap-2 px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'gap-4 p-4'}`}
+        data-question={item.questionId}>
         <header className="flex items-start justify-between gap-3 text-slate-600">
           <Link to="/" aria-label="Pause" className="flex size-11 items-center justify-center text-2xl">✕</Link>
-          <span data-testid="progress" className="mt-2 rounded-xl bg-[#5d7f91] px-4 py-1 text-sm font-bold text-white">
-            {done}/{session.target}
-          </span>
+          <div className="flex min-w-0 flex-col items-center gap-0.5">
+            <span data-testid="progress" className="mt-2 rounded-xl bg-[#5d7f91] px-4 py-1 text-sm font-bold text-white">
+              {done}/{session.target}
+            </span>
+            {/* The video lesson's title sits in the header to leave room for the video and the answer (D-063). */}
+            {VIDEOS && compact && (
+              <p data-testid="lesson-title" className="text-center text-xs font-bold text-slate-600">
+                Korean on the road · V’s Drive Vlog
+                {item.practice && <span className="block font-semibold">Now use it in a new situation (practice)</span>}
+              </p>
+            )}
+          </div>
           <progress aria-label="Session progress" className="sr-only" value={done} max={session.target} />
           <details className="relative">
             <summary aria-label="Session menu" className="flex size-11 list-none items-center justify-center text-2xl">⋯</summary>
@@ -340,17 +367,9 @@ function Study({ sessionId }: { sessionId: string }) {
           </p>
         )}
 
-        {VIDEOS && session.type === 'videoLesson' && (
-          <p data-testid="lesson-title" className="-mt-2 text-center text-sm font-bold text-slate-600">
-            Korean on the road · V’s Drive Vlog
-            <span className="block text-xs font-semibold">
-              {item.practice ? 'Now use it in a new situation (practice)' : 'From the video'}
-            </span>
-          </p>
-        )}
         {VIDEOS && question.clip && <OriginalClip key={question.questionId} clip={question.clip} />}
 
-        <div className={`study-card mt-3 py-5! ${finished && right ? 'ok' : ''}`}>
+        <div ref={card} className={`study-card ${compact ? 'scroll-mt-2 py-3!' : 'mt-3 py-5!'} ${finished && right ? 'ok' : ''}`}>
           {/* A missed or hinted word comes back in this session; its long-term date is not the news here. */}
           {finished && !item.practice && (item.attempts.outcome === 'requeue' || schedule) && (
             <p data-testid="next-review" className="review-badge">
@@ -358,7 +377,7 @@ function Study({ sessionId }: { sessionId: string }) {
             </p>
           )}
           <Sentence question={question} blank={blank} peek={!finished && peek} entry={entry} />
-          <hr className="my-4 border-t-2 border-dashed border-slate-200" />
+          <hr className={`${compact ? 'my-2' : 'my-4'} border-t-2 border-dashed border-slate-200`} />
           <Translation question={question} highlight={settings.highlightTarget} />
         </div>
 
@@ -419,7 +438,8 @@ function Study({ sessionId }: { sessionId: string }) {
             </Button>
           </section>
         ) : (
-          <div className="mt-auto space-y-3">
+          // In a video lesson the method choice sits right under the sentence, then the answer, then Hint.
+          <div className={compact ? 'flex flex-col gap-3' : 'mt-auto space-y-3'}>
             {last && (
               <p role="status" className="rounded-2xl bg-[#ffe3a6] p-3">
                 {item.feedback} Tries left: {MAX_CORRECTIONS + 1 - attempts.length}
@@ -432,7 +452,7 @@ function Study({ sessionId }: { sessionId: string }) {
               {peek && <li lang="ko">Answer: {answer}</li>}
             </ul>
             {settings.showHints && (
-              <div className="text-center">
+              <div className={`text-center ${compact ? 'order-last' : ''}`}>
                 <Button
                   className="text-sm text-slate-600"
                   disabled={busy}
@@ -454,7 +474,9 @@ function Study({ sessionId }: { sessionId: string }) {
               onSubmit={submit}
               onToggleKeyboard={() => prefer({ useAppKeyboard: !settings.useAppKeyboard })}
             />
-            <ModeTabs value={item.inputMode} labels={['Words', 'Build', 'Type']} disabled={busy} onChange={setMode} />
+            <div className={compact ? 'order-first' : ''}>
+              <ModeTabs value={item.inputMode} labels={['Words', 'Build', 'Type']} disabled={busy} onChange={setMode} />
+            </div>
           </div>
         )}
       </div>
