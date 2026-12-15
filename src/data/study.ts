@@ -102,7 +102,7 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
     const id = `${session.sessionId}:${item.wordId}`;
     if (await db.fsrsReviews.get(id)) return null;
     const answers = (await db.reviewLogs.where('sessionId').equals(session.sessionId).toArray())
-      .filter((l) => l.wordId === item.wordId)
+      .filter((l) => l.wordId === item.wordId && !l.practice)
       .sort((a, b) => a.at - b.at);
     // No rating means no first rating yet, not a first showing: an answer from before DB v3 in this session
     // (a miss, a slip, an outcome) is never rated by v3, now or when the session ends (docs/11 5.4).
@@ -326,10 +326,11 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         const active = await repo.getActiveSessions();
         const open = active.find((x) => x.learningDate === date);
         if (open) return { session: open };
-        // Free: today's words and the fan lesson (D-060). Extra and saved-word study are paid (D-019, D-028).
-        const fan = type === 'fanLesson';
+        // Free: today's words and the lessons (D-060, D-062). Extra and saved-word study are paid (D-019, D-028).
+        const course = type === 'fanLesson' ? 'kpop-fan' : type === 'videoLesson' ? 'v-drive' : undefined;
+        const fan = !!course;
         if (type !== 'daily' && !fan && s.plan !== 'paid') return { reason: 'locked' };
-        const fanWords = content.vocabulary.filter((v) => v.course === 'kpop-fan');
+        const fanWords = content.vocabulary.filter((v) => v.course === course);
         const saved = new Set((await db.favorites.toArray()).map((f) => f.wordId));
 
         const usage = await usageOf(date, s.dailyGoal);
@@ -351,16 +352,23 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
           level: type === 'favorites' ? 'advanced' : s.level,
           plan: s.plan,
           counted: usage.countedWordIds,
-          ...(fan && { course: 'kpop-fan' as const }),
+          ...(course && { course }),
         });
         if (!wordIds.length) {
           if (type === 'daily') await meetGoalIfExhausted(date, s.level, s.dailyGoal);
           const limit = s.plan === 'free' && usage.countedWordIds.length >= FREE_DAILY_WORDS;
           return { reason: limit ? 'limit' : 'nothing' };
         }
-        const queue = wordIds.map((wordId) => {
-          // Another day, another sentence: take the one after the last shown.
+        const queue = wordIds.flatMap((wordId) => {
           const mine = content.questions.filter((q) => q.wordId === wordId);
+          // Video lesson (D-062): the sentence heard in the video, then the same expression in a new sentence
+          // as practice. Only the first is rated; reviews later rotate through both as usual.
+          if (type === 'videoLesson') {
+            const heard = mine.find((q) => q.clip) ?? mine[0]!;
+            const own = mine.filter((q) => q !== heard).map((q) => ({ wordId, questionId: q.questionId, practice: true as const }));
+            return [{ wordId, questionId: heard.questionId }, ...own];
+          }
+          // Another day, another sentence: take the one after the last shown.
           const last = states.find((w) => w.wordId === wordId)?.lastQuestionId;
           const index = mine.findIndex((q) => q.questionId === last);
           return { wordId, questionId: mine[(index + 1) % mine.length]!.questionId };
@@ -397,8 +405,9 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         const charged = chargeWord(usage, session.queue[0]!.wordId, s.plan);
         if (!charged) return 'limit';
         await db.dailyUsage.put(charged);
-        // The fan lesson is about writing the expression yourself (D-060); the learner can still switch method.
-        return repo.saveSession(openItem(session, session.type === 'fanLesson' ? 'typing' : s.inputMode));
+        // The lessons are about writing the expression yourself (D-060); the learner can still switch method.
+        const lesson = session.type === 'fanLesson' || session.type === 'videoLesson';
+        return repo.saveSession(openItem(session, lesson ? 'typing' : s.inputMode));
       });
     },
 
@@ -465,7 +474,10 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
           dbVersion: 3,
           rating: null, // ratings live in fsrsReviews (DB v3)
           appliedToFsrs: false,
+          ...(item.practice && { practice: true as const }),
         });
+        // Practice (D-062): kept as history only. The word's rating, review date and completion stay as its first item left them.
+        if (item.practice) return repo.saveSession(next);
         // Decided once the first item has an outcome; a slip awaiting its correction is not decided yet.
         const card = next.current!.attempts.outcome ? await judge(fsrs, session, next.current!, false) : null;
         const state = await db.wordStates.get(item.wordId);
@@ -503,7 +515,7 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         await assertFresh(session);
         if (session.status !== 'active') return session;
         const item = session.current;
-        const card = item && (await judge(fsrs, session, item, true));
+        const card = item && !item.practice && (await judge(fsrs, session, item, true));
         if (item && card) {
           // Answer shown but never answered: the word now has a card, so it gets a state of its own.
           const t = now().getTime();

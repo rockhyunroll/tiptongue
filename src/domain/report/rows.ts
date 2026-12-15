@@ -35,7 +35,8 @@ export function wordRows(
   const bySession = new Map(sessions.map((s) => [s.sessionId, s]));
   const byReview = new Map(reviews.map((r) => [r.id, r]));
   const groups = new Map<string, ReviewLog[]>();
-  for (const log of [...logs].sort((a, b) => a.at - b.at)) {
+  // Practice answers (D-062) are not showings of the word.
+  for (const log of logs.filter((l) => !l.practice).sort((a, b) => a.at - b.at)) {
     const key = `${log.sessionId}:${log.wordId}`;
     groups.set(key, [...(groups.get(key) ?? []), log]);
   }

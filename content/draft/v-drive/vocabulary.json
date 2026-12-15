@@ -1,0 +1,59 @@
+[
+  {
+    "wordId": "vdrive-jeonghada",
+    "lemma": "정하다",
+    "senseId": "vdrive-jeonghada-1",
+    "level": "beginner",
+    "pos": "verb",
+    "meaningsEn": [
+      "to decide, to choose"
+    ],
+    "nuance": "아직 안 정했어요 means you haven't made up your mind yet: a destination, a menu, a plan. 안 goes right before the verb.",
+    "romanization": "jeonghada",
+    "course": "v-drive",
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "license": "Lesson expressions are written for Korvoca. The original sentences are quoted from the channel's own captions of a public BANGTANTV video and play only in the official YouTube player; permission to reuse them has not been confirmed (D-062).",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "vdrive-ga-boda",
+    "lemma": "가 보다",
+    "senseId": "vdrive-ga-boda-1",
+    "level": "beginner",
+    "pos": "verb phrase",
+    "meaningsEn": [
+      "to go and see, to try going (somewhere)"
+    ],
+    "nuance": "-아/어 보다 means to try doing something. 한번 가 보자 is a casual \"let's go check it out\" for friends; with people you are polite to, say 한번 가 봐요.",
+    "romanization": "ga boda",
+    "course": "v-drive",
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "license": "Lesson expressions are written for Korvoca. The original sentences are quoted from the channel's own captions of a public BANGTANTV video and play only in the official YouTube player; permission to reuse them has not been confirmed (D-062).",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "vdrive-bakke",
+    "lemma": "밖에",
+    "senseId": "vdrive-bakke-1",
+    "level": "beginner",
+    "pos": "particle",
+    "meaningsEn": [
+      "only (always with a negative verb)"
+    ],
+    "nuance": "밖에 means \"only\" and is always followed by a negative such as 안, 못 or 없다: 10분밖에 안 됐어요 = it has been only ten minutes.",
+    "romanization": "bakke",
+    "course": "v-drive",
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "license": "Lesson expressions are written for Korvoca. The original sentences are quoted from the channel's own captions of a public BANGTANTV video and play only in the official YouTube player; permission to reuse them has not been confirmed (D-062).",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  }
+]

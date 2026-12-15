@@ -59,6 +59,8 @@ export type Reliability = 'complete' | 'missing' | 'unverified';
 export interface ItemState {
   wordId: string;
   questionId: string;
+  /** A practice item right after the word's first item in a video lesson (D-062): never rated, never requeued. */
+  practice?: true;
   inputMode: InputMode;
   modesUsed: InputMode[];
   input: string; // typing mode
@@ -165,12 +167,14 @@ export interface ReviewLog {
   /** Unused since DB v3: ratings live in FsrsReview. Kept as written. */
   rating: number | null;
   appliedToFsrs: boolean;
+  /** An answer to a practice item (D-062): kept as history, left out of ratings and report rows. */
+  practice?: true;
 }
 
 export interface Session {
   sessionId: string;
   learningDate: string;
-  type: 'daily' | 'extraAuto' | 'extraReview' | 'favorites' | 'fanLesson';
+  type: 'daily' | 'extraAuto' | 'extraReview' | 'favorites' | 'fanLesson' | 'videoLesson';
   target: number;
   /** Daily goal when the session was created; later goal changes do not affect it. */
   goal: number;
@@ -178,7 +182,7 @@ export interface Session {
   level?: Level;
   createdAt: number;
   wordIds: string[];
-  queue: { wordId: string; questionId: string }[];
+  queue: { wordId: string; questionId: string; practice?: true }[];
   current: ItemState | null;
   /** wordId -> local date on which it was actually completed. */
   completed: Record<string, string>;

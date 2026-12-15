@@ -28,7 +28,8 @@ export function answerItem(session: Session, answer: string, grade: Grade, today
   const item = session.current;
   if (!item) throw new Error('no open item');
   const attempts = submit({ ...item.attempts, hintUsed: item.hints.length > 0 }, answer, grade);
-  const completed = attempts.outcome === 'done' ? { ...session.completed, [item.wordId]: today } : session.completed;
+  // A practice item never completes its word: the word's own item does (D-062).
+  const completed = attempts.outcome === 'done' && !item.practice ? { ...session.completed, [item.wordId]: today } : session.completed;
   return {
     ...session,
     completed,
@@ -42,6 +43,6 @@ export function advance(session: Session): Session {
   const outcome = session.current?.attempts.outcome;
   if (!outcome) return session;
   const [head, ...rest] = session.queue;
-  const queue = outcome === 'requeue' ? [...rest, head!] : rest;
+  const queue = outcome === 'requeue' && !head!.practice ? [...rest, head!] : rest;
   return { ...session, queue, current: null, status: queue.length ? 'active' : 'completed' };
 }

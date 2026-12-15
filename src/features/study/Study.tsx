@@ -11,6 +11,7 @@ import { localDate } from '../../domain/learning/usage';
 import { study, growth } from '../app-study';
 import { AnswerArea, entryFor, onScreen } from './AnswerArea';
 import { ModeTabs } from './ModeTabs';
+import { OriginalClip } from './OriginalClip';
 import { emptyBlank, Sentence, Translation } from './Question';
 import { speak, stopSpeech, useKoreanVoice } from './speech';
 
@@ -22,6 +23,8 @@ type Problem = 'stale' | 'save' | 'limit' | 'missing' | null;
  */
 // How many expressions the fan lesson has (D-060), to say when a session holds fewer.
 const fanSize = study.content.vocabulary.filter((v) => v.course === 'kpop-fan').length;
+// The video lesson (D-062) exists only in VITE_VIDEOS=1 builds; the submission build drops its player.
+const VIDEOS = import.meta.env.VITE_VIDEOS === '1';
 
 export function StudyPage() {
   const { sessionId } = useParams();
@@ -195,7 +198,7 @@ function Study({ sessionId }: { sessionId: string }) {
               </p>
             )}
             <p className="text-slate-600">
-              You completed {session.target} {session.type === 'fanLesson' ? 'expression' : 'word'}
+              You completed {session.target} {session.type === 'fanLesson' || session.type === 'videoLesson' ? 'expression' : 'word'}
               {session.target === 1 ? '' : 's'}
               {session.type === 'fanLesson' && session.target < fanSize && ` of the lesson’s ${fanSize}`}.
             </p>
@@ -337,9 +340,19 @@ function Study({ sessionId }: { sessionId: string }) {
           </p>
         )}
 
+        {VIDEOS && session.type === 'videoLesson' && (
+          <p data-testid="lesson-title" className="-mt-2 text-center text-sm font-bold text-slate-600">
+            Korean on the road · V’s Drive Vlog
+            <span className="block text-xs font-semibold">
+              {item.practice ? 'Now use it in a new situation (practice)' : 'From the video'}
+            </span>
+          </p>
+        )}
+        {VIDEOS && question.clip && <OriginalClip key={question.questionId} clip={question.clip} />}
+
         <div className={`study-card mt-3 py-5! ${finished && right ? 'ok' : ''}`}>
           {/* A missed or hinted word comes back in this session; its long-term date is not the news here. */}
-          {finished && (item.attempts.outcome === 'requeue' || schedule) && (
+          {finished && !item.practice && (item.attempts.outcome === 'requeue' || schedule) && (
             <p data-testid="next-review" className="review-badge">
               {item.attempts.outcome === 'requeue' ? 'Again in this session' : schedule!.badge}
             </p>
@@ -361,7 +374,8 @@ function Study({ sessionId }: { sessionId: string }) {
             )}
             {!right && <p>{item.feedback}</p>}
             {item.attempts.outcome === 'requeue' && <p>You will see this sentence again at the end.</p>}
-            {schedule?.early && <p className="text-sm text-slate-600">Studied before its review date, so the date stays.</p>}
+            {item.practice && <p className="text-sm text-slate-600">Practice: this answer does not change the review date.</p>}
+            {!item.practice && schedule?.early && <p className="text-sm text-slate-600">Studied before its review date, so the date stays.</p>}
             <p>
               <b lang="ko" className="font-serif">{word.lemma}</b> · {word.pos} · {word.meaningsEn.join(', ')}
             </p>
@@ -378,7 +392,7 @@ function Study({ sessionId }: { sessionId: string }) {
             ) : (
               <p className="text-sm text-slate-600">No Korean voice on this device.</p>
             )}
-            <details>
+            <details hidden={session.type === 'videoLesson'}>
               <summary>More about this word</summary>
               <ul className="mt-2 space-y-2">
                 {study.content.questions

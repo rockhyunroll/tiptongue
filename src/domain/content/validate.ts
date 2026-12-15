@@ -24,7 +24,8 @@ export function validateContent(rawVocabulary: unknown, rawQuestions: unknown, f
   }
   for (const v of vocabulary) {
     const count = questions.filter((q) => q.wordId === v.wordId).length;
-    if (count !== QUESTIONS_PER_WORD) errors.push(`${v.wordId}: ${count} questions`);
+    // A video lesson word has its original sentence and one application sentence (D-062).
+    if (count !== (v.course === 'v-drive' ? 2 : QUESTIONS_PER_WORD)) errors.push(`${v.wordId}: ${count} questions`);
   }
   for (const q of questions) {
     const fail = (message: string) => errors.push(`${q.questionId}: ${message}`);

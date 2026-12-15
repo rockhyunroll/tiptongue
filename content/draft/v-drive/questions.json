@@ -1,0 +1,206 @@
+[
+  {
+    "questionId": "vdrive-jeonghada-1",
+    "wordId": "vdrive-jeonghada",
+    "type": "sentence",
+    "koreanText": "아직 목적지를 안 {{blank}}.",
+    "englishText": "I haven't decided on a destination yet.",
+    "targetHighlight": "decided",
+    "expectedAnswer": "정했어요",
+    "acceptedAnswers": [],
+    "distractors": [
+      "갔어요",
+      "샀어요",
+      "먹었어요"
+    ],
+    "tenseErrors": [
+      "정해요",
+      "정할 거예요"
+    ],
+    "inflectionErrors": [
+      "정했어"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to decide (verb)"
+    },
+    "clip": {
+      "videoId": "idcJbsGekhw",
+      "start": 45.02,
+      "end": 46.51,
+      "timing": "channel-captions"
+    },
+    "sourceRefs": [
+      "youtube:idcJbsGekhw@45.02-46.51 (channel's Korean captions; not yet checked by ear)"
+    ],
+    "senseId": "vdrive-jeonghada-1",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "vdrive-jeonghada-2",
+    "wordId": "vdrive-jeonghada",
+    "type": "sentence",
+    "koreanText": "아직 저녁 메뉴를 안 {{blank}}.",
+    "englishText": "I haven't decided on what to have for dinner yet.",
+    "targetHighlight": "decided",
+    "expectedAnswer": "정했어요",
+    "acceptedAnswers": [],
+    "distractors": [
+      "갔어요",
+      "샀어요",
+      "먹었어요"
+    ],
+    "tenseErrors": [
+      "정해요",
+      "정할 거예요"
+    ],
+    "inflectionErrors": [
+      "정했어"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to decide (verb)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "senseId": "vdrive-jeonghada-1",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "vdrive-ga-boda-1",
+    "wordId": "vdrive-ga-boda",
+    "type": "sentence",
+    "koreanText": "일단 숲에 한번 {{blank}}.",
+    "englishText": "Let's go to the forest first.",
+    "targetHighlight": "go",
+    "expectedAnswer": "가 보자",
+    "acceptedAnswers": [],
+    "distractors": [
+      "먹어 보자",
+      "자 보자",
+      "사 보자"
+    ],
+    "tenseErrors": [
+      "가 봤어"
+    ],
+    "inflectionErrors": [
+      "가 봐요"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "let's go and see (casual)"
+    },
+    "clip": {
+      "videoId": "idcJbsGekhw",
+      "start": 67.63,
+      "end": 69.04,
+      "timing": "channel-captions"
+    },
+    "sourceRefs": [
+      "youtube:idcJbsGekhw@67.63-69.04 (channel's Korean captions; not yet checked by ear)"
+    ],
+    "feedbackByError": {
+      "inflection": "The word is right, but this is a casual suggestion between friends."
+    },
+    "senseId": "vdrive-ga-boda-1",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "vdrive-ga-boda-2",
+    "wordId": "vdrive-ga-boda",
+    "type": "sentence",
+    "koreanText": "일단 이 카페에 한번 {{blank}}.",
+    "englishText": "Let's check out this café first.",
+    "targetHighlight": "check out",
+    "expectedAnswer": "가 보자",
+    "acceptedAnswers": [],
+    "distractors": [
+      "먹어 보자",
+      "자 보자",
+      "사 보자"
+    ],
+    "tenseErrors": [
+      "가 봤어"
+    ],
+    "inflectionErrors": [
+      "가 봐요"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "let's go and see (casual)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "feedbackByError": {
+      "inflection": "The word is right, but this is a casual suggestion between friends."
+    },
+    "senseId": "vdrive-ga-boda-1",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "vdrive-bakke-1",
+    "wordId": "vdrive-bakke",
+    "type": "sentence",
+    "koreanText": "일어난 지 10분{{blank}} 안 됐어요.",
+    "englishText": "It's only been ten minutes since I woke up.",
+    "targetHighlight": "only",
+    "expectedAnswer": "밖에",
+    "acceptedAnswers": [],
+    "distractors": [
+      "부터",
+      "까지",
+      "처럼"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "only (with a negative verb)"
+    },
+    "clip": {
+      "videoId": "idcJbsGekhw",
+      "start": 89.4,
+      "end": 90.97,
+      "timing": "channel-captions"
+    },
+    "sourceRefs": [
+      "youtube:idcJbsGekhw@89.4-90.97 (channel's Korean captions; not yet checked by ear)"
+    ],
+    "senseId": "vdrive-bakke-1",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "vdrive-bakke-2",
+    "wordId": "vdrive-bakke",
+    "type": "sentence",
+    "koreanText": "한국어를 배운 지 3개월{{blank}} 안 됐어요.",
+    "englishText": "It's only been three months since I started learning Korean.",
+    "targetHighlight": "only",
+    "expectedAnswer": "밖에",
+    "acceptedAnswers": [],
+    "distractors": [
+      "부터",
+      "까지",
+      "처럼"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "only (with a negative verb)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-15"
+    ],
+    "senseId": "vdrive-bakke-1",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  }
+]

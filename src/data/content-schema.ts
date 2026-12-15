@@ -20,7 +20,7 @@ export const vocabularySchema = z.strictObject({
   nuance: text.optional(),
   romanization: text.optional(),
   /** A separate course (D-059). Absent: the basic course, the only one new daily words come from. */
-  course: z.enum(['kpop-fan']).optional(),
+  course: z.enum(['kpop-fan', 'v-drive']).optional(),
   audioRef: text.optional(),
   sourceRefs: z.array(text).min(1),
   license: text,
@@ -47,6 +47,14 @@ export const questionSchema = z.strictObject({
   hintData: z.record(z.string(), z.string()).optional(),
   feedbackByError: z.record(z.string(), z.string()).optional(),
   audioRef: text.optional(),
+  /**
+   * A sentence heard in a video (D-062): the official player plays start–end. `timing` says where the times
+   * come from: the channel's captions (not yet checked by ear) or a range checked by listening.
+   */
+  clip: z
+    .strictObject({ videoId: text, start: z.number().min(0), end: z.number().positive(), timing: z.enum(['channel-captions', 'checked']) })
+    .refine((c) => c.end > c.start, 'clip ends before it starts')
+    .optional(),
   sourceRefs: z.array(text).min(1),
   reviewStatus,
   contentVersion: z.int().positive(),

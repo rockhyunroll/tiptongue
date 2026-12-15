@@ -5,6 +5,9 @@ test('video screens are left out; League is back and labelled as simulated', asy
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link')).toHaveText(['Home', 'Words', 'League', 'Report', 'Profile']);
+  // The video lesson (D-062) is not in this build: no card on Home.
+  await expect(page.getByRole('button', { name: /K-pop Fan Korean/ })).toBeVisible();
+  await expect(page.getByText(/V’s Drive Vlog/)).toHaveCount(0);
   for (const path of ['/clips', '/clips/x', '/lessons/mg_qLZcGPFk']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: 'Not found' })).toBeVisible();
