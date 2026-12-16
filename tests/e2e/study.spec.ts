@@ -159,10 +159,9 @@ test('correction, hints, requeue, pause, reload and completion', async ({ page }
   await shot(page, '09-hints');
   const second = await current(page);
   await page.getByRole('link', { name: 'Pause' }).click();
-  await expect(page.getByRole('button', { name: /Continue study \(0\/4\)/ })).toBeVisible();
   await page.reload();
   await shot(page, '12-home-resume');
-  await page.getByRole('button', { name: /Continue (study|session)/ }).click();
+  await page.getByRole('button', { name: /^Start study/ }).click(); // reopens the paused session (D-068)
   await expect(field(page)).toHaveValue('학');
   await expect(page.getByTestId('blank')).toHaveText('학○');
   expect(await current(page)).toBe(second);

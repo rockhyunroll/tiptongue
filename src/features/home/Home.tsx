@@ -82,11 +82,6 @@ export function Home() {
   const today = active.find((s) => s.learningDate === date);
   const todayOpen = !!today;
   const done = usage.completedWordIds.length;
-  const resume = (s: Overview["active"][number]) => (
-    <Button key={s.sessionId} primary className="min-h-13 w-full flex-1" onClick={() => navigate(`/study/${s.sessionId}`)}>
-      Continue {s.type === "fanLesson" || s.type === "mzLesson" ? "lesson" : s.type === "videoLesson" ? "video lesson" : s.learningDate === date ? "study" : `session from ${s.learningDate}`} ({Object.keys(s.completed).length}/{s.target})
-    </Button>
-  );
   return (
     // The sky runs up under the status bar (--top-inset); its content stays below it.
     <div className="-mx-4 mt-[calc(-1rem-var(--top-inset))] -mb-4 flex flex-1 flex-col">
@@ -102,22 +97,19 @@ export function Home() {
         }
       >
         <h1 className="sr-only">Korvoca</h1>
-        <div className="rounded-3xl bg-white/85 px-4 py-1.5 text-center text-xs font-bold">
-          <p>
-            Today: <span data-testid="today">{done}/{goal}</span> words
-            {settings.plan === "free" && (
-              <span> · Free words used today: {usage.countedWordIds.length}/{FREE_DAILY_WORDS}</span>
+        {/* Today's count is on Start study only (D-068); this box keeps what the button does not say. */}
+        {(settings.plan === "free" || usage.goalMetAt) && (
+          <div className="rounded-3xl bg-white/85 px-4 py-1.5 text-center text-xs font-bold">
+            {settings.plan === "free" && <p>Free words used today: {usage.countedWordIds.length}/{FREE_DAILY_WORDS}</p>}
+            {usage.goalMetAt && (
+              <p>
+                Daily goal reached.
+                {done < goal && " You finished every word that was available."}
+              </p>
             )}
-          </p>
-          {usage.goalMetAt && (
-            <p>
-              Daily goal reached.
-              {done < goal && " You finished every word that was available."}
-            </p>
-          )}
-        </div>
+          </div>
+        )}
         {notice && <p role="status" className="rounded-2xl bg-white px-4 py-2 text-center">{notice}</p>}
-        {active.filter((s) => s.learningDate !== date).map(resume)}
         <div className="relative flex w-full gap-2">
           {data.due > 0 && (
             <p data-testid="due" className="pointer-events-none absolute -top-5 right-4 z-10 rounded-xl bg-[#ffd43b] px-2.5 py-1 text-xs font-extrabold text-[#4a3500] after:absolute after:top-full after:right-5 after:border-x-6 after:border-t-6 after:border-x-transparent after:border-t-[#ffd43b]">
@@ -130,18 +122,11 @@ export function Home() {
               <circle cx="12" cy="12" r="3" />
             </svg>
           </Link>
-          {active.filter((s) => s.learningDate === date).map(resume)}
-          {!todayOpen && (
-            <Button primary className="min-h-13 flex-1" onClick={() => open(() => study.start("daily"))}>
-              Start study ({done}/{goal})
-            </Button>
-          )}
+          {/* No separate Continue button (D-068): Start study reopens today's open session. */}
+          <Button primary className="min-h-13 flex-1" onClick={() => (today ? navigate(`/study/${today.sessionId}`) : open(() => study.start("daily")))}>
+            Start study (<span data-testid="today">{done}/{goal}</span>)
+          </Button>
         </div>
-        {/* The three lesson areas live on their own screen (D-065). */}
-        <Link to="/courses" className="btn btn-plain block min-h-13 w-full text-center">
-          <span className="block">Learning from K-culture</span>
-          <span className="block text-xs font-semibold text-slate-600">K-pop Fan Korean · MZ Korean · K-pop videos</span>
-        </Link>
         {!todayOpen &&
           (settings.plan === "free" ? (
             <Link to="/profile/plans" className="btn btn-plain flex min-h-13 w-full items-center justify-center">

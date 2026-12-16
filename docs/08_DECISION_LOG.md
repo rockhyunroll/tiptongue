@@ -841,3 +841,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 남긴 것: 작은 회색 설명 문구는 화면마다 내용 판단이 필요해 Profile 한 곳만 줄였다.
 영향을 받는 문서 및 코드: src/components/ui.tsx, src/index.css, src/App.tsx, src/features/home/Home.tsx, study/Study.tsx, study/OriginalClip.tsx, study/ModeTabs.tsx, words/Words.tsx, courses/Courses.tsx, onboarding/Onboarding.tsx, report/Report.tsx, profile/Settings.tsx, profile/Simulated.tsx, clips/Clips.tsx, clips/Lessons.tsx, tests/e2e/clips.spec.ts, lessons.spec.ts, fan-lesson.spec.ts, words.spec.ts
 확인자: 사용자 확인 필요 (실기기 화면)
+
+날짜: 2026-12-16
+결정 ID: D-069
+상태: 결정 (사용자), 구현 (로컬)
+결정 내용: 홈에서 겹치는 요소를 뺀다. 1) Continue 버튼(오늘 세션, 레슨, 영상 레슨, 지난 날짜 세션)을 모두 지웠다. 'Start study (n/목표)' 버튼이 늘 보이고, 오늘 열린 세션이 있으면 그 세션으로 이어 간다(팬·MZ·영상 레슨이 열려 있어도 그 레슨으로 간다). 레슨은 K-culture 화면의 Continue로도 이어 간다. 지난 날짜에 열린 세션은 홈에서 이어 갈 버튼이 없다. 기록은 지우지 않으며 오늘 세션을 막지 않는다. 2) 'Today: n/목표 words' 줄을 지웠다. 같은 숫자가 Start study 버튼에 있다. 무료 플랜의 'Free words used today' 줄과 'Daily goal reached' 안내는 남긴다. 3) 홈의 'Learning from K-culture' 버튼을 지웠다. 하단 바 K-culture 탭과 같은 화면이다. 하단 바는 잔디색에 맞춘 연두 배경이고 위쪽 선은 없다.
+영향을 받는 문서 및 코드: src/App.tsx, src/features/home/Home.tsx, tests/e2e/regressions.spec.ts, study.spec.ts, fan-lesson.spec.ts, videos-off.spec.ts
+확인자: 사용자

@@ -156,7 +156,6 @@ test('an open lesson continues from the list; another open session blocks the ot
   await expect(page).toHaveURL(/\/study\//);
   const open = page.url();
   await page.getByRole('link', { name: 'Pause' }).click();
-  await expect(page.getByRole('button', { name: /Continue lesson \(0\/1\)/ })).toBeVisible();
   await lessons(page);
   await expect(lesson(page, '포카')).toContainText('Continue');
   await expect(lesson(page, '갓생')).toBeDisabled();

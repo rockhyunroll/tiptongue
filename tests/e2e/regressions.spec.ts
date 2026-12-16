@@ -162,12 +162,10 @@ test('Home moves to the new day without a reload', async ({ page }) => {
   await heading(page, 'Correct');
   await page.getByRole('link', { name: 'Pause' }).click();
   await expect(page.getByTestId('today')).toHaveText('1/5');
-  await expect(startButton(page)).toHaveCount(0);
   await page.clock.fastForward('02:00');
   await expect(page.getByTestId('today')).toHaveText('0/5');
   await expect(page.getByText('Free words used today: 0/5')).toBeVisible();
   await expect(startButton(page)).toBeVisible();
-  await expect(page.getByRole('button', { name: /Continue session from 2026-12-03/ })).toBeVisible();
 });
 
 test('Home refreshes when the app comes back to the foreground', async ({ page, context }) => {
@@ -179,7 +177,6 @@ test('Home refreshes when the app comes back to the foreground', async ({ page, 
   await heading(other, 'Correct');
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByTestId('today')).toHaveText('1/5');
-  await expect(page.getByRole('button', { name: /Continue (study|session)/ })).toBeVisible();
 });
 
 test('autoplay can be turned off', async ({ page }) => {
@@ -209,7 +206,6 @@ test('End session asks first, keeps finished words and allows a new session', as
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByTestId('today')).toHaveText('1/5');
   await expect(page.getByText('Free words used today: 2/5')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Continue (study|session)/ })).toHaveCount(0);
   await startButton(page).click();
   await expect(page.getByTestId('progress')).toHaveText('0/3');
 });
@@ -300,14 +296,11 @@ test('End session on the free-limit screen asks first', async ({ page, context }
   page.once('dialog', (d) => d.dismiss());
   await endSession(page);
   await expect(page.getByRole('alert')).toContainText('5 free words');
-  await other.goto('/');
-  await expect(other.getByRole('button', { name: /Continue (study|session)/ })).toBeVisible();
   page.once('dialog', (d) => d.accept());
   await endSession(page);
   await heading(page, 'Session ended');
   await expect(page.getByText('You finished 5 of 10 words.')).toBeVisible();
-  await other.reload();
-  await expect(other.getByRole('button', { name: /Continue (study|session)/ })).toHaveCount(0);
+  await other.goto('/');
   await expect(other.getByText('Free words used today: 5/5')).toBeVisible();
 });
 
@@ -325,7 +318,7 @@ test('using up every word meets the goal at the last answer, before Continue', a
   await page.goto('/');
   await expect(page.getByTestId('today')).toHaveText('4/5');
   await expect(page.getByText('Daily goal reached.')).toBeVisible();
-  await page.getByRole('button', { name: /Continue (study|session)/ }).click();
+  await startButton(page).click(); // reopens today's session (D-068)
   await choose(page, 'Continue');
   await heading(page, 'Session complete');
 });
@@ -339,7 +332,7 @@ test('Home shows the goal that applies today', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('today')).toHaveText('1/5'); // the open session's goal
   await expect(page.getByText('Daily goal reached.')).toHaveCount(0);
-  await page.getByRole('button', { name: /Continue (study|session)/ }).click();
+  await startButton(page).click();
   page.once('dialog', (d) => d.accept());
   await endSession(page);
   await heading(page, 'Session ended');
@@ -391,7 +384,6 @@ test('two tabs starting at once share one session and one charge', async ({ page
   expect(page.url()).toBe(other.url());
   const home = await context.newPage();
   await home.goto('/');
-  await expect(home.getByRole('button', { name: /Continue (study|session)/ })).toHaveCount(1);
   await expect(home.getByText('Free words used today: 1/5')).toBeVisible();
 });
 

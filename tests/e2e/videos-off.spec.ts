@@ -6,7 +6,6 @@ test('Shorts and League screens are left out; the tab bar is Words, K-culture, H
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link')).toHaveText(['Words', 'K-culture', 'Home', 'Report', 'Profile']);
-  await expect(page.getByRole('link', { name: /Learning from K-culture/ })).toBeVisible();
   for (const path of ['/clips', '/clips/x', '/lessons/mg_qLZcGPFk', '/league']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: 'Not found' })).toBeVisible();
