@@ -112,7 +112,7 @@ export function Checkout() {
         {done ? (
           <>
             <h1 id="sheet-title" className="text-center text-xl font-bold">You're all set</h1>
-            <p className="text-center" aria-live="polite">Korvoca Membership is on. Study as much as you like.</p>
+            <p className="text-center" aria-live="polite">Tiptongue Membership is on. Study as much as you like.</p>
             <Button primary className="w-full" onClick={() => navigate('/')}>
               Start studying
             </Button>
@@ -122,7 +122,7 @@ export function Checkout() {
             <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
               <Mascot className="!mx-0 h-12 w-10 shrink-0 rounded-lg bg-parchment p-1" />
               <div className="min-w-0">
-                <h1 id="sheet-title" className="font-bold">Korvoca Membership</h1>
+                <h1 id="sheet-title" className="font-bold">Tiptongue Membership</h1>
                 <p className="text-sm text-slate-600">Yearly · no daily word limit</p>
               </div>
             </div>

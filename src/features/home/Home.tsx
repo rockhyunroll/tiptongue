@@ -96,7 +96,7 @@ export function Home() {
           </p>
         }
       >
-        <h1 className="sr-only">Korvoca</h1>
+        <h1 className="sr-only">Tiptongue</h1>
         {/* Today's count is on Start study only (D-068); this box keeps what the button does not say. */}
         {(settings.plan === "free" || usage.goalMetAt) && (
           <div className="rounded-3xl bg-white/85 px-4 py-1.5 text-center text-xs font-bold">

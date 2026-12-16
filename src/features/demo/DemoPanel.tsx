@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
 import type { UserSettings } from '../../data/types';
-import { study } from '../app-study';
+import { records, study } from '../app-study';
 
 /** Presenter's guide beside the PC phone frame (D-072), in Korean for the Korean audience (D-073). Hidden on phones by
  * index.css; it changes nothing the app does. No Korean study words here, so a step never looks like an answer card. */
@@ -31,12 +31,19 @@ export function DemoPanel() {
   }, []);
   // Screens read the plan when they open, so a reload shows the new plan everywhere at once.
   const switchPlan = (next: UserSettings['plan']) => study.saveSettings({ plan: next }).then(() => location.reload());
+  const [error, setError] = useState('');
+  // The presenter asked for one press (D-074): everything goes and the app starts again at its first screen.
+  const clear = () =>
+    records.reset().then(
+      () => location.replace(`${import.meta.env.BASE_URL}welcome`),
+      () => setError('초기화하지 못했습니다. 아무것도 지우지 않았습니다.'),
+    );
 
   return createPortal(
     <div className="space-y-5">
       <header className="space-y-1.5">
-        <p className="text-xs font-bold tracking-wide text-primary">KORVOCA 시연</p>
-        <p className="text-3xl font-extrabold">Korvoca</p>
+        <p className="text-xs font-bold tracking-wide text-primary">TIPTONGUE 시연</p>
+        <p className="text-3xl font-extrabold">Tiptongue</p>
         <p className="text-sm text-slate-600">K-pop 팬을 위한 한국어 학습 앱. 실제 문장에 단어를 직접 넣고, 틀린 이유를 바로 알려 줍니다.</p>
       </header>
 
@@ -85,9 +92,10 @@ export function DemoPanel() {
         </ul>
       </section>
 
-      <button type="button" onClick={() => navigate('/profile/reset')} className="btn btn-plain w-full">
-        시연 기록 지우기
+      <button type="button" onClick={() => void clear()} className="btn btn-plain w-full">
+        시연 기록 지우고 처음부터
       </button>
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <p className="text-xs text-slate-500">시연 데이터는 이 브라우저에만 저장됩니다.</p>
     </div>,
     HOST,

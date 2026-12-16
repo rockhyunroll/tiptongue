@@ -11,8 +11,8 @@ export default defineConfig({
       // 'prompt' left a new worker waiting forever (the app has no prompt UI), so the demo kept showing an old version.
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Korvoca',
-        short_name: 'Korvoca',
+        name: 'Tiptongue',
+        short_name: 'Tiptongue',
         description: 'Korean vocabulary practice',
         lang: 'en',
         display: 'standalone',

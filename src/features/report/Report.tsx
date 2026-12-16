@@ -141,7 +141,7 @@ export function Report() {
 
       <section className="card space-y-2">
         <h2 className="font-bold">Vocabulary percentile</h2>
-        <SimNotice>Example only: Korvoca does not measure your rank among learners. This number is not about you.</SimNotice>
+        <SimNotice>Example only: Tiptongue does not measure your rank among learners. This number is not about you.</SimNotice>
         <p className="text-slate-500">Example: “Top 35% of learners at your level”</p>
       </section>
       <p className="text-sm text-slate-600">Study time is not measured, so it is not shown.</p>

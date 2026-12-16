@@ -876,3 +876,11 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 시연 패널(D-072)을 한국어로 바꾼다. 발표를 보는 사람을 위한 안내라 앱 안의 영어 안내 규칙과 따로 둔다. 앱 화면 안의 문구는 그대로 영어다. 패널에는 학습 대상 한국어 단어를 쓰지 않는다. 패널은 화면 폭 1024px부터 보인다. 사용자의 PC에서 1300px 기준으로는 패널이 보이지 않았다. 패널 문구를 앱 문구와 겹치지 않게 바꾼 뒤에는 1280px 데스크톱 e2e도 통과한다.
 영향을 받는 문서 및 코드: src/features/demo/DemoPanel.tsx, src/index.css, tests/e2e/smoke.spec.ts
 확인자: 사용자
+
+날짜: 2026-12-16
+결정 ID: D-074
+상태: 결정 (사용자), 구현 (로컬)
+결정 내용: 1) 화면에 보이는 앱 이름을 Tiptongue로 바꾼다. 표기는 사용자의 피치덱·디자인 파일과 같은 'Tiptongue'다. 바꾼 곳은 브라우저 제목, PWA 이름, 첫 화면 제목, 홈 제목(화면 낭독용), 멤버십 문구, 초기화 안내, 백분위 예시 안내, 시연 패널이다. 데이터베이스 이름('korvoca'), 내보내기 형식('korvoca-study-log')과 파일 이름, 코드 이름은 그대로 둔다. 바꾸면 이미 저장된 기록과 내보낸 파일을 열 수 없다. 2) 시연 패널의 '시연 기록 지우고 처음부터'는 확인 단계 없이 이 브라우저의 기록을 모두 지우고 첫 화면(/welcome)을 다시 연다. Profile의 데이터 초기화(RESET 입력 확인)는 그대로다.
+미결 사항: 로고 적용 요청이 있었으나 tiptongue-logo/LOGO.md를 프로젝트와 사용자 폴더에서 찾지 못했다.
+영향을 받는 문서 및 코드: index.html, vite.config.ts, src/features/home/Home.tsx, onboarding/Onboarding.tsx, profile/Simulated.tsx, profile/YourData.tsx, report/Report.tsx, demo/DemoPanel.tsx, tests/e2e/regressions.spec.ts, smoke.spec.ts
+확인자: 사용자

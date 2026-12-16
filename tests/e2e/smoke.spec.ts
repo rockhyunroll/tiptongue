@@ -5,7 +5,7 @@ test('five tabs navigate without console errors', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('/');
-  const heading = { Home: 'Korvoca', 'K-culture': 'Learning from K-culture' } as Record<string, string>;
+  const heading = { Home: 'Tiptongue', 'K-culture': 'Learning from K-culture' } as Record<string, string>;
   for (const name of ['Words', 'K-culture', 'Report', 'Profile', 'Home']) {
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name }).click();
     await expect(page.getByRole('heading', { name: heading[name] ?? name })).toBeVisible();
@@ -39,6 +39,9 @@ test('the demo guide sits beside the phone frame on a wide PC screen only, and i
   await expect(page.getByRole('heading', { name: 'Report' })).toBeVisible();
   await guide.getByRole('button', { name: /멤버십/ }).click(); // reloads with the simulated plan
   await expect(guide.getByRole('button', { name: /멤버십/ })).toHaveAttribute('aria-pressed', 'true');
+  await guide.getByRole('button', { name: '시연 기록 지우고 처음부터' }).click(); // no confirm step, by request
+  await expect(page).toHaveURL(/\/welcome$/);
+  await expect(page.getByRole('heading', { name: 'Tiptongue' })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(guide).toBeHidden();
 });

@@ -67,7 +67,7 @@ export function Welcome() {
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-4 p-6 text-center">
       <Mascot className="h-40" />
-      <h1 className="text-4xl font-bold text-ink">Korvoca</h1>
+      <h1 className="text-4xl font-bold text-ink">Tiptongue</h1>
       <p className="text-lg">
         Climb the stairs,
         <br />

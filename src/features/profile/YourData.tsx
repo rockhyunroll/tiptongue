@@ -84,7 +84,7 @@ export function ResetData() {
       <h1 className="text-2xl font-bold">Reset all data</h1>
       {step === 1 ? (
         <>
-          <p>This deletes everything Korvoca keeps in this browser:</p>
+          <p>This deletes everything Tiptongue keeps in this browser:</p>
           <ul className="list-disc space-y-1 pl-5">
             <li>Study history and review schedule</li>
             <li>Stairs, streak, badges and league results</li>
