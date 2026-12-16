@@ -10,6 +10,11 @@
   --color-ink-muted: #7a7a7a;
   --color-parchment: #f5f5f7;
   --color-hairline: #e0e0e0;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 18px;
+  --radius-2xl: 18px;
+  --radius-3xl: 18px;
   --font-weight-bold: 600;
   --font-weight-extrabold: 700;
 }
@@ -30,7 +35,7 @@
 }
 @layer components {
   .hud {
-    @apply rounded-full bg-white/90 px-3 py-1.5 text-sm font-extrabold;
+    @apply rounded-full bg-white/90 px-3 py-1.5 text-sm font-extrabold whitespace-nowrap;
   }
   .world-title {
     @apply text-center font-extrabold text-white;
@@ -49,7 +54,7 @@
     @apply outline-2 outline-offset-2 outline-primary-focus;
   }
   .card {
-    @apply rounded-[18px] bg-white p-4 ring-1 ring-hairline;
+    @apply rounded-2xl bg-white p-4 ring-1 ring-hairline;
   }
   /* Settings-style list: label on the left, control on the right, thin lines between rows. */
   .row {
@@ -92,7 +97,7 @@
     background: var(--color-parchment);
   }
   .study-card {
-    @apply relative rounded-[18px] bg-white px-5 py-7 ring-1 ring-hairline;
+    @apply relative rounded-2xl bg-white px-5 py-7 ring-1 ring-hairline;
   }
   .study-card.ok {
     background: #f1fdf7;
@@ -113,13 +118,13 @@
     color: #14804d;
   }
   .tile {
-    @apply min-h-16 rounded-[18px] border-0 bg-white font-serif text-xl font-bold ring-1 ring-hairline transition-transform active:scale-95;
+    @apply min-h-16 rounded-2xl border-0 bg-white font-serif text-xl font-bold ring-1 ring-hairline transition-transform active:scale-95;
   }
   .review-badge {
     @apply absolute -top-4 right-3 rounded-full bg-white px-4 py-1.5 text-sm font-extrabold text-primary ring-1 ring-hairline;
   }
   .sheet {
-    @apply -mx-4 mt-auto -mb-4 space-y-2 rounded-t-[18px] border-t border-hairline bg-white/80 p-4 backdrop-blur-xl backdrop-saturate-200;
+    @apply -mx-4 mt-auto -mb-4 space-y-2 rounded-t-2xl border-t border-hairline bg-white/80 p-4 backdrop-blur-xl backdrop-saturate-200;
   }
 }
 

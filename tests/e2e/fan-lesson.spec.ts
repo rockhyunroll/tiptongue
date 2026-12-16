@@ -85,7 +85,7 @@ test('a K-pop lesson: the chosen expression first, then two practice sentences; 
   await expect(page.getByText('You completed 1 expression.')).toBeVisible();
   expect(await counted(page)).toEqual(['kpop-ipdeokhada']);
   await lessons(page);
-  await expect(lesson(page, '입덕하다')).toContainText('Studied ✓');
+  await expect(lesson(page, '입덕하다')).toContainText('Studied');
   await lesson(page, '입덕하다').click();
   await expect(page.getByRole('status')).toHaveText('You have studied this expression. It comes back in your reviews.');
 });

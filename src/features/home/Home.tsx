@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { Button } from "../../components/ui";
+import { Button, ICONS, PixelIcon } from "../../components/ui";
 import type { StartResult } from "../../data/study";
 import { FREE_DAILY_WORDS, localDate } from "../../domain/learning/usage";
 import { growth, onboarding, study } from "../app-study";
@@ -97,7 +97,7 @@ export function Home() {
         onDone={() => void growth.markShown().catch(console.error)}
         topLeft={
           <p data-testid="home-streak" className="hud">
-            🔥 {stairs.streak}<span className="sr-only"> day streak</span>
+            <PixelIcon icon={ICONS.flame} className="size-4 text-orange-600" /> {stairs.streak}<span className="sr-only"> day streak</span>
           </p>
         }
       >
@@ -152,7 +152,7 @@ export function Home() {
               <Button className="min-h-13 w-full" popoverTarget="extra-study">
                 Extra study
               </Button>
-              <div id="extra-study" popover="auto" className="card m-auto w-[min(22rem,calc(100%-2rem))] shadow-xl backdrop:bg-black/40">
+              <div id="extra-study" popover="auto" className="card m-auto w-[min(22rem,calc(100%-2rem))] backdrop:bg-black/40">
                 <fieldset className="space-y-1">
                   <legend className="float-left w-full font-extrabold">Extra study</legend>
                   <label className="row clear-left">

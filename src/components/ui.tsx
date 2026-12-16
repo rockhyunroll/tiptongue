@@ -5,6 +5,28 @@ export function Button({ primary, className = '', ...props }: ButtonHTMLAttribut
   return <button type="button" className={`btn ${primary ? 'btn-primary' : 'btn-plain'} ${className}`} {...props} />;
 }
 
+/** 7 × 7 pixel icons, the same grid as the tab bar, so every icon on screen is one set (D-068). */
+export const ICONS = {
+  flame: ['...#...', '...##..', '..###..', '.#####.', '##.####', '##..###', '.#####.'],
+  star: ['...#...', '...#...', '#######', '.#####.', '..###..', '.##.##.', '##...##'],
+  check: ['.......', '......#', '.....##', '#...##.', '##.##..', '.###...', '..#....'],
+  close: ['#.....#', '.#...#.', '..#.#..', '...#...', '..#.#..', '.#...#.', '#.....#'],
+  next: ['##.....', '.##....', '..##...', '...##..', '..##...', '.##....', '##.....'],
+  prev: ['.....##', '....##.', '...##..', '..##...', '...##..', '....##.', '.....##'],
+  play: ['#......', '###....', '#####..', '#######', '#####..', '###....', '#......'],
+  speaker: ['....#..', '...##..', '####.#.', '####..#', '####.#.', '...##..', '....#..'],
+  mic: ['..###..', '..###..', '#.###.#', '#.###.#', '.#...#.', '..###..', '...#...'],
+};
+
+/** Decoration only: the text next to it names the control. */
+export function PixelIcon({ icon, className = 'size-4' }: { icon: readonly string[]; className?: string }) {
+  return (
+    <svg viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true" className={`inline-block shrink-0 fill-current align-[-0.125em] ${className}`}>
+      {icon.flatMap((row, y) => [...row].map((c, x) => c === '#' && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />))}
+    </svg>
+  );
+}
+
 /** The stair world's traveler, so every screen shows the same character. */
 export function Mascot({ className = '' }: { className?: string }) {
   return (

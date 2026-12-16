@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Mascot, ProviderButton, SimNotice, type Provider } from '../../components/ui';
+import { Button, Mascot, ProviderButton, SimNotice, type Provider, ICONS, PixelIcon } from '../../components/ui';
 import type { Draft } from '../../data/study';
 import type { InputMode, ItemState, Level, UserSettings } from '../../data/types';
 import { newAttempts } from '../../domain/grading/attempts';
@@ -93,11 +93,11 @@ export function ChooseLevel() {
   return (
     <Page title="How much Korean do you know?">
       {LEVELS.map(([level, label]) => (
-        <Button key={level} aria-labelledby={`${level}-name`} aria-describedby={`${level}-about`} className="w-full rounded-3xl! p-4! text-left" onClick={() => choose(level)}>
-          <span id={`${level}-name`} className="block text-lg text-primary">{label}</span>
+        <Button key={level} aria-labelledby={`${level}-name`} aria-describedby={`${level}-about`} className="w-full rounded-2xl! p-4! text-left" onClick={() => choose(level)}>
+          <span id={`${level}-name`} className="block text-lg text-ink">{label}</span>
           <span id={`${level}-about`} className="block font-normal">
             {LEVEL_INFO[level].can.map((line) => (
-              <span key={line} className="block text-sm">✓ {line}</span>
+              <span key={line} className="block text-sm"><PixelIcon icon={ICONS.check} className="size-3 text-primary" /> {line}</span>
             ))}
             <span lang="ko" className="mt-1 block text-sm text-slate-500">e.g. {LEVEL_INFO[level].example}</span>
           </span>

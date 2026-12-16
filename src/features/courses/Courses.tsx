@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button } from '../../components/ui';
+import { Button, ICONS, PixelIcon } from '../../components/ui';
 import type { Vocabulary } from '../../data/content-schema';
 import type { Session } from '../../data/types';
 import { study } from '../app-study';
@@ -77,7 +77,7 @@ export function Courses() {
                 return (
                   <li key={v.wordId}>
                     <Button
-                      className="flex min-h-13 w-full items-center gap-3 text-left"
+                      className="flex min-h-13 w-full items-center gap-3 rounded-2xl! text-left"
                       disabled={!!today && !open}
                       aria-describedby={today && !open ? 'lesson-blocked' : undefined}
                       onClick={() => (open ? navigate(`/study/${open.sessionId}`) : void start(type, v.wordId))}
@@ -90,7 +90,7 @@ export function Courses() {
                       {open ? (
                         <span className="text-xs font-bold text-primary">Continue</span>
                       ) : (
-                        studied && <span className="text-xs font-bold text-slate-500">Studied ✓</span>
+                        studied && <span className="text-xs font-bold text-slate-500">Studied <PixelIcon icon={ICONS.check} className="size-3" /></span>
                       )}
                     </Button>
                   </li>

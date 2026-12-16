@@ -106,12 +106,7 @@ export function Settings() {
 
       <h2 className="section-title">Not available in this version</h2>
       <div className="card py-1">
-        {UNAVAILABLE.map((label) => (
-          <label key={label} className="row text-slate-400">
-            {label}
-            <input type="checkbox" className="switch" disabled />
-          </label>
-        ))}
+        <p className="row text-sm text-slate-600">{UNAVAILABLE.join(' · ')}</p>
         {link('/profile/character', 'Character (coming later)')}
       </div>
 

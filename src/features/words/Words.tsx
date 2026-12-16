@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { Button, SimNotice } from '../../components/ui';
+import { Button, SimNotice, ICONS, PixelIcon } from '../../components/ui';
 import type { Vocabulary } from '../../data/content-schema';
 import type { Level } from '../../data/types';
 import { normalize } from '../../domain/grading/grade';
@@ -18,6 +18,8 @@ const SIMULATED = 'The paid plan here is a local simulation: no real account or 
 /** Same three states as selection (D-012, D-018): shown counts even when never answered. */
 const status = (lib: Library, wordId: string) =>
   lib.states.get(wordId)?.completedAt ? 'Completed' : lib.states.has(wordId) || lib.shown.has(wordId) ? 'In progress' : 'New';
+// A list of 100 words all marked New says nothing: the list shows only the other two (D-068).
+const listStatus = (lib: Library, wordId: string) => (status(lib, wordId) === 'New' ? '' : status(lib, wordId));
 
 /** Korean by lemma, English by meaning, and romanization where the content has it. */
 export const matches = (v: Vocabulary, query: string) => {
@@ -49,7 +51,7 @@ function Star({ lib, wordId, onChange }: { lib: Library; wordId: string; onChang
   return (
     <>
       <Button aria-pressed={saved} onClick={() => study.toggleFavorite(wordId).then(onChange, () => setError('Could not save.'))}>
-        {saved ? '★ Saved' : '☆ Save'}
+        <PixelIcon icon={ICONS.star} className={`size-4 ${saved ? 'text-primary' : 'text-ink-muted'}`} /> {saved ? 'Saved' : 'Save'}
       </Button>
       <p className="text-sm text-slate-600">{SIMULATED}</p>
       {error && <p role="alert">{error}</p>}
@@ -60,12 +62,12 @@ function Star({ lib, wordId, onChange }: { lib: Library; wordId: string; onChang
 function WordRow({ v, lib }: { v: Vocabulary; lib: Library }) {
   return (
     <li>
-      <Link to={`/words/${v.wordId}`} className="flex min-h-14 items-center justify-between gap-2 rounded-2xl bg-white px-4 py-2 shadow-sm">
+      <Link to={`/words/${v.wordId}`} className="flex min-h-14 items-center justify-between gap-2 rounded-2xl bg-white px-4 py-2 ring-1 ring-hairline">
         <span>
           <b lang="ko" className="mr-2 font-serif text-lg">{v.lemma}</b> <span className="text-slate-600">{v.meaningsEn.join(', ')}</span>
-          {lib.saved.has(v.wordId) && <span aria-label="saved"> ★</span>}
+          {lib.saved.has(v.wordId) && <span aria-label="saved"> <PixelIcon icon={ICONS.star} className="size-3.5 text-primary" /></span>}
         </span>
-        <span className="shrink-0 text-sm text-slate-600">{status(lib, v.wordId)}</span>
+        <span className="shrink-0 text-sm text-slate-600">{listStatus(lib, v.wordId)}</span>
       </Link>
     </li>
   );
@@ -85,7 +87,7 @@ export function Words() {
         type="search"
         aria-label="Search words"
         placeholder="Search in Korean or English"
-        className="min-h-11 w-full rounded-lg border border-slate-400 px-3"
+        className="min-h-11 w-full rounded-full bg-white px-4 ring-1 ring-hairline"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
@@ -134,7 +136,7 @@ export function SavedWords() {
           ))}
         </ul>
       ) : (
-        <p>No saved words yet. Use ☆ Save on a word.</p>
+        <p>No saved words yet. Use Save on a word.</p>
       )}
       <Link to="/words" className="block underline">
         Back to Words
@@ -163,9 +165,9 @@ export function WordDetail() {
   return (
     <div className="space-y-3">
       <p className="flex flex-wrap gap-1.5 text-xs font-bold">
-        <span className="rounded-md bg-[#dbe8ff] px-2 py-1 text-[#2c4a80]">{LEVELS.find(([l]) => l === v.level)![1]}</span>
-        <span className="rounded-md bg-[#fff6d2] px-2 py-1 text-[#7a5b00]">{v.pos}</span>
-        <span className="rounded-md bg-white px-2 py-1 text-slate-600">{status(lib, v.wordId)}</span>
+        <span className="rounded-md bg-white px-2 py-1 text-ink ring-1 ring-hairline">{LEVELS.find(([l]) => l === v.level)![1]}</span>
+        <span className="rounded-md bg-white px-2 py-1 text-ink ring-1 ring-hairline">{v.pos}</span>
+        <span className="rounded-md bg-white px-2 py-1 text-slate-600 ring-1 ring-hairline">{status(lib, v.wordId)}</span>
       </p>
       <div className="study-card text-center">
         {v.romanization && <p className="text-sm text-slate-500">{v.romanization}</p>}
@@ -196,7 +198,7 @@ export function WordDetail() {
           const sentence = q.koreanText.replace('{{blank}}', q.expectedAnswer);
           const [before, after] = q.koreanText.split('{{blank}}');
           return (
-            <li key={q.questionId} className="rounded-2xl bg-white p-4 shadow-sm">
+            <li key={q.questionId} className="rounded-2xl bg-white p-4 ring-1 ring-hairline">
               <p lang="ko" className="font-serif text-lg leading-relaxed whitespace-pre-line">
                 {before}
                 <b className="text-[#14804d]">{q.expectedAnswer}</b>

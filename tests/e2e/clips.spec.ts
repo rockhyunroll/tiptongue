@@ -44,7 +44,7 @@ test('link → preparing → transcript → pick words → blank → check; kept
   await page.reload();
   await expect(page.getByTestId('current-utterance')).toContainText('저는 승소율이 매우 높죠');
   await expect(page.getByTestId('clip-blank').filter({ visible: true }).getByRole('status')).toHaveText('Correct!');
-  await page.getByRole('link', { name: '‹ Shorts' }).click();
+  await page.getByRole('link', { name: 'Shorts', exact: true }).click();
   await expect(page.getByRole('link', { name: /이의 있음! Ready · 1 blanks/ })).toBeVisible();
 
   // Word study is untouched.
@@ -92,14 +92,14 @@ test('one utterance at a time under the player; prev/next move the player; trans
   await expect(page.getByTestId('position')).toHaveText('1 / 2');
   await expect(page.getByTestId('transcript-editor')).not.toHaveAttribute('open');
 
-  await page.getByRole('button', { name: 'Next ›' }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByTestId('position')).toHaveText('2 / 2');
   await expect(current).toContainText('네 맞아요'); // a likely reply is not joined
   await expect(player(page)).toHaveAttribute('src', /start=17$/);
-  await expect(page.getByRole('button', { name: 'Next ›' })).toBeDisabled();
-  await page.getByRole('button', { name: '‹ Prev' }).click();
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Prev', exact: true }).click();
   await expect(player(page)).toHaveAttribute('src', /start=13$/);
-  await page.getByRole('button', { name: '▶ Play' }).click();
+  await page.getByRole('button', { name: 'Play' }).click();
   await expect(player(page)).toHaveAttribute('src', /start=13&end=18&autoplay=1/);
 
   // A blank in the first piece reads inside the whole sentence.
@@ -125,7 +125,7 @@ test('one utterance at a time under the player; prev/next move the player; trans
   await expect(page.getByTestId('clip-blank').filter({ visible: true }).first()).toContainText('그래야');
 
   // The position survives a reload.
-  await page.getByRole('button', { name: 'Next ›' }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.reload();
   await expect(page.getByTestId('position')).toHaveText('2 / 2');
 });
@@ -183,7 +183,7 @@ test('the Shorts study view fits 320–430 px phones without sideways scrolling'
     }));
     expect(scroll).toBeLessThanOrEqual(client);
     expect(player).toBeGreaterThanOrEqual(200); // YouTube's minimum player size
-    for (const name of ['‹ Prev', '▶ Play', 'Next ›']) expect((await page.getByRole('button', { name }).boundingBox())!.height).toBeLessThan(50); // one line
+    for (const name of ['Prev', 'Play', 'Next']) expect((await page.getByRole('button', { name, exact: true }).boundingBox())!.height).toBeLessThan(50); // one line
     await page.screenshot({ path: info.outputPath(`shorts-${width}.png`), fullPage: true });
   }
 });
@@ -309,7 +309,7 @@ test('automatic questions: not-configured server, checked output, only checked q
   await expect(page.getByTestId('utterance-text')).not.toContainText('거든요'); // answer hidden in the sentence above too
   await expect(page.getByTestId('utterance-text')).toContainText('들어가＿');
 
-  await card.first().getByRole('button', { name: '▶ Play this line' }).click();
+  await card.first().getByRole('button', { name: 'Play this line' }).click();
   await expect(player(page)).toHaveAttribute('src', /start=15&end=18&autoplay=1/);
   await card.first().getByRole('button', { name: '잖아요' }).click();
   await expect(card.first().getByRole('status')).toContainText('Not what was said');
@@ -358,7 +358,7 @@ test('with the player API, Play stops at the fractional end of the utterance wit
   expect(src).toContain('enablejsapi=1');
   await expect.poll(() => page.evaluate(() => 'YT' in window)).toBe(true);
   await page.waitForTimeout(200);
-  await page.getByRole('button', { name: '▶ Play', exact: true }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { __paused?: number }).__paused), { timeout: 8000 }).toBeGreaterThan(17.8);
   const paused = await page.evaluate(() => (window as unknown as { __paused: number }).__paused);
   expect(paused).toBeLessThan(17.95); // utterance 1 ends at 17.84; the next one starts there

@@ -51,7 +51,7 @@ test('a first-time visitor opens the prepared lesson from a watch link with no s
   expect(await paused()).toBeLessThan(1.72); // the next phrase starts at ~1.75 s
   expect(await calls()).toEqual([['seekTo', 0], ['play']]);
   // Listen plays it again.
-  await page.getByRole('button', { name: '▶ Listen to this sentence' }).click();
+  await page.getByRole('button', { name: 'Listen to this sentence' }).click();
   await expect.poll(calls).toEqual([['seekTo', 0], ['play'], ['seekTo', 0], ['play']]);
 
   const choices = page.getByRole('group', { name: 'Choices' });
@@ -62,16 +62,16 @@ test('a first-time visitor opens the prepared lesson from a watch link with no s
   await expect(page.getByRole('status')).toContainText('Correct!');
   await expect(page.getByTestId('lesson-sentence')).toContainText('법정도 판사님 눈치를 잘 봐야 돼요.');
 
-  await page.getByRole('button', { name: 'Next sentence ›' }).click();
+  await page.getByRole('button', { name: 'Next sentence' }).click();
   await expect(page.getByTestId('position')).toHaveText('2 / 3');
   await expect.poll(calls).toContainEqual(['seekTo', 20.05]); // the next sentence plays by itself too
   expect(await outsideChoices(page)).not.toContain('여쭤봐도');
   await page.getByRole('button', { name: 'Show answer' }).click();
   await expect(page.getByRole('status')).toContainText('The answer is 여쭤봐도.');
   await expect(page.getByRole('group', { name: 'Choices' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Next sentence ›' }).click();
+  await page.getByRole('button', { name: 'Next sentence' }).click();
   await page.getByRole('group', { name: 'Choices' }).getByRole('button', { name: '높죠' }).click();
-  await page.getByRole('button', { name: 'Next sentence ›' }).click();
+  await page.getByRole('button', { name: 'Next sentence' }).click();
   await expect(page.getByText('You finished all 3 sentences.')).toBeVisible();
 
   // The second Listen used the API too: still no reload of the embed.
@@ -139,7 +139,7 @@ test('the lesson fits a 320 px phone and its main buttons are reachable', async 
   await offline(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/lessons/mg_qLZcGPFk');
-  for (const name of ['▶ Listen to this sentence', '눈치를', 'Show answer']) {
+  for (const name of ['Listen to this sentence', '눈치를', 'Show answer']) {
     const button = page.getByRole('button', { name, exact: true });
     await button.scrollIntoViewIfNeeded();
     await expect(button).toBeVisible();

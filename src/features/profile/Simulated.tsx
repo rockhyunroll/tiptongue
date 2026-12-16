@@ -124,7 +124,7 @@ export function Checkout() {
         ) : (
           <>
             <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
-              <Mascot className="!mx-0 h-12 w-10 shrink-0 rounded-lg bg-sky-100 p-1" />
+              <Mascot className="!mx-0 h-12 w-10 shrink-0 rounded-lg bg-parchment p-1" />
               <div className="min-w-0">
                 <h1 id="sheet-title" className="font-bold">Korvoca Membership</h1>
                 <p className="text-sm text-slate-600">Yearly · no daily word limit</p>

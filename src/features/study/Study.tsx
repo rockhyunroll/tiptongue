@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ReportProblem } from '../report/ReportProblem';
 import { Link, useParams } from 'react-router';
-import { Button, Mascot } from '../../components/ui';
+import { Button, Mascot, ICONS, PixelIcon } from '../../components/ui';
 import { StaleSessionError } from '../../data/repository';
 import type { Draft } from '../../data/study';
 import type { HintKind, InputMode, Session, UserSettings } from '../../data/types';
@@ -210,8 +210,8 @@ function Study({ sessionId }: { sessionId: string }) {
           <h1 className="text-3xl font-extrabold">Session complete</h1>
           <div className="study-card space-y-1">
             {steps > 0 && (
-              <p data-testid="reward" className="text-4xl font-extrabold text-[#14804d]">
-                +{steps} {steps === 1 ? 'stair' : 'stairs'} 🎉
+              <p data-testid="reward" className="text-4xl font-extrabold text-primary">
+                +{steps} {steps === 1 ? 'stair' : 'stairs'}
               </p>
             )}
             <p className="text-slate-600">
@@ -337,9 +337,9 @@ function Study({ sessionId }: { sessionId: string }) {
         className={`mx-auto flex min-h-[inherit] max-w-md flex-col ${compact ? 'gap-2 px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'gap-4 p-4'}`}
         data-question={item.questionId}>
         <header className="flex items-start justify-between gap-3 text-slate-600">
-          <Link to="/" aria-label="Pause" className="flex size-11 items-center justify-center text-2xl">✕</Link>
+          <Link to="/" aria-label="Pause" className="flex size-11 items-center justify-center"><PixelIcon icon={ICONS.close} className="size-4" /></Link>
           <div className="flex min-w-0 flex-col items-center gap-0.5">
-            <span data-testid="progress" className="mt-2 rounded-xl bg-[#5d7f91] px-4 py-1 text-sm font-bold text-white">
+            <span data-testid="progress" className="mt-2 rounded-full bg-white px-4 py-1 text-sm font-bold text-ink ring-1 ring-hairline">
               {done}/{session.target}
             </span>
             {/* The video lesson's title sits in the header to leave room for the video and the answer (D-063). */}
@@ -353,12 +353,12 @@ function Study({ sessionId }: { sessionId: string }) {
           <progress aria-label="Session progress" className="sr-only" value={done} max={session.target} />
           <details className="relative">
             <summary aria-label="Session menu" className="flex size-11 list-none items-center justify-center text-2xl">⋯</summary>
-            <div className="absolute right-0 z-10 w-56 space-y-2 rounded-2xl bg-white p-3 shadow-lg">
+            <div className="absolute right-0 z-10 w-56 space-y-2 rounded-2xl bg-white p-3 ring-1 ring-hairline">
               <Button className="w-full" disabled={busy} onClick={endSession}>
                 End session
               </Button>
               <button type="button" disabled className="min-h-11 w-full text-sm text-slate-500">
-                🎤 Voice input (not available)
+                <PixelIcon icon={ICONS.mic} /> Voice input (not available)
               </button>
             </div>
           </details>

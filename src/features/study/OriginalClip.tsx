@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '../../components/ui';
+import { Button, ICONS, PixelIcon } from '../../components/ui';
 import type { Question } from '../../data/content-schema';
 import { embedUrl, useRangePlayer, type Seek } from '../clips/youtube';
 
@@ -26,7 +26,7 @@ export function OriginalClip({ clip }: { clip: NonNullable<Question['clip']> }) 
         className="mx-auto block aspect-video max-h-[26dvh] w-full max-w-[calc(26dvh*16/9)] rounded-2xl bg-black"
       />
       <Button primary className="min-h-12 w-full" onClick={listen}>
-        🔊 Listen to the original
+        <PixelIcon icon={ICONS.speaker} /> Listen to the original
       </Button>
       {error !== null && (
         <p role="alert" className="text-sm text-red-700">

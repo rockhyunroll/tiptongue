@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
+import { PixelIcon } from './components/ui';
 import { ClipList, ClipPage } from './features/clips/Clips';
 import { Courses } from './features/courses/Courses';
 import { LessonPage } from './features/clips/Lessons';
@@ -93,9 +94,7 @@ export function App() {
             end={t.path === '/'}
             className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive || (VIDEOS && t.path === '/clips' && path.startsWith('/lessons/')) ? 'font-bold text-primary' : 'text-ink-muted'}`}
           >
-            <svg viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true" className="mx-auto my-1 size-5 fill-current">
-              {t.icon.flatMap((row, y) => [...row].map((c, x) => c === '#' && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />))}
-            </svg>
+            <PixelIcon icon={t.icon} className="mx-auto my-1 block! size-5" />
             {t.label}
           </NavLink>
         ))}

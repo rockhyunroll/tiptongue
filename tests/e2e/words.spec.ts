@@ -36,9 +36,11 @@ test('levels, search in Korean and English, details with three examples, and stu
   await search(page).fill('zzz');
   await expect(page.getByText('No words found.')).toBeVisible();
   await search(page).fill('물');
-  await expect(list(page)).toContainText('New');
+  // New is the default, so the list leaves it out (D-068); the word page still says it.
+  await expect(list(page)).not.toContainText('New');
   await list(page).getByRole('link').first().click();
   await expect(page.getByRole('heading', { name: '물' })).toBeVisible();
+  await expect(page.getByText('New', { exact: true })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Examples' }).getByRole('listitem')).toHaveCount(3);
   await expect(page.getByText('Romanization')).toHaveCount(0); // not in the sample: not made up
 
@@ -49,7 +51,7 @@ test('levels, search in Korean and English, details with three examples, and stu
   await expect(page.getByRole('heading', { name: 'Correct' })).toBeVisible();
   await page.goto('/words');
   await expect(list(page).getByRole('listitem').filter({ hasText: '물' })).toContainText('Completed');
-  await expect(list(page).getByRole('listitem').filter({ hasText: '학교' })).toContainText('New');
+  await expect(list(page).getByRole('listitem').filter({ hasText: '학교' })).not.toContainText(/Completed|In progress/);
 });
 
 test('saving words is paid; saved words are studied on their own and kept, locked, on the free plan', async ({ page }) => {
@@ -61,8 +63,8 @@ test('saving words is paid; saved words are studied on their own and kept, locke
 
   await setPlan(page, 'paid');
   await page.goto('/words/geukbokhada');
-  await page.getByRole('button', { name: '☆ Save' }).click();
-  await expect(page.getByRole('button', { name: '★ Saved' })).toBeVisible();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeVisible();
   await page.goto('/words/saved');
   await expect(page.getByRole('list', { name: 'Saved word list' })).toContainText('극복하다');
 
