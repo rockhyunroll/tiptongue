@@ -86,7 +86,7 @@ export function App() {
           <Route path="*" element={<Placeholder title="Not found" />} />
         </Routes>
       </main>
-      <nav aria-label="Main" className="sticky bottom-0 grid auto-cols-fr grid-flow-col gap-1 border-t-2 border-[#59c36a] bg-[#e8f7df] p-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+      <nav aria-label="Main" className="sticky bottom-0 grid auto-cols-fr grid-flow-col gap-1 bg-[#e8f7df] p-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
         {tabs.map((t) => (
           <NavLink
             key={t.path}
