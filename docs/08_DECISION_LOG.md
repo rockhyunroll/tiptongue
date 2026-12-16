@@ -826,3 +826,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 리그 기능을 앱에서 없애고 그 자리에 K-culture 학습 화면을 넣는다. 하단 바 순서는 Words, K-culture, Home, Report, Profile이다. K-culture 탭은 D-065의 레슨 화면(/courses)이고, 화면 제목은 'Learning from K-culture'다. 사용자가 말한 이름은 탭에 들어가기에 길어 탭에는 'K-culture'만 쓴다(320px 확인). 홈의 레슨 버튼도 'Learning from K-culture'로 바꿨다. 리그 화면(src/features/league/League.tsx)과 /league 경로를 지웠다. 이미 저장된 리그 주간 기록(leagueWeeks)과 계산 코드(src/domain/league, growth.league)는 데이터 보존을 위해 그대로 두었다. 지금은 화면에서 쓰지 않는다. 내보내기와 초기화는 기존대로 이 기록을 포함한다. VITE_VIDEOS=1 빌드에서는 Videos 탭이 맨 뒤 6번째에 붙는다.
 영향을 받는 문서 및 코드: src/App.tsx, src/features/league/League.tsx(삭제), src/features/courses/Courses.tsx, src/features/home/Home.tsx, tests/e2e/smoke.spec.ts, growth.spec.ts(리그 테스트 삭제), profile.spec.ts, videos-off.spec.ts, clips.spec.ts, fan-lesson.spec.ts, drive-lesson.spec.ts
 확인자: 사용자
+
+날짜: 2026-12-16
+결정 ID: D-067
+상태: 결정 (사용자 요청), 구현 (로컬)
+결정 내용: getdesign.md의 Apple 디자인(https://getdesign.md/apple/design-md, 무료)을 앱에 적용한다. 공통 토큰과 공통 클래스만 바꿨다. @theme에 primary(#0066cc), primary-focus, ink(#1d1d1f), ink-muted, parchment(#f5f5f7), hairline 색을 두고, 굵기는 bold 600·extrabold 700으로 낮췄다. 배경 그라데이션과 카드·타일·버튼 그림자를 없애고 parchment 바탕, 흰 카드, 1px 얇은 테두리, 18px 모서리로 바꿨다. 주 버튼은 파란 알약형, 보조 버튼은 흰 바탕·검은 글자·얇은 테두리다(파란 테두리는 목록이 너무 시끄러워 뺐다). 누름 효과는 scale(0.95)다. 탭 바와 결과 시트는 반투명 흐림 배경이고, 선택된 탭은 파란 글자다. 스위치·진행 막대·포커스도 파란색이다. 바꾸지 않은 것: 글꼴(SF Pro는 Apple 전용이고 한글이 없어 Pretendard 유지, 학습 문장은 Noto Serif KR 유지), 글자 크기(17px 본문은 320px 배치를 바꿀 수 있어 보류), 정답·오답·경고의 초록·빨강·주황(Apple 디자인에 상태 색이 없음), 계단 월드 픽셀아트, 로그인 버튼(각 회사 지침 그대로). Apple 이름·로고는 쓰지 않았다. DESIGN.md 파일은 저장하지 않고 위 주소를 출처로 남긴다.
+영향을 받는 문서 및 코드: src/index.css, src/App.tsx, src/features/onboarding/Onboarding.tsx, src/features/courses/Courses.tsx
+확인자: 사용자 확인 필요 (실기기 화면)

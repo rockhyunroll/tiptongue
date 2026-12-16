@@ -67,7 +67,7 @@ export function Welcome() {
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-4 p-6 text-center">
       <Mascot className="h-40" />
-      <h1 className="text-4xl font-bold text-green-800">Korvoca</h1>
+      <h1 className="text-4xl font-bold text-ink">Korvoca</h1>
       <p className="text-lg">
         Climb the stairs,
         <br />
@@ -94,7 +94,7 @@ export function ChooseLevel() {
     <Page title="How much Korean do you know?">
       {LEVELS.map(([level, label]) => (
         <Button key={level} aria-labelledby={`${level}-name`} aria-describedby={`${level}-about`} className="w-full rounded-3xl! p-4! text-left" onClick={() => choose(level)}>
-          <span id={`${level}-name`} className="block text-lg text-green-800">{label}</span>
+          <span id={`${level}-name`} className="block text-lg text-primary">{label}</span>
           <span id={`${level}-about`} className="block font-normal">
             {LEVEL_INFO[level].can.map((line) => (
               <span key={line} className="block text-sm">✓ {line}</span>

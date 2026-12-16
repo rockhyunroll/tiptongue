@@ -88,7 +88,7 @@ export function Courses() {
                         <span className="block text-xs font-semibold text-slate-600">{v.meaningsEn[0]}</span>
                       </span>
                       {open ? (
-                        <span className="text-xs font-bold text-green-800">Continue</span>
+                        <span className="text-xs font-bold text-primary">Continue</span>
                       ) : (
                         studied && <span className="text-xs font-bold text-slate-500">Studied ✓</span>
                       )}

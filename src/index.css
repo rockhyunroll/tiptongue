@@ -3,44 +3,57 @@
 @theme {
   --font-sans: 'Pretendard Variable', system-ui, sans-serif;
   --font-serif: 'Noto Serif KR', serif;
+  /* Apple design (DESIGN.md, D-067): one blue for every action, near-black ink, parchment canvas. */
+  --color-primary: #0066cc;
+  --color-primary-focus: #0071e3;
+  --color-ink: #1d1d1f;
+  --color-ink-muted: #7a7a7a;
+  --color-parchment: #f5f5f7;
+  --color-hairline: #e0e0e0;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
 }
 
-/* Design direction D-033, D-034. */
+/* Design direction D-033, D-034; restyled to the Apple design in D-067. */
 @layer base {
   body {
     min-height: 100dvh;
-    background: linear-gradient(#e0f7fd, #f7fee7) fixed;
-    color: #252527;
+    background: var(--color-parchment);
+    color: var(--color-ink);
+    letter-spacing: -0.022em;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
   progress {
-    accent-color: #16a34a;
+    accent-color: var(--color-primary);
   }
 }
 @layer components {
   .hud {
-    @apply rounded-full bg-white/90 px-3 py-1.5 text-sm font-extrabold shadow;
+    @apply rounded-full bg-white/90 px-3 py-1.5 text-sm font-extrabold;
   }
   .world-title {
     @apply text-center font-extrabold text-white;
     text-shadow: 0 2px 0 #2c6f8f;
   }
   .btn {
-    @apply min-h-11 rounded-full border-0 border-b-4 px-4 py-2 font-bold active:translate-y-0.5 active:border-b-2 disabled:opacity-35;
+    @apply min-h-11 rounded-full px-5 py-2 font-semibold transition-transform active:scale-95 disabled:opacity-35 disabled:active:scale-100;
   }
   .btn-primary {
-    @apply border-[#0b5a35] bg-[#14804d] text-white;
+    @apply bg-primary text-white;
   }
   .btn-plain {
-    @apply border-slate-300 bg-white shadow-sm;
+    @apply bg-white text-ink ring-1 ring-hairline ring-inset;
+  }
+  .btn:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-focus;
   }
   .card {
-    @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sky-100;
+    @apply rounded-[18px] bg-white p-4 ring-1 ring-hairline;
   }
   /* Settings-style list: label on the left, control on the right, thin lines between rows. */
   .row {
-    @apply flex min-h-13 items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-b-0;
+    @apply flex min-h-13 items-center justify-between gap-3 border-b border-hairline py-2 last:border-b-0;
   }
   .row-link {
     @apply font-semibold;
@@ -50,7 +63,7 @@
     @apply text-xl text-slate-400;
   }
   .pick {
-    @apply min-h-10 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-100 py-1.5 pr-8 pl-4 font-bold text-slate-800;
+    @apply min-h-10 shrink-0 cursor-pointer appearance-none rounded-full bg-parchment py-1.5 pr-8 pl-4 font-bold text-ink;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.85rem center;
@@ -62,25 +75,24 @@
     background: radial-gradient(circle at 0.875rem 50%, #fff 0.6rem, transparent 0.65rem) #cbd5e1;
   }
   .switch:checked {
-    background: radial-gradient(circle at calc(100% - 0.875rem) 50%, #fff 0.6rem, transparent 0.65rem) #14804d;
+    background: radial-gradient(circle at calc(100% - 0.875rem) 50%, #fff 0.6rem, transparent 0.65rem) var(--color-primary);
   }
   .switch:focus-visible,
   .pick:focus-visible {
-    @apply outline-2 outline-offset-2 outline-[#14804d];
+    @apply outline-2 outline-offset-2 outline-primary-focus;
   }
   .section-title {
-    @apply px-1 pt-2 text-sm font-extrabold text-slate-500;
+    @apply px-1 pt-2 text-sm font-extrabold text-ink-muted;
   }
 }
 
 /* Study screen (D-033): serif Korean, a rounded blank, a dashed divider; mint when right. */
 @layer components {
   .study-bg {
-    background: linear-gradient(#d9eaf3, #eef6f8);
+    background: var(--color-parchment);
   }
   .study-card {
-    @apply relative rounded-3xl bg-white px-5 py-7;
-    box-shadow: 0 5px 0 #e6eaec, 0 10px 26px #2b5b7a1f;
+    @apply relative rounded-[18px] bg-white px-5 py-7 ring-1 ring-hairline;
   }
   .study-card.ok {
     background: #f1fdf7;
@@ -88,29 +100,26 @@
   .blank {
     /* h-11: an empty blank must still show */
     @apply mx-0.5 inline-grid h-11 min-w-19 rounded-xl px-2.5 text-center align-middle leading-11 font-bold;
-    background: #dbe8ff;
-    color: #5b6b8c;
+    background: #e8f1fb;
+    color: var(--color-primary);
   }
   .blank:focus-within {
-    outline: 2px solid #5b8def;
+    outline: 2px solid var(--color-primary-focus);
   }
   .slot {
-    @apply mx-0.5 inline-block h-7 w-5 overflow-hidden border-b-[3px] border-[#5b6b8c] align-middle text-transparent;
+    @apply mx-0.5 inline-block h-7 w-5 overflow-hidden border-b-[3px] border-primary align-middle text-transparent;
   }
   .study-card.ok .blank {
     color: #14804d;
   }
   .tile {
-    @apply min-h-16 rounded-2xl border-0 bg-white font-serif text-xl font-bold;
-    box-shadow: 0 5px 0 #e1e5e8, 0 8px 18px #2b5b7a17;
+    @apply min-h-16 rounded-[18px] border-0 bg-white font-serif text-xl font-bold ring-1 ring-hairline transition-transform active:scale-95;
   }
   .review-badge {
-    @apply absolute -top-4 right-3 rounded-full border-2 border-slate-200 bg-white px-4 py-1.5 text-sm font-extrabold text-[#0f6f7e];
-    box-shadow: 0 4px 12px #17607a26;
+    @apply absolute -top-4 right-3 rounded-full bg-white px-4 py-1.5 text-sm font-extrabold text-primary ring-1 ring-hairline;
   }
   .sheet {
-    @apply -mx-4 mt-auto -mb-4 space-y-2 rounded-t-3xl bg-white p-4;
-    box-shadow: 0 -8px 28px #2b5b7a24;
+    @apply -mx-4 mt-auto -mb-4 space-y-2 rounded-t-[18px] border-t border-hairline bg-white/80 p-4 backdrop-blur-xl backdrop-saturate-200;
   }
 }
 
@@ -138,7 +147,7 @@
 @media (min-width: 640px) and (min-height: 500px) {
   /* The page itself never scrolls: the frame stays centred and only the screen inside it scrolls. */
   body {
-    background: #f2f4f6;
+    background: var(--color-parchment);
     margin: 0;
     height: 100dvh;
     overflow: hidden;
@@ -157,8 +166,8 @@
     scrollbar-width: none;
     border-radius: 3.25rem;
     border: 0.625rem solid #e4e6ea;
-    box-shadow: 0 0 0 1px #cfd3d9, 0 18px 40px #2b5b7a26;
-    background: linear-gradient(#e0f7fd, #f7fee7);
+    box-shadow: 0 0 0 1px #d2d2d7;
+    background: var(--color-parchment);
     /* Fixed overlays (the purchase sheet) stay inside the phone frame. */
     contain: layout;
   }
