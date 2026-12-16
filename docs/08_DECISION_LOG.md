@@ -891,3 +891,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 사용자가 준 로고(tiptongue-logo.zip, LOGO.md)의 밝은 배경용 SVG를 src/assets/에 넣어 쓴다. 앱에는 화면 공통 헤더가 없어서, 홈 상단 오른쪽(헤더 자리)에 높이 24px로 넣었다. 첫 화면(Welcome) 제목은 글자 대신 높이 64px 로고다. PC 시연 패널 제목도 로고(40px)다. 로고는 각 화면의 h1이고 대체 텍스트는 'Tiptongue'다. LOGO.md대로 높이만 지정하고 비율은 유지한다. 320px 화면에서도 최소 높이 20px 아래로 줄지 않게 했다(24px, 가로 스크롤 없음). 홈의 하늘 배경 위에서는 흰 반투명 바탕을 깔았다. 압축 파일과 압축을 푼 tiptongue-logo/ 폴더는 사용자 자료라 커밋하지 않았다.
 영향을 받는 문서 및 코드: src/assets/tiptongue-logo-light-bg.svg(신규), src/features/home/Home.tsx, home/StairWorld.tsx, onboarding/Onboarding.tsx, demo/DemoPanel.tsx
 확인자: 사용자
+
+날짜: 2026-12-16
+결정 ID: D-076
+상태: 결정 (사용자: '공개로 돌려줘 그냥'), 실행
+결정 내용: 원본 저장소 rockhyunroll/korvoca-mvp를 공개로 바꾼다. 이로써 D-038의 '원본 비공개' 결정을 바꾼다. 공개 전에 전체 기록에서 비밀키, 이메일, 실명이 없는 것을 확인했다. 공개 데모(https://rockhyunroll.github.io/korvoca-demo/, rockhyunroll/korvoca-demo)를 a96a620 빌드로 갱신했다(데모 저장소 1517cc3). 이제 V Drive Vlog 영상 레슨(BANGTANTV 영상 ID, 대사 빈칸 문항)과 draft 문항이 공개된다. D-062, D-065에서 미결로 둔 영상의 공개 이용 권한은 여전히 확인되지 않았다.
+영향을 받는 문서 및 코드: GitHub 저장소 설정, korvoca-demo 저장소
+확인자: 사용자
