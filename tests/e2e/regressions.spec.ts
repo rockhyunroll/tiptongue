@@ -183,6 +183,7 @@ test('autoplay can be turned off', async ({ page }) => {
   await fakeSpeech(page);
   await page.goto('/profile');
   await page.getByLabel('Play audio on the result screen').uncheck();
+  await expect.poll(() => savedSetting(page, 'autoPlayAudio')).toBe(false); // leaving before the save lands loses it
   await start(page);
   await choose(page, '물');
   await heading(page, 'Correct');

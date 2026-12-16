@@ -5,7 +5,6 @@ import type { StartResult } from "../../data/study";
 import { FREE_DAILY_WORDS, localDate } from "../../domain/learning/usage";
 import { growth, onboarding, study } from "../app-study";
 import { StairWorld } from "./StairWorld";
-import logo from '../../assets/tiptongue-logo-light-bg.svg';
 
 type Overview = Awaited<ReturnType<typeof study.overview>>;
 
@@ -91,18 +90,13 @@ export function Home() {
         from={stairs.from}
         to={stairs.total}
         onDone={() => void growth.markShown().catch(console.error)}
-        // Logo at header size (LOGO.md: 24–32px high, a quarter of its height clear around it). It is the page's h1.
-        topRight={
-          <h1 className="rounded-full bg-white/85 px-2.5 py-1.5">
-            <img src={logo} alt="Tiptongue" className="h-6 w-auto max-w-none" />
-          </h1>
-        }
         topLeft={
           <p data-testid="home-streak" className="hud">
             <PixelIcon icon={ICONS.flame} className="size-3.5 text-orange-600" /> {stairs.streak}<span className="sr-only"> day streak</span>
           </p>
         }
       >
+        <h1 className="sr-only">Tiptongue</h1>
         {/* Today's count is on Start study only (D-068); this box keeps what the button does not say. */}
         {(settings.plan === "free" || usage.goalMetAt) && (
           <div className="rounded-3xl bg-white/85 px-4 py-1.5 text-center text-xs font-bold">
