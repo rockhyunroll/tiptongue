@@ -171,6 +171,27 @@
   }
 }
 
+/* The demo guide (D-072) shows only on a wide PC screen, to the right of the phone frame. */
+#demo-panel {
+  display: none;
+}
+/* shortcut: from 1300px, so a 1280px laptop shows the phone alone; lower it if the demo laptop is narrower. */
+@media (min-width: 1300px) and (min-height: 500px) {
+  body {
+    grid-auto-flow: column;
+    justify-content: center;
+    column-gap: 4rem;
+  }
+  #demo-panel {
+    display: block;
+    width: 21rem;
+    max-height: min(864px, calc(100dvh - 5.25rem));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    align-self: center;
+  }
+}
+
 /* On a PC the app sits in a phone-shaped frame; phones keep the full screen. */
 @media (min-width: 640px) and (min-height: 500px) {
   /* The page itself never scrolls: the frame stays centred and only the screen inside it scrolls. */
