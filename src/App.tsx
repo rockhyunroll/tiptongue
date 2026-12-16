@@ -86,13 +86,13 @@ export function App() {
           <Route path="*" element={<Placeholder title="Not found" />} />
         </Routes>
       </main>
-      <nav aria-label="Main" className="sticky bottom-0 grid auto-cols-fr grid-flow-col gap-1 border-t border-hairline bg-white/80 backdrop-blur-xl p-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+      <nav aria-label="Main" className="sticky bottom-0 grid auto-cols-fr grid-flow-col gap-1 border-t-2 border-[#59c36a] bg-[#e8f7df] p-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
         {tabs.map((t) => (
           <NavLink
             key={t.path}
             to={t.path}
             end={t.path === '/'}
-            className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive || (VIDEOS && t.path === '/clips' && path.startsWith('/lessons/')) ? 'font-bold text-primary' : 'text-ink-muted'}`}
+            className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive || (VIDEOS && t.path === '/clips' && path.startsWith('/lessons/')) ? 'font-bold text-[#1f6b2e]' : 'text-[#5b7356]'}`}
           >
             <PixelIcon icon={t.icon} className="mx-auto my-1 block! size-5" />
             {t.label}
