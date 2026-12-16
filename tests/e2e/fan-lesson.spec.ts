@@ -17,12 +17,12 @@ const counted = (page: Page) =>
 
 const lessons = async (page: Page) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /Lessons/ }).click();
-  await expect(page.getByRole('heading', { name: 'Lessons' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'K-culture' }).click();
+  await expect(page.getByRole('heading', { name: 'Learning from K-culture' })).toBeVisible();
 };
 const lesson = (page: Page, lemma: string) => page.getByRole('button', { name: new RegExp(`^\\d+ ${lemma} `) });
 
-test('Home → Lessons shows the three areas: 10 K-pop, 10 MZ and the video lesson', async ({ page }) => {
+test('the K-culture tab shows the three areas: 10 K-pop, 10 MZ and the video lesson', async ({ page }) => {
   await lessons(page);
   for (const [area, first, last] of [['K-pop Fan Korean', '입덕하다', '팬싸'], ['MZ Korean', '갓생', '찐친']] as const) {
     const section = page.getByRole('region', { name: area });

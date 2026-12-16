@@ -5,9 +5,10 @@ test('five tabs navigate without console errors', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('/');
-  for (const name of ['Words', 'League', 'Report', 'Profile', 'Home']) {
-    await page.getByRole('link', { name }).click();
-    await expect(page.getByRole('heading', { name: name === 'Home' ? 'Korvoca' : name })).toBeVisible();
+  const heading = { Home: 'Korvoca', 'K-culture': 'Learning from K-culture' } as Record<string, string>;
+  for (const name of ['Words', 'K-culture', 'Report', 'Profile', 'Home']) {
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name }).click();
+    await expect(page.getByRole('heading', { name: heading[name] ?? name })).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

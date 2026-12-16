@@ -4,7 +4,6 @@ import { ClipList, ClipPage } from './features/clips/Clips';
 import { Courses } from './features/courses/Courses';
 import { LessonPage } from './features/clips/Lessons';
 import { Home } from './features/home/Home';
-import { League } from './features/league/League';
 import { Report } from './features/report/Report';
 import { Settings } from './features/profile/Settings';
 import { Sources } from './features/profile/Sources';
@@ -18,15 +17,17 @@ import { SavedWords, WordDetail, Words, WordsPreview } from './features/words/Wo
 // the build drops the code and data it does not reach when the flag is off.
 const VIDEOS = import.meta.env.VITE_VIDEOS === '1';
 
-const league = { path: '/league', label: 'League', icon: ['#######', '#.###.#', '#.###.#', '.#####.', '...#...', '...#...', '.#####.'] };
 const videos = { path: '/clips', label: 'Videos', icon: ['.......', '#######', '##.####', '##..###', '##.####', '#######', '.......'] };
 
+// League is gone from the app (D-066); its stored weeks stay in the database untouched. K-culture lessons take
+// the second place and Home sits in the middle. A VITE_VIDEOS=1 build adds the Videos tab at the end.
 const tabs = [
-  { path: '/', label: 'Home', icon: ['...#...', '..###..', '.#####.', '#######', '.##.##.', '.##.##.', '.##.##.'] },
   { path: '/words', label: 'Words', icon: ['.......', '###.###', '#..#..#', '#..#..#', '#..#..#', '###.###', '...#...'] },
-  VIDEOS ? videos : league,
+  { path: '/courses', label: 'K-culture', icon: ['.##.##.', '#######', '#######', '#######', '.#####.', '..###..', '...#...'] },
+  { path: '/', label: 'Home', icon: ['...#...', '..###..', '.#####.', '#######', '.##.##.', '.##.##.', '.##.##.'] },
   { path: '/report', label: 'Report', icon: ['.....##', '.....##', '...#.##', '...#.##', '##.#.##', '##.#.##', '##.#.##'] },
   { path: '/profile', label: 'Profile', icon: ['..###..', '..###..', '..###..', '.......', '.#####.', '#######', '#######'] },
+  ...(VIDEOS ? [videos] : []),
 ];
 
 function Placeholder({ title }: { title: string }) {
@@ -40,7 +41,7 @@ function Placeholder({ title }: { title: string }) {
 
 const screens: Record<string, ReactNode> = {
   '/': <Home />,
-  '/league': <League />,
+  '/courses': <Courses />,
   ...(VIDEOS && { '/clips': <ClipList /> }),
   '/words': <Words />,
   '/report': <Report />,
@@ -68,10 +69,8 @@ export function App() {
           {tabs.map((t) => (
             <Route key={t.path} path={t.path} element={screens[t.path] ?? <Placeholder title={t.label} />} />
           ))}
-          {VIDEOS && <Route path="/league" element={<League />} />}
           {VIDEOS && <Route path="/clips/:clipId" element={<ClipPage />} />}
           {VIDEOS && <Route path="/lessons/:videoId" element={<LessonPage />} />}
-          <Route path="/courses" element={<Courses />} />
           <Route path="/words/saved" element={<SavedWords />} />
           <Route path="/words/mistakes" element={<WordsPreview kind="mistakes" />} />
           <Route path="/words/topics" element={<WordsPreview kind="topics" />} />
@@ -86,7 +85,7 @@ export function App() {
           <Route path="*" element={<Placeholder title="Not found" />} />
         </Routes>
       </main>
-      <nav aria-label="Main" className="sticky bottom-0 grid grid-cols-5 gap-1 border-t border-sky-100 bg-white p-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+      <nav aria-label="Main" className="sticky bottom-0 grid auto-cols-fr grid-flow-col gap-1 border-t border-sky-100 bg-white p-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
         {tabs.map((t) => (
           <NavLink
             key={t.path}

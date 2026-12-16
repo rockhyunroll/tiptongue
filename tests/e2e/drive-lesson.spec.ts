@@ -33,10 +33,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('listen to the original on request, fill the blank, then use it in a new sentence; a reload resumes the practice', async ({ page }) => {
-  // D-065: Home → Lessons → Learn with K-pop videos; Home itself does not list it.
+  // D-065, D-066: the K-culture tab → Learn with K-pop videos; Home itself does not list it.
   await page.goto('/');
   await expect(page.getByText(/V’s Drive Vlog/)).toHaveCount(0);
-  await page.getByRole('link', { name: /Lessons/ }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'K-culture' }).click();
   await page.getByRole('button', { name: /Korean on the road · V’s Drive Vlog/ }).click();
   await expect(page).toHaveURL(/\/study\//);
   await expect(page.getByTestId('lesson-title')).toHaveText('Korean on the road · V’s Drive Vlog');

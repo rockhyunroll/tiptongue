@@ -139,7 +139,7 @@ export function Home() {
         </div>
         {/* The three lesson areas live on their own screen (D-065). */}
         <Link to="/courses" className="btn btn-plain block min-h-13 w-full text-center">
-          <span className="block">Lessons</span>
+          <span className="block">Learning from K-culture</span>
           <span className="block text-xs font-semibold text-slate-600">K-pop Fan Korean · MZ Korean · K-pop videos</span>
         </Link>
         {!todayOpen &&

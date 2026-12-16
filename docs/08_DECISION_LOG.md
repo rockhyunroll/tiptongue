@@ -819,3 +819,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 미결 사항: 60문항 원어민·사람 검수(content/draft/kpop-fan/REVIEW.md, content/draft/mz/REVIEW.md). 영상 레슨의 공개 이용 권한, 음성 검수, CC 자막 노출(D-062 미결 그대로).
 영향을 받는 문서 및 코드: CLAUDE.md, docs/16_SHORTS.md, content/draft/kpop-fan/*, content/draft/mz/*, src/data/content.ts, content-schema.ts, study.ts, types.ts, src/domain/learning/select.ts, src/domain/report/export-format.ts, src/features/courses/Courses.tsx, src/features/home/Home.tsx, src/features/study/Study.tsx, src/features/clips/DriveLesson.tsx, src/App.tsx, tests/unit/fan-lesson.test.ts, tests/unit/video-lesson.test.ts, tests/e2e/fan-lesson.spec.ts, tests/e2e/drive-lesson.spec.ts(drive-lessons.spec.ts에서 이름 변경, 기본 빌드에서 실행), tests/e2e/videos-off.spec.ts
 확인자: 사용자 확인 필요 (60문항 검수, 영상 공개 이용 권한)
+
+날짜: 2026-12-16
+결정 ID: D-066
+상태: 결정 (사용자), 구현 (로컬)
+결정 내용: 리그 기능을 앱에서 없애고 그 자리에 K-culture 학습 화면을 넣는다. 하단 바 순서는 Words, K-culture, Home, Report, Profile이다. K-culture 탭은 D-065의 레슨 화면(/courses)이고, 화면 제목은 'Learning from K-culture'다. 사용자가 말한 이름은 탭에 들어가기에 길어 탭에는 'K-culture'만 쓴다(320px 확인). 홈의 레슨 버튼도 'Learning from K-culture'로 바꿨다. 리그 화면(src/features/league/League.tsx)과 /league 경로를 지웠다. 이미 저장된 리그 주간 기록(leagueWeeks)과 계산 코드(src/domain/league, growth.league)는 데이터 보존을 위해 그대로 두었다. 지금은 화면에서 쓰지 않는다. 내보내기와 초기화는 기존대로 이 기록을 포함한다. VITE_VIDEOS=1 빌드에서는 Videos 탭이 맨 뒤 6번째에 붙는다.
+영향을 받는 문서 및 코드: src/App.tsx, src/features/league/League.tsx(삭제), src/features/courses/Courses.tsx, src/features/home/Home.tsx, tests/e2e/smoke.spec.ts, growth.spec.ts(리그 테스트 삭제), profile.spec.ts, videos-off.spec.ts, clips.spec.ts, fan-lesson.spec.ts, drive-lesson.spec.ts
+확인자: 사용자

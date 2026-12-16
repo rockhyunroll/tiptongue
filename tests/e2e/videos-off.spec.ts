@@ -1,19 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-// The submission build (D-058): no Videos tab or Shorts screens, League back in the tab bar, saved data kept.
+// The submission build (D-058): no Videos tab or Shorts screens, saved data kept. League is gone (D-066).
 // Only the prepared V Drive Vlog lesson is in, on the Lessons screen (D-065).
-test('Shorts screens are left out; League is back and labelled as simulated', async ({ page }) => {
+test('Shorts and League screens are left out; the tab bar is Words, K-culture, Home, Report, Profile', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  await expect(nav.getByRole('link')).toHaveText(['Home', 'Words', 'League', 'Report', 'Profile']);
-  await expect(page.getByRole('link', { name: /Lessons/ })).toBeVisible();
-  for (const path of ['/clips', '/clips/x', '/lessons/mg_qLZcGPFk']) {
+  await expect(nav.getByRole('link')).toHaveText(['Words', 'K-culture', 'Home', 'Report', 'Profile']);
+  await expect(page.getByRole('link', { name: /Learning from K-culture/ })).toBeVisible();
+  for (const path of ['/clips', '/clips/x', '/lessons/mg_qLZcGPFk', '/league']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: 'Not found' })).toBeVisible();
     await expect(page.locator('iframe')).toHaveCount(0);
   }
-  await nav.getByRole('link', { name: 'League' }).click();
-  await expect(page.getByText(/Simulated league: the other players are virtual/)).toBeVisible();
 });
 
 test('a Short saved by an earlier build is kept, untouched', async ({ page }) => {

@@ -49,7 +49,7 @@ export function Courses() {
   const today = overview.active.find((s) => s.learningDate === overview.date);
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold">Lessons</h1>
+      <h1 className="text-2xl font-extrabold">Learning from K-culture</h1>
       {/* The video lesson sits below twenty expressions: one tap reaches each area. */}
       <nav aria-label="Lesson areas" className="grid grid-cols-3 gap-2">
         {[['kpop-fan-title', 'K-pop Fan'], ['mz-title', 'MZ Korean'], ['drive-title', 'K-pop videos']].map(([id, label]) => (

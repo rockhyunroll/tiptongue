@@ -134,7 +134,7 @@ test('Report shows real statistics from the session', async ({ page }) => {
   await expect(page.getByRole('list', { name: 'Study calendar' }).getByLabel(/goal reached/)).toHaveCount(1);
 });
 
-const SIMULATED = ['/profile/account', '/profile/plans', '/profile/checkout', '/profile/character', '/league', '/report', '/words/mistakes', '/words/topics'];
+const SIMULATED = ['/profile/account', '/profile/plans', '/profile/checkout', '/profile/character', '/report', '/words/mistakes', '/words/topics'];
 
 test('every simulated or example screen says so and asks for no email, password or card', async ({ page }) => {
   for (const path of SIMULATED) {
