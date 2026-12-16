@@ -898,3 +898,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 원본 저장소 rockhyunroll/korvoca-mvp를 공개로 바꾼다. 이로써 D-038의 '원본 비공개' 결정을 바꾼다. 공개 전에 전체 기록에서 비밀키, 이메일, 실명이 없는 것을 확인했다. 공개 데모(https://rockhyunroll.github.io/korvoca-demo/, rockhyunroll/korvoca-demo)를 a96a620 빌드로 갱신했다(데모 저장소 1517cc3). 이제 V Drive Vlog 영상 레슨(BANGTANTV 영상 ID, 대사 빈칸 문항)과 draft 문항이 공개된다. D-062, D-065에서 미결로 둔 영상의 공개 이용 권한은 여전히 확인되지 않았다.
 영향을 받는 문서 및 코드: GitHub 저장소 설정, korvoca-demo 저장소
 확인자: 사용자
+
+날짜: 2026-12-16
+결정 ID: D-077
+상태: 결정 (사용자), 실행 중
+결정 내용: 같은 서비스에 저장소가 두 개라서 하나로 합친다. 원본 저장소 이름은 tiptongue다(예전 korvoca-mvp). 공개 데모는 tiptongue 저장소의 gh-pages 브랜치에서 https://rockhyunroll.github.io/tiptongue/ 로 서비스한다. 이 브랜치에는 빌드 파일만 있다(빌드 기준 경로 /tiptongue/, 404.html은 index.html 복사본, 커밋 주소는 GitHub noreply). 새 주소를 실제 브라우저로 확인한 뒤 korvoca-demo 저장소를 지운다. 예전 데모 주소 .../korvoca-demo/ 는 더 이상 열리지 않는다.
+영향을 받는 문서 및 코드: GitHub 저장소 설정, tiptongue 저장소 gh-pages 브랜치
+확인자: 사용자
