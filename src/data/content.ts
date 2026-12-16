@@ -6,6 +6,8 @@ import intermediateQ from '../../content/draft/intermediate/questions.json';
 import intermediateV from '../../content/draft/intermediate/vocabulary.json';
 import fanQ from '../../content/draft/kpop-fan/questions.json';
 import fanV from '../../content/draft/kpop-fan/vocabulary.json';
+import mzQ from '../../content/draft/mz/questions.json';
+import mzV from '../../content/draft/mz/vocabulary.json';
 import vdriveQ from '../../content/draft/v-drive/questions.json';
 import vdriveV from '../../content/draft/v-drive/vocabulary.json';
 import sampleQ from '../../content/sample/questions.json';
@@ -15,11 +17,11 @@ import { questionSchema, vocabularySchema } from './content-schema';
 
 // Unreviewed drafts (D-029; the on-screen notice was removed in D-037). Tests set VITE_SAMPLE=1 for the small fixed sample.
 const useSample = import.meta.env.VITE_SAMPLE === '1';
-// The K-pop fan lesson (D-059) is its own course with its own IDs, loaded in both cases so tests use the real nine.
-// The video lesson (D-062) quotes a real video: only in VITE_VIDEOS=1 builds, never in the submission build.
-const videos = import.meta.env.VITE_VIDEOS === '1';
-const vocabulary = [...(useSample ? sampleV : [...beginnerV, ...intermediateV, ...advancedV]), ...fanV, ...(videos ? vdriveV : [])];
-const questions = [...(useSample ? sampleQ : [...beginnerQ, ...intermediateQ, ...advancedQ]), ...fanQ, ...(videos ? vdriveQ : [])];
+// The lesson courses (D-059, D-065): K-pop fan and MZ expressions and the V Drive Vlog video lesson, each with its
+// own IDs, loaded in every build so tests use the real content. The video lesson is in the submission build since
+// D-065; its public-use permission is still unconfirmed, so it is not deployed publicly.
+const vocabulary = [...(useSample ? sampleV : [...beginnerV, ...intermediateV, ...advancedV]), ...fanV, ...mzV, ...vdriveV];
+const questions = [...(useSample ? sampleQ : [...beginnerQ, ...intermediateQ, ...advancedQ]), ...fanQ, ...mzQ, ...vdriveQ];
 
 export const content = {
   vocabulary: vocabulary.map((v) => vocabularySchema.parse(v)),

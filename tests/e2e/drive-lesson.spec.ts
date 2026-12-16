@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-// The video lesson "Korean on the road · V’s Drive Vlog" (D-062), only in the VITE_VIDEOS=1 build.
+// The video lesson "Korean on the road · V’s Drive Vlog" (D-062), on the Lessons screen of the submission build (D-065).
 // The YouTube player API is faked: this checks what the app asks the player to do, not what is heard.
 const FAKE_API = `window.YT = { Player: function (el, o) {
   let base = 0, since = null; window.__calls = window.__calls || [];
@@ -33,11 +33,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('listen to the original on request, fill the blank, then use it in a new sentence; a reload resumes the practice', async ({ page }) => {
-  // D-064: the lesson is on the Videos tab, not on Home.
+  // D-065: Home → Lessons → Learn with K-pop videos; Home itself does not list it.
   await page.goto('/');
-  await expect(page.getByRole('button', { name: /K-pop Fan Korean/ })).toBeVisible();
   await expect(page.getByText(/V’s Drive Vlog/)).toHaveCount(0);
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Videos' }).click();
+  await page.getByRole('link', { name: /Lessons/ }).click();
   await page.getByRole('button', { name: /Korean on the road · V’s Drive Vlog/ }).click();
   await expect(page).toHaveURL(/\/study\//);
   await expect(page.getByTestId('lesson-title')).toHaveText('Korean on the road · V’s Drive Vlog');
@@ -126,7 +125,7 @@ test.describe('one screen from listening to submitting', () => {
     }],
   ] as const) {
     test(`${mode}`, async ({ page }) => {
-      await page.goto('/clips');
+      await page.goto('/courses');
       await page.getByRole('button', { name: /V’s Drive Vlog/ }).click();
       await expect(page.getByLabel('Your answer in Korean').or(page.getByRole('button', { name: 'Listen to the original' })).first()).toBeVisible();
       // The keyboard is not opened for the learner: nothing is focused until they tap the blank.
@@ -144,7 +143,7 @@ test.describe('one screen from listening to submitting', () => {
   }
 
   test('with the keyboard open, the sentence, the answer and Check stay in view', async ({ page }) => {
-    await page.goto('/clips');
+    await page.goto('/courses');
     await page.getByRole('button', { name: /V’s Drive Vlog/ }).click();
     await page.getByLabel('Your answer in Korean').tap();
     // Emulation: the keyboard is stood in for by a shorter visible area (a real keyboard was not used here).

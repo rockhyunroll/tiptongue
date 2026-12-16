@@ -92,7 +92,19 @@ test('studying a word before its review date keeps the schedule and says so', as
   await page.clock.setSystemTime(new Date(2026, 11, 4, 12));
   await page.goto('/profile'); // extra study is paid (D-028)
   await page.getByLabel('Plan').selectOption('paid');
-  await expect(page.getByLabel('Plan')).toHaveValue('paid');
+  // The control moves at once and the save follows: wait until it is stored before leaving the page.
+  const storedPlan = () =>
+    page.evaluate(
+      () =>
+        new Promise<string>((ok) => {
+          const o = indexedDB.open('korvoca');
+          o.onsuccess = () => {
+            const r = o.result.transaction('settings').objectStore('settings').get('me');
+            r.onsuccess = () => (o.result.close(), ok(r.result.plan));
+          };
+        }),
+    );
+  await expect.poll(storedPlan).toBe('paid');
   await page.goto('/');
   await page.getByRole('button', { name: 'Extra study', exact: true }).click();
   await page.getByLabel('Type').selectOption('extraReview');

@@ -1,13 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-// The submission build (D-058): no Videos tab or video screens, League back in the tab bar, saved data kept.
-test('video screens are left out; League is back and labelled as simulated', async ({ page }) => {
+// The submission build (D-058): no Videos tab or Shorts screens, League back in the tab bar, saved data kept.
+// Only the prepared V Drive Vlog lesson is in, on the Lessons screen (D-065).
+test('Shorts screens are left out; League is back and labelled as simulated', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link')).toHaveText(['Home', 'Words', 'League', 'Report', 'Profile']);
-  // The video lesson (D-062) is not in this build: no card on Home.
-  await expect(page.getByRole('button', { name: /K-pop Fan Korean/ })).toBeVisible();
-  await expect(page.getByText(/V’s Drive Vlog/)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Lessons/ })).toBeVisible();
   for (const path of ['/clips', '/clips/x', '/lessons/mg_qLZcGPFk']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: 'Not found' })).toBeVisible();

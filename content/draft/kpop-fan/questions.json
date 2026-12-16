@@ -288,5 +288,611 @@
     ],
     "reviewStatus": "draft",
     "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-deokjilhada-1",
+    "wordId": "kpop-deokjilhada",
+    "senseId": "kpop-deokjilhada-1",
+    "type": "dialogue",
+    "koreanText": "가: 주말에 보통 뭐 해요?\n나: 집에서 좋아하는 그룹 영상 보면서 {{blank}}.",
+    "englishText": "A: What do you usually do on weekends?\nB: I stay home, watch my favorite group's videos and do my fan stuff.",
+    "targetHighlight": "do my fan stuff",
+    "expectedAnswer": "덕질해요",
+    "acceptedAnswers": [
+      "덕질합니다",
+      "덕질하고 있어요"
+    ],
+    "distractors": [
+      "운동해요",
+      "공부해요",
+      "요리해요"
+    ],
+    "tenseErrors": [
+      "덕질했어요",
+      "덕질할 거예요"
+    ],
+    "inflectionErrors": [
+      "덕질해"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to do fan activities (verb, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "The word is right, but match the polite style of this conversation."
+    }
+  },
+  {
+    "questionId": "kpop-deokjilhada-2",
+    "wordId": "kpop-deokjilhada",
+    "senseId": "kpop-deokjilhada-1",
+    "type": "sentence",
+    "koreanText": "요즘은 {{blank}} 시간이 제일 즐거워요.",
+    "englishText": "These days, the time I spend on fan activities is the most fun.",
+    "targetHighlight": "spend on fan activities",
+    "expectedAnswer": "덕질하는",
+    "acceptedAnswers": [],
+    "distractors": [
+      "운동하는",
+      "공부하는",
+      "청소하는"
+    ],
+    "tenseErrors": [
+      "덕질한",
+      "덕질했던"
+    ],
+    "inflectionErrors": [
+      "덕질해요",
+      "덕질하고"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to do fan activities (verb, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-deokjilhada-3",
+    "wordId": "kpop-deokjilhada",
+    "senseId": "kpop-deokjilhada-1",
+    "type": "dialogue",
+    "koreanText": "가: 시험 끝나고 뭐 했어요?\n나: 밀린 영상 보면서 하루 종일 {{blank}}.",
+    "englishText": "A: What did you do after your exams?\nB: I caught up on videos and did fan stuff all day.",
+    "targetHighlight": "did fan stuff",
+    "expectedAnswer": "덕질했어요",
+    "acceptedAnswers": [
+      "덕질했습니다"
+    ],
+    "distractors": [
+      "운동했어요",
+      "공부했어요",
+      "청소했어요"
+    ],
+    "tenseErrors": [
+      "덕질해요",
+      "덕질할 거예요"
+    ],
+    "inflectionErrors": [
+      "덕질했어"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to do fan activities (verb, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "The word is right, but match the polite style of this conversation."
+    }
+  },
+  {
+    "questionId": "kpop-comeback-1",
+    "wordId": "kpop-comeback",
+    "senseId": "kpop-comeback-1",
+    "type": "dialogue",
+    "koreanText": "가: 이 그룹 {{blank}}이 언제예요?\n나: 다음 달 10일이래요.",
+    "englishText": "A: When is this group's comeback?\nB: I heard it's on the 10th of next month.",
+    "targetHighlight": "comeback",
+    "expectedAnswer": "컴백",
+    "acceptedAnswers": [],
+    "distractors": [
+      "공연",
+      "앨범",
+      "생일"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "comeback, a new release (noun, K-pop)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-comeback-2",
+    "wordId": "kpop-comeback",
+    "senseId": "kpop-comeback-1",
+    "type": "sentence",
+    "koreanText": "새 앨범으로 {{blank}}하는 날에 팬들이 다 같이 응원했어요.",
+    "englishText": "On the day they came back with a new album, the fans all cheered together.",
+    "targetHighlight": "came back",
+    "expectedAnswer": "컴백",
+    "acceptedAnswers": [],
+    "distractors": [
+      "졸업",
+      "공연",
+      "여행"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "comeback, a new release (noun, K-pop)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-comeback-3",
+    "wordId": "kpop-comeback",
+    "senseId": "kpop-comeback-1",
+    "type": "sentence",
+    "koreanText": "{{blank}} 무대에서 신곡을 처음 불렀어요.",
+    "englishText": "They sang the new song for the first time on their comeback stage.",
+    "targetHighlight": "comeback",
+    "expectedAnswer": "컴백",
+    "acceptedAnswers": [],
+    "distractors": [
+      "졸업",
+      "생일",
+      "여행"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "comeback, a new release (noun, K-pop)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-eungwonbong-1",
+    "wordId": "kpop-eungwonbong",
+    "senseId": "kpop-eungwonbong-1",
+    "type": "dialogue",
+    "koreanText": "가: 콘서트 때 다들 뭘 흔들고 있었어요?\n나: 그룹마다 있는 공식 {{blank}}이에요.",
+    "englishText": "A: What was everyone waving at the concert?\nB: Each group's official lightstick.",
+    "targetHighlight": "lightstick",
+    "expectedAnswer": "응원봉",
+    "acceptedAnswers": [],
+    "distractors": [
+      "앨범",
+      "티켓",
+      "풍선"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "lightstick (noun, concerts)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-eungwonbong-2",
+    "wordId": "kpop-eungwonbong",
+    "senseId": "kpop-eungwonbong-1",
+    "type": "sentence",
+    "koreanText": "제 {{blank}}은 스티커로 예쁘게 꾸몄어요.",
+    "englishText": "I decorated my lightstick nicely with stickers.",
+    "targetHighlight": "lightstick",
+    "expectedAnswer": "응원봉",
+    "acceptedAnswers": [],
+    "distractors": [
+      "가방",
+      "필통",
+      "휴대폰"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "lightstick (noun, concerts)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-eungwonbong-3",
+    "wordId": "kpop-eungwonbong",
+    "senseId": "kpop-eungwonbong-1",
+    "type": "sentence",
+    "koreanText": "공연장이 어두워지자 수만 개의 {{blank}}이 동시에 켜졌어요.",
+    "englishText": "When the venue went dark, tens of thousands of lightsticks lit up at once.",
+    "targetHighlight": "lightsticks",
+    "expectedAnswer": "응원봉",
+    "acceptedAnswers": [],
+    "distractors": [
+      "조명",
+      "전등",
+      "촛불"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "lightstick (noun, concerts)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-ttechang-1",
+    "wordId": "kpop-ttechang",
+    "senseId": "kpop-ttechang-1",
+    "type": "sentence",
+    "koreanText": "후렴에서 관객들의 {{blank}}이 정말 컸어요.",
+    "englishText": "The crowd's singalong in the chorus was really loud.",
+    "targetHighlight": "singalong",
+    "expectedAnswer": "떼창",
+    "acceptedAnswers": [],
+    "distractors": [
+      "함성",
+      "응원",
+      "반응"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "crowd singalong (noun, concerts)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-ttechang-2",
+    "wordId": "kpop-ttechang",
+    "senseId": "kpop-ttechang-1",
+    "type": "dialogue",
+    "koreanText": "가: 콘서트에서 뭐가 제일 기억에 남아요?\n나: 마지막 곡에서 다 같이 한 {{blank}}이요.",
+    "englishText": "A: What do you remember most from the concert?\nB: The singalong we all did on the last song.",
+    "targetHighlight": "singalong",
+    "expectedAnswer": "떼창",
+    "acceptedAnswers": [],
+    "distractors": [
+      "응원",
+      "함성",
+      "공연"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "crowd singalong (noun, concerts)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-ttechang-3",
+    "wordId": "kpop-ttechang",
+    "senseId": "kpop-ttechang-1",
+    "type": "sentence",
+    "koreanText": "이 노래는 {{blank}}하기 좋아서 콘서트에서 꼭 불러요.",
+    "englishText": "This song is great for singing along, so they always sing it at concerts.",
+    "targetHighlight": "singing along",
+    "expectedAnswer": "떼창",
+    "acceptedAnswers": [],
+    "distractors": [
+      "응원",
+      "연습",
+      "공부"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "crowd singalong (noun, concerts)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-poka-1",
+    "wordId": "kpop-poka",
+    "senseId": "kpop-poka-1",
+    "type": "sentence",
+    "koreanText": "앨범을 열었는데 제 최애 {{blank}}가 나왔어요!",
+    "englishText": "I opened the album and got my favorite member's photocard!",
+    "targetHighlight": "photocard",
+    "expectedAnswer": "포카",
+    "acceptedAnswers": [],
+    "distractors": [
+      "포스터",
+      "스티커",
+      "엽서"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "포토카드"
+    ],
+    "hintData": {
+      "meaning": "photocard (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-poka-2",
+    "wordId": "kpop-poka",
+    "senseId": "kpop-poka-1",
+    "type": "sentence",
+    "koreanText": "같은 멤버 {{blank}}만 세 장 나와서 친구랑 교환했어요.",
+    "englishText": "I got three photocards of the same member, so I traded with a friend.",
+    "targetHighlight": "photocards",
+    "expectedAnswer": "포카",
+    "acceptedAnswers": [],
+    "distractors": [
+      "포스터",
+      "스티커",
+      "엽서"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "포토카드"
+    ],
+    "hintData": {
+      "meaning": "photocard (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-poka-3",
+    "wordId": "kpop-poka",
+    "senseId": "kpop-poka-1",
+    "type": "dialogue",
+    "koreanText": "가: 그 {{blank}}는 어디에 보관해요?\n나: 투명한 케이스에 하나씩 넣어 둬요.",
+    "englishText": "A: Where do you keep those photocards?\nB: I put each one in a clear sleeve.",
+    "targetHighlight": "photocards",
+    "expectedAnswer": "포카",
+    "acceptedAnswers": [],
+    "distractors": [
+      "포스터",
+      "스티커",
+      "엽서"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "포토카드"
+    ],
+    "hintData": {
+      "meaning": "photocard (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-seongdeok-1",
+    "wordId": "kpop-seongdeok",
+    "senseId": "kpop-seongdeok-1",
+    "type": "sentence",
+    "koreanText": "좋아하는 가수가 제 댓글에 답장을 해 줘서 {{blank}}이 됐어요.",
+    "englishText": "My favorite singer replied to my comment, so I became a fan who made it.",
+    "targetHighlight": "a fan who made it",
+    "expectedAnswer": "성덕",
+    "acceptedAnswers": [],
+    "distractors": [
+      "가족",
+      "선생님",
+      "직원"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "a fan who made it (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-seongdeok-2",
+    "wordId": "kpop-seongdeok",
+    "senseId": "kpop-seongdeok-1",
+    "type": "dialogue",
+    "koreanText": "가: 그 팬은 결국 아이돌이랑 같이 방송에 나왔대요.\n나: 와, 진짜 {{blank}}이네요.",
+    "englishText": "A: I heard that fan ended up on a show with the idol.\nB: Wow, a fan who really made it.",
+    "targetHighlight": "a fan who really made it",
+    "expectedAnswer": "성덕",
+    "acceptedAnswers": [],
+    "distractors": [
+      "가족",
+      "선생님",
+      "직원"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "a fan who made it (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-seongdeok-3",
+    "wordId": "kpop-seongdeok",
+    "senseId": "kpop-seongdeok-1",
+    "type": "sentence",
+    "koreanText": "어릴 때 좋아하던 가수와 같이 일하게 된 {{blank}} 이야기가 화제예요.",
+    "englishText": "The story of a fan who made it, now working with the singer they loved as a kid, is going viral.",
+    "targetHighlight": "a fan who made it",
+    "expectedAnswer": "성덕",
+    "acceptedAnswers": [],
+    "distractors": [
+      "가족",
+      "선생님",
+      "직원"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "a fan who made it (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-paenssa-1",
+    "wordId": "kpop-paenssa",
+    "senseId": "kpop-paenssa-1",
+    "type": "sentence",
+    "koreanText": "앨범을 사고 응모해서 {{blank}}에 당첨됐어요.",
+    "englishText": "I bought the album, entered the draw and won a spot at the fansign.",
+    "targetHighlight": "fansign",
+    "expectedAnswer": "팬싸",
+    "acceptedAnswers": [],
+    "distractors": [
+      "콘서트",
+      "공연",
+      "방송"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "팬사인회"
+    ],
+    "hintData": {
+      "meaning": "fansign event (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-paenssa-2",
+    "wordId": "kpop-paenssa",
+    "senseId": "kpop-paenssa-1",
+    "type": "dialogue",
+    "koreanText": "가: {{blank}}에서 무슨 말 했어요?\n나: 너무 떨려서 이름만 말했어요.",
+    "englishText": "A: What did you say at the fansign?\nB: I was so nervous I only said my name.",
+    "targetHighlight": "fansign",
+    "expectedAnswer": "팬싸",
+    "acceptedAnswers": [],
+    "distractors": [
+      "콘서트",
+      "공연",
+      "방송"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "팬사인회"
+    ],
+    "hintData": {
+      "meaning": "fansign event (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "kpop-paenssa-3",
+    "wordId": "kpop-paenssa",
+    "senseId": "kpop-paenssa-1",
+    "type": "sentence",
+    "koreanText": "이번 {{blank}}는 영상 통화로 해서 집에서 참여했어요.",
+    "englishText": "This fansign was a video call, so I joined from home.",
+    "targetHighlight": "fansign",
+    "expectedAnswer": "팬싸",
+    "acceptedAnswers": [],
+    "distractors": [
+      "콘서트",
+      "파티",
+      "라이브"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "팬사인회"
+    ],
+    "hintData": {
+      "meaning": "fansign event (noun, fan slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
   }
 ]

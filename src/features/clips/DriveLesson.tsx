@@ -12,7 +12,7 @@ const REASONS = {
   locked: 'This lesson is not available on your plan.',
 };
 
-/** The video lesson's card (D-062), on the Videos tab (D-064). One open session per day, as on Home. */
+/** The video lesson's card (D-062): on the Lessons screen (D-065), and on the Videos tab in VITE_VIDEOS=1 builds (D-064). */
 export function DriveLessonCard() {
   const [data, setData] = useState<Overview | null>(null);
   const [notice, setNotice] = useState('');
@@ -38,7 +38,7 @@ export function DriveLessonCard() {
 
   return (
     <section className="space-y-2" aria-labelledby="drive-title">
-      <h2 id="drive-title" className="section-title">Video lesson</h2>
+      <h2 id="drive-title" className="section-title">Learn with K-pop videos</h2>
       <Button
         className="min-h-13 w-full"
         disabled={!data || blocked}

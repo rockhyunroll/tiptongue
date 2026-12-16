@@ -54,7 +54,7 @@ export function selectWords(input: SelectInput): string[] {
   const rank = (v: Vocabulary) => demo.indexOf(v.wordId) + 1 || demo.length + 1;
   const fresh = unlearned.filter((v) => !seen.has(v.wordId)).sort((a, b) => rank(a) - rank(b));
   const ordered =
-    type === 'daily' || type === 'fanLesson' || type === 'videoLesson'
+    type === 'daily' || type === 'fanLesson' || type === 'mzLesson' || type === 'videoLesson'
       ? [...due, ...cardless, ...inProgress, ...fresh]
       : type === 'extraReview'
         ? [...due, ...cardless, ...early]

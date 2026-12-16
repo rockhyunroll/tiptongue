@@ -55,5 +55,148 @@
     "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
     "reviewStatus": "draft",
     "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-deokjilhada",
+    "lemma": "덕질하다",
+    "senseId": "kpop-deokjilhada-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to do fan activities, to be deep into being a fan"
+    ],
+    "nuance": "From 덕후 (a devoted fan) + 질 (doing). Fans use it about their own hobby, often with a laugh. Casual: fine with friends and other fans.",
+    "romanization": "deokjilhada",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://news.tf.co.kr/read/ogmeta/2073549.htm",
+      "usage:https://www.korean.go.kr/nkview/nklife/2019_3/29_0303.pdf"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-comeback",
+    "lemma": "컴백",
+    "senseId": "kpop-comeback-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "comeback (a group's return with a new album or song)"
+    ],
+    "nuance": "In K-pop, 컴백 means any new release and its promotion period, even after a short break, not only a return after years away. Fans and news both use it.",
+    "romanization": "keombaek",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://thewiki.kr/w/컴백"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-eungwonbong",
+    "lemma": "응원봉",
+    "senseId": "kpop-eungwonbong-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "lightstick (a group's official light for concerts)"
+    ],
+    "nuance": "Each group has its own official lightstick, and fans wave it at concerts. Many fans decorate theirs with stickers.",
+    "romanization": "eungwonbong",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://thewiki.kr/w/떼창"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-ttechang",
+    "lemma": "떼창",
+    "senseId": "kpop-ttechang-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "crowd singalong (the whole audience singing together)"
+    ],
+    "nuance": "When the audience sings along together at a concert. Fans are proud of a loud 떼창, and artists often praise it.",
+    "romanization": "ttechang",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://thewiki.kr/w/떼창"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-poka",
+    "lemma": "포카",
+    "senseId": "kpop-poka-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "photocard (a small card with a member's photo)"
+    ],
+    "nuance": "Short for 포토카드. Albums come with a random member's photocard, so fans trade to get their favorite's. Casual fan talk.",
+    "romanization": "poka",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://lady.khan.co.kr/culture/article/202310241442011",
+      "usage:https://magazine.hankyung.com/business/article/202403295994b"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-seongdeok",
+    "lemma": "성덕",
+    "senseId": "kpop-seongdeok-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "a fan whose dream came true (met or was noticed by their idol)"
+    ],
+    "nuance": "Short for 성공한 덕후, 'a fan who made it'. Said about someone who met their idol or got noticed by them, often half-jokingly.",
+    "romanization": "seongdeok",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.yugacrew.com/yugawiki/%EC%84%B1%EB%8D%95",
+      "usage:https://www.tenasia.co.kr/article/2014080745384"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "kpop-paenssa",
+    "lemma": "팬싸",
+    "senseId": "kpop-paenssa-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "fansign (an event where idols sign albums and talk with fans)"
+    ],
+    "nuance": "Short for 팬사인회. Fans usually get a spot by buying albums for a draw. Video-call fansigns (영통팬싸) are common now too.",
+    "romanization": "paenssa",
+    "course": "kpop-fan",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://news.tf.co.kr/read/ogmeta/2073549.htm"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
   }
 ]

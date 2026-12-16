@@ -2,8 +2,7 @@ import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import vdQ from '../../content/draft/v-drive/questions.json';
 import vdV from '../../content/draft/v-drive/vocabulary.json';
-import { content as base } from '../../src/data/content';
-import { questionSchema, vocabularySchema } from '../../src/data/content-schema';
+import { content } from '../../src/data/content';
 import { createDb, type KorvocaDb } from '../../src/data/db';
 import { createStudy, type Study } from '../../src/data/study';
 import type { Session } from '../../src/data/types';
@@ -12,13 +11,7 @@ import { grade } from '../../src/domain/grading/grade';
 import { wordRows } from '../../src/domain/report/rows';
 
 // The video lesson (D-062): per expression, the sentence heard in the video (rated as usual), then the same
-// expression in a new sentence (practice: logged, never rated, never requeued). Unit tests run without
-// VITE_VIDEOS, so the lesson content is added here the way a VITE_VIDEOS=1 build adds it.
-const content = {
-  ...base,
-  vocabulary: [...base.vocabulary, ...vdV.map((v) => vocabularySchema.parse(v))],
-  questions: [...base.questions, ...vdQ.map((q) => questionSchema.parse(q))],
-};
+// expression in a new sentence (practice: logged, never rated, never requeued). Its content ships in every build (D-065).
 const WORDS = ['vdrive-jeonghada', 'vdrive-ga-boda', 'vdrive-bakke'];
 
 let db: KorvocaDb;

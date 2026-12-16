@@ -1,0 +1,204 @@
+[
+  {
+    "wordId": "mz-gatsaeng",
+    "lemma": "갓생",
+    "senseId": "mz-gatsaeng-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "a productive, well-lived life (small goals done every day)"
+    ],
+    "nuance": "갓 ('God', meaning great) + 생 (life). Usually with 살다: 갓생 살다. Popular with young people and on social media; casual.",
+    "romanization": "gatsaeng",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://mediahub.seoul.go.kr/archives/2006903"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-ounwan",
+    "lemma": "오운완",
+    "senseId": "mz-ounwan-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "'workout done today' (posted after exercising)"
+    ],
+    "nuance": "Short for 오늘 운동 완료. People post a gym selfie with #오운완. A casual social-media word.",
+    "romanization": "ounwan",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://mediahub.seoul.go.kr/archives/2006903"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-naedonnaesan",
+    "lemma": "내돈내산",
+    "senseId": "mz-naedonnaesan-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "bought with my own money (not sponsored)"
+    ],
+    "nuance": "Short for 내 돈 주고 내가 산 것. Used in reviews to say nobody paid you to write it. Common in blogs and online reviews.",
+    "romanization": "naedonnaesan",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.yugacrew.com/crewletter/korean-slang-meanings"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-kkuankku",
+    "lemma": "꾸안꾸",
+    "senseId": "mz-kkuankku-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "effortlessly stylish (put together without looking like you tried)"
+    ],
+    "nuance": "Short for 꾸민 듯 안 꾸민 듯. Praise for a natural, easy-looking style of clothes or makeup. Casual, common in fashion talk.",
+    "romanization": "kkuankku",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.yugacrew.com/crewletter/korean-slang-meanings"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-kingbatda",
+    "lemma": "킹받다",
+    "senseId": "mz-kingbatda-1",
+    "level": "intermediate",
+    "pos": "verb",
+    "meaningsEn": [
+      "to be really annoyed (in a funny, exaggerated way)"
+    ],
+    "nuance": "From 열받다 (to get mad), with 'king' making it stronger. Said half-jokingly about small annoyances. Only with close friends: it sounds rude to elders or at work.",
+    "romanization": "kingbatda",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://maily.so/trendaword/posts/w6ov21jmrk5",
+      "usage:https://www.yugacrew.com/crewletter/korean-slang-meanings"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-gungnul",
+    "lemma": "국룰",
+    "senseId": "mz-gungnul-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "an unwritten rule everyone follows; 'the usual thing'"
+    ],
+    "nuance": "국민 (the whole nation) + 룰 (rule): something everyone just does, like cup ramen after swimming. Casual and playful.",
+    "romanization": "gungnul",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.yugacrew.com/crewletter/korean-slang-meanings"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-jeommechu",
+    "lemma": "점메추",
+    "senseId": "mz-jeommechu-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "lunch menu recommendation (asked for in a chat)"
+    ],
+    "nuance": "Short for 점심 메뉴 추천. People post just '점메추' in group chats when they can't decide what to eat; 저메추 is the dinner version. Casual.",
+    "romanization": "jeommechu",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.yugacrew.com/crewletter/korean-slang-meanings"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-eoljuka",
+    "lemma": "얼죽아",
+    "senseId": "mz-eoljuka-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "someone who drinks iced coffee even in freezing weather"
+    ],
+    "nuance": "Short for 얼어 죽어도 아이스 아메리카노, 'iced americano even if I freeze to death'. Said playfully about yourself or friends.",
+    "romanization": "eoljuka",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.yugacrew.com/crewletter/korean-slang-meanings"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-utpeuda",
+    "lemma": "웃프다",
+    "senseId": "mz-utpeuda-1",
+    "level": "intermediate",
+    "pos": "adjective",
+    "meaningsEn": [
+      "funny and sad at the same time"
+    ],
+    "nuance": "웃기다 (funny) + 슬프다 (sad): a situation you laugh at even though it hurts a little. Casual, but common in everyday talk and even headlines.",
+    "romanization": "utpeuda",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.yugacrew.com/crewletter/korean-slang-meanings"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "wordId": "mz-jjinchin",
+    "lemma": "찐친",
+    "senseId": "mz-jjinchin-1",
+    "level": "intermediate",
+    "pos": "noun",
+    "meaningsEn": [
+      "a true close friend"
+    ],
+    "nuance": "찐 (from 진짜, real) + 친구 (friend): a friend you are really close to, not just someone you know. Casual; fine in everyday talk.",
+    "romanization": "jjinchin",
+    "course": "mz",
+    "sourceRefs": [
+      "draft:claude-2026-12-16",
+      "usage:https://www.insight.co.kr/news/301716",
+      "usage:https://www.yugacrew.com/yugawiki/%EC%B0%90%EC%B9%9C"
+    ],
+    "license": "Original sentences written for Korvoca; no lyrics, fan posts or artist quotes are used",
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  }
+]

@@ -317,8 +317,11 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
       });
     },
 
-    /** At most one unfinished session per date; asking again returns it. */
-    async start(type: Session['type'], count = 0): Promise<StartResult> {
+    /**
+     * At most one unfinished session per date; asking again returns it. A K-pop or MZ mini lesson (D-065) is the
+     * one expression `wordId` names.
+     */
+    async start(type: Session['type'], count = 0, wordId?: string): Promise<StartResult> {
       const s = await settings();
       const fsrs = await scheduler;
       return db.transaction('rw', [db.sessions, db.dailyUsage, db.wordStates, db.favorites], async (): Promise<StartResult> => {
@@ -327,10 +330,11 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         const open = active.find((x) => x.learningDate === date);
         if (open) return { session: open };
         // Free: today's words and the lessons (D-060, D-062). Extra and saved-word study are paid (D-019, D-028).
-        const course = type === 'fanLesson' ? 'kpop-fan' : type === 'videoLesson' ? 'v-drive' : undefined;
+        const course = type === 'fanLesson' ? 'kpop-fan' : type === 'mzLesson' ? 'mz' : type === 'videoLesson' ? 'v-drive' : undefined;
         const fan = !!course;
+        const mini = type === 'fanLesson' || type === 'mzLesson';
         if (type !== 'daily' && !fan && s.plan !== 'paid') return { reason: 'locked' };
-        const fanWords = content.vocabulary.filter((v) => v.course === course);
+        const fanWords = content.vocabulary.filter((v) => v.course === course && (!wordId || v.wordId === wordId));
         const saved = new Set((await db.favorites.toArray()).map((f) => f.wordId));
 
         const usage = await usageOf(date, s.dailyGoal);
@@ -371,7 +375,9 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
           // Another day, another sentence: take the one after the last shown.
           const last = states.find((w) => w.wordId === wordId)?.lastQuestionId;
           const index = mine.findIndex((q) => q.questionId === last);
-          return { wordId, questionId: mine[(index + 1) % mine.length]!.questionId };
+          // A mini lesson (D-065) goes on through the expression's other sentences as practice, like the video lesson.
+          const order = mine.map((_, k) => mine[(index + 1 + k) % mine.length]!).slice(0, mini ? mine.length : 1);
+          return order.map((q, k) => ({ wordId, questionId: q.questionId, ...(k > 0 && { practice: true as const }) }));
         });
         const session: Session = {
           sessionId: crypto.randomUUID(),
@@ -406,7 +412,7 @@ export function createStudy(db: KorvocaDb, content: Content, now: () => Date = (
         if (!charged) return 'limit';
         await db.dailyUsage.put(charged);
         // The lessons are about writing the expression yourself (D-060); the learner can still switch method.
-        const lesson = session.type === 'fanLesson' || session.type === 'videoLesson';
+        const lesson = session.type === 'fanLesson' || session.type === 'mzLesson' || session.type === 'videoLesson';
         return repo.saveSession(openItem(session, lesson ? 'typing' : s.inputMode));
       });
     },

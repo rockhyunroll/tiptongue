@@ -1,0 +1,864 @@
+[
+  {
+    "questionId": "mz-gatsaeng-1",
+    "wordId": "mz-gatsaeng",
+    "senseId": "mz-gatsaeng-1",
+    "type": "sentence",
+    "koreanText": "올해는 일찍 일어나고 운동하면서 {{blank}} 살 거예요.",
+    "englishText": "This year I'll wake up early, work out and live a productive life.",
+    "targetHighlight": "a productive life",
+    "expectedAnswer": "갓생",
+    "acceptedAnswers": [],
+    "distractors": [
+      "인생",
+      "생활",
+      "하루"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "a productive, well-lived life (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-gatsaeng-2",
+    "wordId": "mz-gatsaeng",
+    "senseId": "mz-gatsaeng-1",
+    "type": "dialogue",
+    "koreanText": "가: 요즘 매일 아침 6시에 일어나서 책 읽어요.\n나: 와, 완전 {{blank}}이네요!",
+    "englishText": "A: These days I get up at 6 every morning and read.\nB: Wow, that's a really productive life!",
+    "targetHighlight": "productive life",
+    "expectedAnswer": "갓생",
+    "acceptedAnswers": [],
+    "distractors": [
+      "인생",
+      "모범생",
+      "일상"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "a productive, well-lived life (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-gatsaeng-3",
+    "wordId": "mz-gatsaeng",
+    "senseId": "mz-gatsaeng-1",
+    "type": "sentence",
+    "koreanText": "{{blank}}을 사는 사람들의 하루 루틴 영상을 자주 봐요.",
+    "englishText": "I often watch daily routine videos of people living a productive life.",
+    "targetHighlight": "a productive life",
+    "expectedAnswer": "갓생",
+    "acceptedAnswers": [],
+    "distractors": [
+      "인생",
+      "생활",
+      "시간"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "a productive, well-lived life (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-ounwan-1",
+    "wordId": "mz-ounwan",
+    "senseId": "mz-ounwan-1",
+    "type": "sentence",
+    "koreanText": "운동 끝나고 거울 셀카를 찍어서 {{blank}}이라고 올렸어요.",
+    "englishText": "After my workout I took a mirror selfie and posted it as 'workout done today'.",
+    "targetHighlight": "workout done today",
+    "expectedAnswer": "오운완",
+    "acceptedAnswers": [],
+    "distractors": [
+      "운동",
+      "출근",
+      "퇴근"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "workout done today (noun, social media)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-ounwan-2",
+    "wordId": "mz-ounwan",
+    "senseId": "mz-ounwan-1",
+    "type": "dialogue",
+    "koreanText": "가: 오늘도 헬스장 갔어요?\n나: 네, 방금 {{blank}}! 이제 집에 가요.",
+    "englishText": "A: Did you go to the gym today too?\nB: Yes, workout done for today! Heading home now.",
+    "targetHighlight": "workout done for today",
+    "expectedAnswer": "오운완",
+    "acceptedAnswers": [],
+    "distractors": [
+      "출근",
+      "퇴근",
+      "등교"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "workout done today (noun, social media)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-ounwan-3",
+    "wordId": "mz-ounwan",
+    "senseId": "mz-ounwan-1",
+    "type": "sentence",
+    "koreanText": "친구들이 매일 {{blank}} 사진을 올려서 저도 운동을 시작했어요.",
+    "englishText": "My friends post workout-done photos every day, so I started exercising too.",
+    "targetHighlight": "workout-done",
+    "expectedAnswer": "오운완",
+    "acceptedAnswers": [],
+    "distractors": [
+      "여행",
+      "음식",
+      "셀카"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "workout done today (noun, social media)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-naedonnaesan-1",
+    "wordId": "mz-naedonnaesan",
+    "senseId": "mz-naedonnaesan-1",
+    "type": "sentence",
+    "koreanText": "이 리뷰는 협찬이 아니라 {{blank}} 후기예요.",
+    "englishText": "This review isn't sponsored. It's about something I bought with my own money.",
+    "targetHighlight": "bought with my own money",
+    "expectedAnswer": "내돈내산",
+    "acceptedAnswers": [],
+    "distractors": [
+      "무료",
+      "광고",
+      "선물"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "bought with my own money (noun, reviews)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-naedonnaesan-2",
+    "wordId": "mz-naedonnaesan",
+    "senseId": "mz-naedonnaesan-1",
+    "type": "dialogue",
+    "koreanText": "가: 그 가방 선물 받은 거예요?\n나: 아니요, {{blank}}이에요. 한 달 동안 돈 모았어요.",
+    "englishText": "A: Was that bag a gift?\nB: No, I bought it with my own money. I saved for a month.",
+    "targetHighlight": "bought it with my own money",
+    "expectedAnswer": "내돈내산",
+    "acceptedAnswers": [],
+    "distractors": [
+      "선물",
+      "협찬",
+      "할인"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "bought with my own money (noun, reviews)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-naedonnaesan-3",
+    "wordId": "mz-naedonnaesan",
+    "senseId": "mz-naedonnaesan-1",
+    "type": "sentence",
+    "koreanText": "광고 말고 {{blank}} 후기만 믿고 사요.",
+    "englishText": "I only trust reviews from people who paid for it themselves, not ads.",
+    "targetHighlight": "paid for it themselves",
+    "expectedAnswer": "내돈내산",
+    "acceptedAnswers": [],
+    "distractors": [
+      "무료",
+      "협찬",
+      "인기"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "bought with my own money (noun, reviews)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-kkuankku-1",
+    "wordId": "mz-kkuankku",
+    "senseId": "mz-kkuankku-1",
+    "type": "sentence",
+    "koreanText": "오늘은 청바지에 흰 티로 {{blank}} 스타일로 입었어요.",
+    "englishText": "Today I went for an effortless look with jeans and a white T-shirt.",
+    "targetHighlight": "effortless look",
+    "expectedAnswer": "꾸안꾸",
+    "acceptedAnswers": [],
+    "distractors": [
+      "정장",
+      "파티",
+      "운동"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "effortlessly stylish (noun, fashion slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-kkuankku-2",
+    "wordId": "mz-kkuankku",
+    "senseId": "mz-kkuankku-1",
+    "type": "dialogue",
+    "koreanText": "가: 오늘 옷 진짜 예쁘다. 신경 많이 썼어?\n나: 아니, 그냥 {{blank}}로 입었어.",
+    "englishText": "A: Your outfit looks really nice today. Did you put a lot of thought into it?\nB: No, I just went effortless.",
+    "targetHighlight": "effortless",
+    "expectedAnswer": "꾸안꾸",
+    "acceptedAnswers": [],
+    "distractors": [
+      "파자마",
+      "레트로",
+      "코스프레"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "effortlessly stylish (noun, fashion slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-kkuankku-3",
+    "wordId": "mz-kkuankku",
+    "senseId": "mz-kkuankku-1",
+    "type": "sentence",
+    "koreanText": "자연스러운 {{blank}} 메이크업 방법을 알려 줄게요.",
+    "englishText": "I'll show you how to do natural, effortless makeup.",
+    "targetHighlight": "effortless",
+    "expectedAnswer": "꾸안꾸",
+    "acceptedAnswers": [],
+    "distractors": [
+      "파티",
+      "무대",
+      "결혼식"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "effortlessly stylish (noun, fashion slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-kingbatda-1",
+    "wordId": "mz-kingbatda",
+    "senseId": "mz-kingbatda-1",
+    "type": "dialogue",
+    "koreanText": "가: 내가 마지막 남은 치킨 먹었어.\n나: 아, 진짜 {{blank}}!",
+    "englishText": "A: I ate the last piece of chicken.\nB: Ugh, that's so annoying!",
+    "targetHighlight": "so annoying",
+    "expectedAnswer": "킹받네",
+    "acceptedAnswers": [
+      "킹받아"
+    ],
+    "distractors": [
+      "웃기네",
+      "배고파",
+      "졸려"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "킹받네요",
+      "킹받아요"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to be really annoyed, jokingly (verb, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "Close! Between friends, the casual ending sounds more natural here."
+    }
+  },
+  {
+    "questionId": "mz-kingbatda-2",
+    "wordId": "mz-kingbatda",
+    "senseId": "mz-kingbatda-1",
+    "type": "dialogue",
+    "koreanText": "가: 게임 어떻게 됐어?\n나: 한 판만 더 이기면 됐는데 져서 완전 {{blank}}.",
+    "englishText": "A: How did the game go?\nB: I needed just one more win and lost. I'm so annoyed.",
+    "targetHighlight": "so annoyed",
+    "expectedAnswer": "킹받아",
+    "acceptedAnswers": [
+      "킹받네"
+    ],
+    "distractors": [
+      "배고파",
+      "신나",
+      "졸려"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "킹받아요",
+      "킹받네요"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to be really annoyed, jokingly (verb, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "Close! Between friends, the casual ending sounds more natural here."
+    }
+  },
+  {
+    "questionId": "mz-kingbatda-3",
+    "wordId": "mz-kingbatda",
+    "senseId": "mz-kingbatda-1",
+    "type": "sentence",
+    "koreanText": "친구가 보낸 {{blank}} 표정 이모티콘을 보고 웃음이 터졌어요.",
+    "englishText": "I burst out laughing at the annoyingly smug face emoji my friend sent.",
+    "targetHighlight": "annoyingly smug",
+    "expectedAnswer": "킹받는",
+    "acceptedAnswers": [],
+    "distractors": [
+      "귀여운",
+      "슬픈",
+      "예쁜"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "킹받아"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "to be really annoyed, jokingly (verb, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-gungnul-1",
+    "wordId": "mz-gungnul",
+    "senseId": "mz-gungnul-1",
+    "type": "sentence",
+    "koreanText": "수영하고 나서 컵라면 먹는 건 {{blank}}이죠.",
+    "englishText": "Eating cup ramen after swimming is an unwritten rule, right?",
+    "targetHighlight": "unwritten rule",
+    "expectedAnswer": "국룰",
+    "acceptedAnswers": [],
+    "distractors": [
+      "비밀",
+      "약속",
+      "농담"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "an unwritten rule everyone follows (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-gungnul-2",
+    "wordId": "mz-gungnul",
+    "senseId": "mz-gungnul-1",
+    "type": "dialogue",
+    "koreanText": "가: 생일에는 미역국 먹어야지.\n나: 맞아, 그건 {{blank}}이지.",
+    "englishText": "A: You've got to have seaweed soup on your birthday.\nB: Right, that's the rule everyone follows.",
+    "targetHighlight": "the rule everyone follows",
+    "expectedAnswer": "국룰",
+    "acceptedAnswers": [],
+    "distractors": [
+      "비밀",
+      "약속",
+      "농담"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "an unwritten rule everyone follows (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-gungnul-3",
+    "wordId": "mz-gungnul",
+    "senseId": "mz-gungnul-1",
+    "type": "sentence",
+    "koreanText": "노래방에서 마지막 곡은 다 같이 부르는 게 우리 반 {{blank}}이에요.",
+    "englishText": "In our class, the unwritten rule is that everyone sings the last song together at karaoke.",
+    "targetHighlight": "unwritten rule",
+    "expectedAnswer": "국룰",
+    "acceptedAnswers": [],
+    "distractors": [
+      "비밀",
+      "약속",
+      "농담"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "an unwritten rule everyone follows (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-jeommechu-1",
+    "wordId": "mz-jeommechu",
+    "senseId": "mz-jeommechu-1",
+    "type": "dialogue",
+    "koreanText": "가: 배고픈데 뭐 먹을지 모르겠어. {{blank}} 좀!\n나: 김치찌개 어때?",
+    "englishText": "A: I'm hungry but can't decide what to eat. Lunch recommendations, please!\nB: How about kimchi stew?",
+    "targetHighlight": "Lunch recommendations",
+    "expectedAnswer": "점메추",
+    "acceptedAnswers": [],
+    "distractors": [
+      "저메추",
+      "도움",
+      "연락"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "점심 메뉴 추천"
+    ],
+    "hintData": {
+      "meaning": "lunch menu recommendation (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-jeommechu-2",
+    "wordId": "mz-jeommechu",
+    "senseId": "mz-jeommechu-1",
+    "type": "sentence",
+    "koreanText": "회사 단톡방에 {{blank}} 글을 올렸더니 답이 쏟아졌어요.",
+    "englishText": "I asked for lunch menu recommendations in the work group chat, and answers poured in.",
+    "targetHighlight": "lunch menu recommendations",
+    "expectedAnswer": "점메추",
+    "acceptedAnswers": [],
+    "distractors": [
+      "저메추",
+      "공지",
+      "질문"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "점심 메뉴 추천"
+    ],
+    "hintData": {
+      "meaning": "lunch menu recommendation (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-jeommechu-3",
+    "wordId": "mz-jeommechu",
+    "senseId": "mz-jeommechu-1",
+    "type": "sentence",
+    "koreanText": "12시가 되자 친구가 또 {{blank}}를 부탁했어요.",
+    "englishText": "When it hit 12, my friend asked for a lunch menu recommendation again.",
+    "targetHighlight": "lunch menu recommendation",
+    "expectedAnswer": "점메추",
+    "acceptedAnswers": [],
+    "distractors": [
+      "저메추",
+      "커피",
+      "숙제"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "점심 메뉴 추천"
+    ],
+    "hintData": {
+      "meaning": "lunch menu recommendation (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-eoljuka-1",
+    "wordId": "mz-eoljuka",
+    "senseId": "mz-eoljuka-1",
+    "type": "sentence",
+    "koreanText": "저는 {{blank}}라서 한겨울에도 아이스 아메리카노만 마셔요.",
+    "englishText": "I'm an iced-coffee-all-year person, so I only drink iced americanos even in midwinter.",
+    "targetHighlight": "an iced-coffee-all-year person",
+    "expectedAnswer": "얼죽아",
+    "acceptedAnswers": [],
+    "distractors": [
+      "바리스타",
+      "초보",
+      "부자"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "iced coffee even in freezing weather (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-eoljuka-2",
+    "wordId": "mz-eoljuka",
+    "senseId": "mz-eoljuka-1",
+    "type": "dialogue",
+    "koreanText": "가: 밖에 영하 10도인데 아이스를 시켰어?\n나: 응, 나는 {{blank}}니까.",
+    "englishText": "A: It's minus 10 outside and you ordered iced?\nB: Yeah, I drink iced no matter how cold it is.",
+    "targetHighlight": "drink iced no matter how cold it is",
+    "expectedAnswer": "얼죽아",
+    "acceptedAnswers": [],
+    "distractors": [
+      "바리스타",
+      "초보",
+      "부자"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "iced coffee even in freezing weather (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-eoljuka-3",
+    "wordId": "mz-eoljuka",
+    "senseId": "mz-eoljuka-1",
+    "type": "sentence",
+    "koreanText": "우리 팀에는 {{blank}}가 많아서 겨울에도 얼음이 빨리 떨어져요.",
+    "englishText": "Our team has lots of iced-coffee-in-any-weather people, so we run out of ice fast even in winter.",
+    "targetHighlight": "iced-coffee-in-any-weather people",
+    "expectedAnswer": "얼죽아",
+    "acceptedAnswers": [],
+    "distractors": [
+      "바리스타",
+      "초보",
+      "부자"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "iced coffee even in freezing weather (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-utpeuda-1",
+    "wordId": "mz-utpeuda",
+    "senseId": "mz-utpeuda-1",
+    "type": "sentence",
+    "koreanText": "시험 공부를 열심히 했는데 시험 날짜를 잘못 알았어요. 진짜 {{blank}}.",
+    "englishText": "I studied hard for the exam, but I had the date wrong. It's honestly funny and sad.",
+    "targetHighlight": "funny and sad",
+    "expectedAnswer": "웃퍼요",
+    "acceptedAnswers": [
+      "웃픕니다"
+    ],
+    "distractors": [
+      "슬퍼요",
+      "웃겨요",
+      "기뻐요"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "웃프다",
+      "웃퍼"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "funny and sad at once (adjective)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "The word is right, but match the polite style of this conversation."
+    }
+  },
+  {
+    "questionId": "mz-utpeuda-2",
+    "wordId": "mz-utpeuda",
+    "senseId": "mz-utpeuda-1",
+    "type": "dialogue",
+    "koreanText": "가: 다이어트 시작한 날에 회식이 잡혔어.\n나: 아, 그거 좀 {{blank}}.",
+    "englishText": "A: On the day I started my diet, a team dinner got scheduled.\nB: Oh, that's kind of funny and sad.",
+    "targetHighlight": "funny and sad",
+    "expectedAnswer": "웃프다",
+    "acceptedAnswers": [
+      "웃프네",
+      "웃퍼"
+    ],
+    "distractors": [
+      "무섭다",
+      "기쁘다",
+      "졸리다"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "웃퍼요"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "funny and sad at once (adjective)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1,
+    "feedbackByError": {
+      "inflection": "Close! Between friends, the casual ending sounds more natural here."
+    }
+  },
+  {
+    "questionId": "mz-utpeuda-3",
+    "wordId": "mz-utpeuda",
+    "senseId": "mz-utpeuda-1",
+    "type": "sentence",
+    "koreanText": "월급날인데 카드값이 다 빠져나가서 {{blank}} 상황이에요.",
+    "englishText": "It's payday, but my card bill took all of it, so it's a funny-but-sad situation.",
+    "targetHighlight": "funny-but-sad",
+    "expectedAnswer": "웃픈",
+    "acceptedAnswers": [],
+    "distractors": [
+      "무서운",
+      "기쁜",
+      "졸린"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [
+      "웃퍼요",
+      "웃프다"
+    ],
+    "synonymAnswers": [],
+    "hintData": {
+      "meaning": "funny and sad at once (adjective)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-jjinchin-1",
+    "wordId": "mz-jjinchin",
+    "senseId": "mz-jjinchin-1",
+    "type": "sentence",
+    "koreanText": "말 안 해도 제 기분을 아는 걸 보면 역시 {{blank}}이에요.",
+    "englishText": "They know how I feel without me saying anything. That's a true friend.",
+    "targetHighlight": "a true friend",
+    "expectedAnswer": "찐친",
+    "acceptedAnswers": [],
+    "distractors": [
+      "이웃",
+      "선생님",
+      "동생"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "절친",
+      "베프"
+    ],
+    "hintData": {
+      "meaning": "a true close friend (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-jjinchin-2",
+    "wordId": "mz-jjinchin",
+    "senseId": "mz-jjinchin-1",
+    "type": "dialogue",
+    "koreanText": "가: 둘이 언제부터 친했어요?\n나: 초등학교 때부터 {{blank}}이었어요.",
+    "englishText": "A: Since when have you two been close?\nB: We've been true close friends since elementary school.",
+    "targetHighlight": "true close friends",
+    "expectedAnswer": "찐친",
+    "acceptedAnswers": [],
+    "distractors": [
+      "이웃",
+      "동생",
+      "반장"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "절친",
+      "베프"
+    ],
+    "hintData": {
+      "meaning": "a true close friend (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  },
+  {
+    "questionId": "mz-jjinchin-3",
+    "wordId": "mz-jjinchin",
+    "senseId": "mz-jjinchin-1",
+    "type": "sentence",
+    "koreanText": "{{blank}}이랑 여행 가면 아무것도 안 해도 재미있어요.",
+    "englishText": "When I travel with my true close friend, it's fun even doing nothing.",
+    "targetHighlight": "true close friend",
+    "expectedAnswer": "찐친",
+    "acceptedAnswers": [],
+    "distractors": [
+      "이웃",
+      "동생",
+      "가족"
+    ],
+    "tenseErrors": [],
+    "inflectionErrors": [],
+    "synonymAnswers": [
+      "절친",
+      "베프"
+    ],
+    "hintData": {
+      "meaning": "a true close friend (noun, slang)"
+    },
+    "sourceRefs": [
+      "draft:claude-2026-12-16"
+    ],
+    "reviewStatus": "draft",
+    "contentVersion": 1
+  }
+]

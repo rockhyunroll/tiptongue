@@ -21,10 +21,14 @@ type Problem = 'stale' | 'save' | 'limit' | 'missing' | null;
  * A different session id mounts a fresh screen, so nothing of the previous session (state, queued saves,
  * audio) can reach the new one. React would otherwise reuse the component across history moves.
  */
-// How many expressions the fan lesson has (D-060), to say when a session holds fewer.
-const fanSize = study.content.vocabulary.filter((v) => v.course === 'kpop-fan').length;
-// The video lesson (D-062) exists only in VITE_VIDEOS=1 builds; the submission build drops its player.
-const VIDEOS = import.meta.env.VITE_VIDEOS === '1';
+// A mini lesson's title (D-065): the course and the lesson's number, never the Korean expression it asks for.
+const COURSES = { fanLesson: ['K-pop Fan Korean', 'kpop-fan'], mzLesson: ['MZ Korean', 'mz'] } as const;
+function lessonTitle(type: Session['type'], wordId: string) {
+  if (type !== 'fanLesson' && type !== 'mzLesson') return null;
+  const [name, course] = COURSES[type];
+  const n = study.content.vocabulary.filter((v) => v.course === course).findIndex((v) => v.wordId === wordId) + 1;
+  return n ? `${name} · Lesson ${n}` : name;
+}
 
 /** Once the on-screen keyboard is open, puts the sentence at the top of what is still visible (D-063). */
 function keepInView(el: HTMLElement | null) {
@@ -36,6 +40,10 @@ function keepInView(el: HTMLElement | null) {
 
 export function StudyPage() {
   const { sessionId } = useParams();
+  // Opened from a scrolled list (the Lessons screen): start at the top, as a new screen does.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [sessionId]);
   return <Study key={sessionId} sessionId={sessionId!} />;
 }
 
@@ -207,9 +215,8 @@ function Study({ sessionId }: { sessionId: string }) {
               </p>
             )}
             <p className="text-slate-600">
-              You completed {session.target} {session.type === 'fanLesson' || session.type === 'videoLesson' ? 'expression' : 'word'}
-              {session.target === 1 ? '' : 's'}
-              {session.type === 'fanLesson' && session.target < fanSize && ` of the lesson’s ${fanSize}`}.
+              You completed {session.target} {session.type === 'fanLesson' || session.type === 'mzLesson' || session.type === 'videoLesson' ? 'expression' : 'word'}
+              {session.target === 1 ? '' : 's'}.
             </p>
           </div>
           <Link to="/" className="btn btn-primary block">Back to Home</Link>
@@ -336,7 +343,7 @@ function Study({ sessionId }: { sessionId: string }) {
               {done}/{session.target}
             </span>
             {/* The video lesson's title sits in the header to leave room for the video and the answer (D-063). */}
-            {VIDEOS && compact && (
+            {compact && (
               <p data-testid="lesson-title" className="text-center text-xs font-bold text-slate-600">
                 Korean on the road · V’s Drive Vlog
                 {item.practice && <span className="block font-semibold">Now use it in a new situation (practice)</span>}
@@ -356,18 +363,14 @@ function Study({ sessionId }: { sessionId: string }) {
             </div>
           </details>
         </header>
-        {session.type === 'fanLesson' && (
+        {lessonTitle(session.type, item.wordId) && (
           <p data-testid="lesson-title" className="-mt-2 text-center text-sm font-bold text-slate-600">
-            K-pop Fan Korean · How I became a fan
-            {session.target < fanSize && (
-              <span className="block text-xs font-semibold">
-                {session.target} of the lesson’s {fanSize} expressions this time
-              </span>
-            )}
+            {lessonTitle(session.type, item.wordId)}
+            {item.practice && <span className="block text-xs font-semibold">Now use it in a new situation (practice)</span>}
           </p>
         )}
 
-        {VIDEOS && question.clip && <OriginalClip key={question.questionId} clip={question.clip} />}
+        {question.clip && <OriginalClip key={question.questionId} clip={question.clip} />}
 
         <div ref={card} className={`study-card ${compact ? 'scroll-mt-2 py-3!' : 'mt-3 py-5!'} ${finished && right ? 'ok' : ''}`}>
           {/* A missed or hinted word comes back in this session; its long-term date is not the news here. */}
