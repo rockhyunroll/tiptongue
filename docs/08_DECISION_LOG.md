@@ -884,3 +884,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 미결 사항: 로고 적용 요청이 있었으나 tiptongue-logo/LOGO.md를 프로젝트와 사용자 폴더에서 찾지 못했다.
 영향을 받는 문서 및 코드: index.html, vite.config.ts, src/features/home/Home.tsx, onboarding/Onboarding.tsx, profile/Simulated.tsx, profile/YourData.tsx, report/Report.tsx, demo/DemoPanel.tsx, tests/e2e/regressions.spec.ts, smoke.spec.ts
 확인자: 사용자
+
+날짜: 2026-12-16
+결정 ID: D-075
+상태: 결정 (사용자), 구현 (로컬)
+결정 내용: 사용자가 준 로고(tiptongue-logo.zip, LOGO.md)의 밝은 배경용 SVG를 src/assets/에 넣어 쓴다. 앱에는 화면 공통 헤더가 없어서, 홈 상단 오른쪽(헤더 자리)에 높이 24px로 넣었다. 첫 화면(Welcome) 제목은 글자 대신 높이 64px 로고다. PC 시연 패널 제목도 로고(40px)다. 로고는 각 화면의 h1이고 대체 텍스트는 'Tiptongue'다. LOGO.md대로 높이만 지정하고 비율은 유지한다. 320px 화면에서도 최소 높이 20px 아래로 줄지 않게 했다(24px, 가로 스크롤 없음). 홈의 하늘 배경 위에서는 흰 반투명 바탕을 깔았다. 압축 파일과 압축을 푼 tiptongue-logo/ 폴더는 사용자 자료라 커밋하지 않았다.
+영향을 받는 문서 및 코드: src/assets/tiptongue-logo-light-bg.svg(신규), src/features/home/Home.tsx, home/StairWorld.tsx, onboarding/Onboarding.tsx, demo/DemoPanel.tsx
+확인자: 사용자

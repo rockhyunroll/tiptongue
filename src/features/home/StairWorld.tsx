@@ -15,11 +15,12 @@ const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce
  * The stair world on Home (docs/13 4). Climbs from `from` to `to` once, then calls onDone (also on Skip).
  * With reduced motion the result is shown at once. The rest of the screen stays usable meanwhile.
  */
-export function StairWorld({ from, to, onDone, topLeft, children }: {
+export function StairWorld({ from, to, onDone, topLeft, topRight, children }: {
   from: number;
   to: number;
   onDone: () => void;
   topLeft: ReactNode;
+  topRight?: ReactNode;
   /** Floated at the bottom of the world (D-034). */
   children: ReactNode;
 }) {
@@ -86,6 +87,7 @@ export function StairWorld({ from, to, onDone, topLeft, children }: {
           {/* Says what the side gauge counts toward (D-071). */}
           {next && <p className="hud mt-1 text-xs">{next.from - shown} to {next.name}</p>}
         </div>
+        <div className="justify-self-end">{topRight}</div>
       </div>
       {next && (
         <div className="absolute top-28 right-3 bottom-52 flex w-9 flex-col items-center gap-1 rounded-full bg-white/85 py-2 text-xs font-extrabold text-slate-600">

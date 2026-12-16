@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
 import type { UserSettings } from '../../data/types';
 import { records, study } from '../app-study';
+import logo from '../../assets/tiptongue-logo-light-bg.svg';
 
 /** Presenter's guide beside the PC phone frame (D-072), in Korean for the Korean audience (D-073). Hidden on phones by
  * index.css; it changes nothing the app does. No Korean study words here, so a step never looks like an answer card. */
@@ -43,7 +44,7 @@ export function DemoPanel() {
     <div className="space-y-5">
       <header className="space-y-1.5">
         <p className="text-xs font-bold tracking-wide text-primary">TIPTONGUE 시연</p>
-        <p className="text-3xl font-extrabold">Tiptongue</p>
+        <img src={logo} alt="Tiptongue" className="h-10 w-auto" />
         <p className="text-sm text-slate-600">K-pop 팬을 위한 한국어 학습 앱. 실제 문장에 단어를 직접 넣고, 틀린 이유를 바로 알려 줍니다.</p>
       </header>
 

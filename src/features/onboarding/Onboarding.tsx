@@ -10,6 +10,7 @@ import { onboarding, study } from '../app-study';
 import { AnswerArea, entryFor } from '../study/AnswerArea';
 import { ModeTabs } from '../study/ModeTabs';
 import { Sentence, Translation } from '../study/Question';
+import logo from '../../assets/tiptongue-logo-light-bg.svg';
 
 // Setup (docs/12 6): welcome → level → input methods → daily goal → Home.
 // Nothing here writes study records; only settings are saved.
@@ -67,7 +68,9 @@ export function Welcome() {
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-4 p-6 text-center">
       <Mascot className="h-40" />
-      <h1 className="text-4xl font-bold text-ink">Tiptongue</h1>
+      <h1>
+        <img src={logo} alt="Tiptongue" className="mx-auto h-16 w-auto" />
+      </h1>
       <p className="text-lg">
         Climb the stairs,
         <br />
