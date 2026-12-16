@@ -32,13 +32,13 @@ test('manifest and icons load, and the app reopens offline', async ({ page, cont
 test('the demo guide sits beside the phone frame on a wide PC screen only, and its steps open screens (D-072)', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const guide = page.getByRole('complementary', { name: 'Demo guide' });
+  const guide = page.getByRole('complementary', { name: '시연 안내' });
   await expect(guide).toBeVisible();
-  await guide.getByRole('button', { name: /^6 Progress/ }).click();
+  await guide.getByRole('button', { name: /^6 학습 기록/ }).click();
   await expect(page).toHaveURL(/\/report$/);
   await expect(page.getByRole('heading', { name: 'Report' })).toBeVisible();
-  await guide.getByRole('button', { name: /Member tier/ }).click(); // reloads with the simulated plan
-  await expect(guide.getByRole('button', { name: /Member tier/ })).toHaveAttribute('aria-pressed', 'true');
+  await guide.getByRole('button', { name: /멤버십/ }).click(); // reloads with the simulated plan
+  await expect(guide.getByRole('button', { name: /멤버십/ })).toHaveAttribute('aria-pressed', 'true');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(guide).toBeHidden();
 });

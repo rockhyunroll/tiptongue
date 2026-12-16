@@ -175,8 +175,8 @@
 #demo-panel {
   display: none;
 }
-/* shortcut: from 1300px, so a 1280px laptop shows the phone alone; lower it if the demo laptop is narrower. */
-@media (min-width: 1300px) and (min-height: 500px) {
+/* Shown from 1024px: room for the 390px phone, a gap and the 336px panel. */
+@media (min-width: 1024px) and (min-height: 500px) {
   body {
     grid-auto-flow: column;
     justify-content: center;
