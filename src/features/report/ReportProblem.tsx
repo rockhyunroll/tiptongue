@@ -26,7 +26,7 @@ export function ReportProblem({ wordId, questionId }: { wordId: string; question
     }
   }
   return (
-    <details className="rounded-lg border border-slate-300 p-2">
+    <details className="card py-0!">
       <summary>Report a problem</summary>
       <fieldset className="mt-2 space-y-1">
         <legend className="text-sm">What looks wrong?</legend>

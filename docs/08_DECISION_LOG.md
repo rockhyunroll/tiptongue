@@ -855,3 +855,10 @@ https://open-spaced-repetition.github.io/ts-fsrs/
 결정 내용: 홈의 Start study 버튼만 진한 초록(#237a3b)으로 바꾼다. 다른 버튼과 공통 색(primary 파랑)은 그대로다. 홈 왼쪽의 설정(톱니) 버튼을 지웠다. 설정은 하단 바 Profile에서 연다. K-culture 화면의 레슨 막힘 안내를 'Finish your current session first.'로 줄였다.
 영향을 받는 문서 및 코드: src/features/home/Home.tsx, src/features/courses/Courses.tsx, tests/e2e/fan-lesson.spec.ts
 확인자: 사용자
+
+날짜: 2026-12-16
+결정 ID: D-071
+상태: 결정 (사용자: '초록 톤으로 통일, 전부 수정'), 구현 (로컬)
+결정 내용: 2차 점검 결과를 고친다. 1) 공통 행동 색(primary)을 계단 월드의 진한 초록(#237a3b)으로 바꿨다. 버튼, 탭, 스위치, 진행 막대, 빈칸, 복습 배지, 링크가 모두 초록이다. D-070의 Start study 전용 색은 공통 색으로 합쳤다. 2) 학습 화면에서 문장 카드를 남는 공간 가운데에 둔다(영상 레슨 제외). 3) 픽셀 아이콘은 7의 배수 크기(14px, 21px)로만 그려 칸이 고르다. 학습 메뉴의 ⋯도 픽셀 아이콘이다. 4) 요금제 표를 카드와 얇은 줄로 바꿨다. 뒤로 가기는 화면 아래 밑줄 링크 대신 화면 위 '‹ Profile', '‹ Words'다(낭독 이름은 'Back to …'). 세션 종료 화면의 밑줄 링크는 보조 버튼이다. 접는 항목(details)은 브라우저 삼각형 대신 오른쪽 꺾쇠를 쓴다. Report a problem은 카드 모양이다. 5) 단어 화면: 품사 첫 글자를 대문자로 쓰고, 예문 재생 버튼을 작은 스피커 버튼으로 바꿨다. 무료 플랜의 저장 안내는 예문 아래로 옮겼다. 6) 온보딩: 입력 방식 탭이 한 줄에 들어간다. 안내를 'Try each one on a practice sentence.'로 줄였다. 무료 목표는 카드가 아니라 큰 글자 문장이다. 7) 홈: 계단 수 아래에 '30 to Mt. Baekdu'처럼 다음 지역까지 남은 계단을 보인다. 'stairs' 글자를 키웠다. 8) 로그인 화면의 'Continue as guest'는 보조 버튼이다.
+영향을 받는 문서 및 코드: src/index.css, src/components/ui.tsx, src/App.tsx, src/features/home/Home.tsx, home/StairWorld.tsx, study/Study.tsx, study/ModeTabs.tsx, words/Words.tsx, onboarding/Onboarding.tsx, profile/Simulated.tsx, profile/Sources.tsx, profile/YourData.tsx, report/Report.tsx, report/ReportProblem.tsx, courses/Courses.tsx, clips/Clips.tsx, clips/Lessons.tsx, study/OriginalClip.tsx
+확인자: 사용자 확인 필요 (실기기 화면)

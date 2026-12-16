@@ -79,9 +79,13 @@ export function StairWorld({ from, to, onDone, topLeft, children }: {
       />
       <div className="relative grid grid-cols-[1fr_auto_1fr] items-start">
         <div className="justify-self-start">{topLeft}</div>
-        <p data-testid="stairs" className="world-title text-3xl">
-          {shown}<span className="block text-sm"> stairs</span>
-        </p>
+        <div className="text-center">
+          <p data-testid="stairs" className="world-title text-3xl">
+            {shown}<span className="block text-base"> stairs</span>
+          </p>
+          {/* Says what the side gauge counts toward (D-071). */}
+          {next && <p className="hud mt-1 text-xs">{next.from - shown} to {next.name}</p>}
+        </div>
       </div>
       {next && (
         <div className="absolute top-28 right-3 bottom-52 flex w-9 flex-col items-center gap-1 rounded-full bg-white/85 py-2 text-xs font-extrabold text-slate-600">

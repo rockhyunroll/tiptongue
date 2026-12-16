@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Mascot, ProviderButton, SimNotice, type Provider } from '../../components/ui';
+import { BackLink, Button, Mascot, ProviderButton, SimNotice, type Provider } from '../../components/ui';
 import type { UserSettings } from '../../data/types';
 import { FREE_DAILY_WORDS } from '../../domain/learning/usage';
 import { study } from '../app-study';
@@ -8,11 +8,7 @@ import { study } from '../app-study';
 // Screen-only and simulated parts of Profile (docs/01, D-023). No field asks for an email, password or card:
 // nothing here may look like it collects real details.
 
-const back = (
-  <Link to="/profile" className="block underline">
-    Back to Profile
-  </Link>
-);
+const back = <BackLink to="/profile" label="Profile" />;
 
 export function Account() {
   const navigate = useNavigate();
@@ -25,7 +21,7 @@ export function Account() {
       <ProviderButton provider="apple" onClick={() => signIn('apple')} />
       <ProviderButton provider="google" onClick={() => signIn('google')} />
       {error && <p role="alert">{error}</p>}
-      <Link to="/profile" className="btn btn-primary block text-center">
+      <Link to="/profile" className="btn btn-plain block text-center">
         Continue as guest
       </Link>
       <SimNotice small>Demo: sign-in is simulated. No account is created; progress stays in this browser.</SimNotice>
@@ -60,21 +56,22 @@ export function Plans() {
     study.saveSettings({ plan: 'free' }).then(setSettings, () => setError('Could not change the plan.'));
   return (
     <div className="space-y-3">
+      {back}
       <h1 className="text-2xl font-bold">Plans</h1>
-      <table className="w-full text-left text-sm">
+      <table className="card w-full border-separate border-spacing-0 py-1! text-left text-sm">
         <thead>
-          <tr>
-            <th scope="col"></th>
-            <th scope="col">Free</th>
-            <th scope="col">Membership</th>
+          <tr className="text-xs text-ink-muted">
+            <th scope="col" className="py-2"></th>
+            <th scope="col" className="py-2">Free</th>
+            <th scope="col" className="py-2 text-primary">Membership</th>
           </tr>
         </thead>
         <tbody>
           {PLAN_ROWS.map(([name, free, paid]) => (
-            <tr key={name} className="border-t">
-              <th scope="row" className="py-2 font-normal">{name}</th>
-              <td>{free}</td>
-              <td>{paid}</td>
+            <tr key={name}>
+              <th scope="row" className="border-t border-hairline py-3 font-normal">{name}</th>
+              <td className="border-t border-hairline py-3">{free}</td>
+              <td className="border-t border-hairline py-3 font-semibold">{paid}</td>
             </tr>
           ))}
         </tbody>
@@ -96,7 +93,6 @@ export function Plans() {
       )}
       {error && <p role="alert">{error}</p>}
       <SimNotice small>Demo: there is no real subscription or payment.</SimNotice>
-      {back}
     </div>
   );
 }
@@ -164,6 +160,7 @@ const COATS = [
 export function Character() {
   return (
     <div className="space-y-3">
+      {back}
       <h1 className="text-2xl font-bold">Character</h1>
       <SimNotice>Coming later: the traveler's final look is decided in the design phase. Nothing here is saved.</SimNotice>
       <div role="group" aria-label="Raincoat colour (preview)" className="flex gap-3">
@@ -174,7 +171,6 @@ export function Character() {
           </div>
         ))}
       </div>
-      {back}
     </div>
   );
 }

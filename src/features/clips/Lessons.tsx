@@ -99,7 +99,7 @@ export function LessonPage() {
     return (
       <div className="space-y-3">
         <Link to="/clips" className="text-sm font-bold text-slate-600">
-          <PixelIcon icon={ICONS.prev} className="size-3" /> Shorts
+          <PixelIcon icon={ICONS.prev} className="size-3.5" /> Shorts
         </Link>
         <p role="alert">{NOT_SUPPORTED}</p>
       </div>
@@ -114,7 +114,7 @@ export function LessonPage() {
   return (
     <div className="space-y-3">
       <Link to="/clips" className="text-sm font-bold text-slate-600">
-        <PixelIcon icon={ICONS.prev} className="size-3" /> Shorts
+        <PixelIcon icon={ICONS.prev} className="size-3.5" /> Shorts
       </Link>
       <h1 lang="ko" className="truncate text-lg font-extrabold">
         {lesson.title}
@@ -180,7 +180,7 @@ function LessonCard({ q, position, onPlay, onNext }: { q: LessonQuestion; positi
         <hr className="my-4 border-t-2 border-dashed border-slate-200" />
         <Translation question={{ englishText: q.meaningEn, targetHighlight: q.answerEn }} highlight />
       </div>
-      <Button className="w-full" onClick={() => onPlay(q.start, q.end)}><PixelIcon icon={ICONS.play} className="size-3" /> Listen to this sentence</Button>
+      <Button className="w-full" onClick={() => onPlay(q.start, q.end)}><PixelIcon icon={ICONS.play} className="size-3.5" /> Listen to this sentence</Button>
       {done ? (
         <section role="status" className="sheet">
           <h2 className={`text-xl font-extrabold ${correct ? 'text-[#14804d]' : 'text-orange-700'}`}>{correct ? 'Correct!' : 'Not this time'}</h2>
@@ -192,7 +192,7 @@ function LessonCard({ q, position, onPlay, onNext }: { q: LessonQuestion; positi
           <p className="text-sm text-slate-600">{q.explanationEn}</p>
           <p className="text-xs text-slate-500">Text check: {q.textCheck}</p>
           <Button primary className="min-h-13 w-full" onClick={onNext}>
-            Next sentence <PixelIcon icon={ICONS.next} className="size-3" />
+            Next sentence <PixelIcon icon={ICONS.next} className="size-3.5" />
           </Button>
         </section>
       ) : (

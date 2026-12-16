@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { Button, SimNotice, ICONS, PixelIcon } from '../../components/ui';
+import { BackLink, Button, SimNotice, ICONS, PixelIcon } from '../../components/ui';
 import type { Vocabulary } from '../../data/content-schema';
 import type { Level } from '../../data/types';
 import { normalize } from '../../domain/grading/grade';
@@ -51,7 +51,7 @@ function Star({ lib, wordId, onChange }: { lib: Library; wordId: string; onChang
   return (
     <>
       <Button aria-pressed={saved} onClick={() => study.toggleFavorite(wordId).then(onChange, () => setError('Could not save.'))}>
-        <PixelIcon icon={ICONS.star} className={`size-4 ${saved ? 'text-primary' : 'text-ink-muted'}`} /> {saved ? 'Saved' : 'Save'}
+        <PixelIcon icon={ICONS.star} className={`size-3.5 ${saved ? 'text-primary' : 'text-ink-muted'}`} /> {saved ? 'Saved' : 'Save'}
       </Button>
       <p className="text-sm text-slate-600">{SIMULATED}</p>
       {error && <p role="alert">{error}</p>}
@@ -125,6 +125,7 @@ export function SavedWords() {
   const list = study.content.vocabulary.filter((v) => lib.saved.has(v.wordId));
   return (
     <div className="space-y-3">
+      <BackLink to="/words" label="Words" />
       <h1 className="text-2xl font-bold">My saved words</h1>
       <p className="text-sm text-slate-600">{SIMULATED}</p>
       {lib.settings.plan !== 'paid' ? (
@@ -138,9 +139,6 @@ export function SavedWords() {
       ) : (
         <p>No saved words yet. Use Save on a word.</p>
       )}
-      <Link to="/words" className="block underline">
-        Back to Words
-      </Link>
     </div>
   );
 }
@@ -164,9 +162,10 @@ export function WordDetail() {
   ];
   return (
     <div className="space-y-3">
+      <BackLink to="/words" label="Words" />
       <p className="flex flex-wrap gap-1.5 text-xs font-bold">
         <span className="rounded-md bg-white px-2 py-1 text-ink ring-1 ring-hairline">{LEVELS.find(([l]) => l === v.level)![1]}</span>
-        <span className="rounded-md bg-white px-2 py-1 text-ink ring-1 ring-hairline">{v.pos}</span>
+        <span className="rounded-md bg-white px-2 py-1 text-ink capitalize ring-1 ring-hairline">{v.pos}</span>
         <span className="rounded-md bg-white px-2 py-1 text-slate-600 ring-1 ring-hairline">{status(lib, v.wordId)}</span>
       </p>
       <div className="study-card text-center">
@@ -191,7 +190,7 @@ export function WordDetail() {
       ) : (
         <p className="text-sm text-slate-600">No Korean voice on this device.</p>
       )}
-      <Star lib={lib} wordId={v.wordId} onChange={() => void reload()} />
+      {lib.settings.plan === 'paid' && <Star lib={lib} wordId={v.wordId} onChange={() => void reload()} />}
       <h2 className="font-bold">Examples</h2>
       <ul aria-label="Examples" className="space-y-2">
         {examples.map((q, i) => {
@@ -206,18 +205,16 @@ export function WordDetail() {
               </p>
               <Translation question={q} highlight />
               {hasVoice && (
-                <Button className="mt-2" aria-label={`Play example ${i + 1}`} onClick={() => speak(sentence, rate)}>
-                  Play
+                <Button className="mt-2 min-h-11 px-3! text-sm" aria-label={`Play example ${i + 1}`} onClick={() => speak(sentence, rate)}>
+                  <PixelIcon icon={ICONS.speaker} /> Play
                 </Button>
               )}
             </li>
           );
         })}
       </ul>
+      {lib.settings.plan !== 'paid' && <Star lib={lib} wordId={v.wordId} onChange={() => void reload()} />}
       <ReportProblem wordId={v.wordId} questionId={null} />
-      <Link to="/words" className="block underline">
-        Back to Words
-      </Link>
     </div>
   );
 }
@@ -230,12 +227,10 @@ export function WordsPreview({ kind }: { kind: 'mistakes' | 'topics' }) {
       : ['Topic lists', 'Words grouped by topic, such as food or travel. Not built in this version.'];
   return (
     <div className="space-y-3">
+      <BackLink to="/words" label="Words" />
       <h1 className="text-2xl font-bold">{title}</h1>
       <SimNotice>Preview only: this screen shows a planned feature. Nothing here works yet.</SimNotice>
       <p>{text}</p>
-      <Link to="/words" className="block underline">
-        Back to Words
-      </Link>
     </div>
   );
 }

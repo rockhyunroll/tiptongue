@@ -3,9 +3,9 @@
 @theme {
   --font-sans: 'Pretendard Variable', system-ui, sans-serif;
   --font-serif: 'Noto Serif KR', serif;
-  /* Apple design (DESIGN.md, D-067): one blue for every action, near-black ink, parchment canvas. */
-  --color-primary: #0066cc;
-  --color-primary-focus: #0071e3;
+  /* Apple design (D-067) with the stair world's green as the one action colour (D-071). */
+  --color-primary: #237a3b;
+  --color-primary-focus: #1f6b2e;
   --color-ink: #1d1d1f;
   --color-ink-muted: #7a7a7a;
   --color-parchment: #f5f5f7;
@@ -105,7 +105,7 @@
   .blank {
     /* h-11: an empty blank must still show */
     @apply mx-0.5 inline-grid h-11 min-w-19 rounded-xl px-2.5 text-center align-middle leading-11 font-bold;
-    background: #e8f1fb;
+    background: #e7f4ea;
     color: var(--color-primary);
   }
   .blank:focus-within {
@@ -143,8 +143,31 @@
     min-width: 2.75rem;
   }
   summary {
-    padding-block: 0.625rem; /* 24px line + 20px = 44px; keeps the native disclosure marker */
+    padding-block: 0.625rem; /* 24px line + 20px = 44px */
     cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* A chevron drawn in CSS: decoration, so not read out; the details element says open or closed. */
+  summary:not(.list-none)::after {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    flex-shrink: 0;
+    border-right: 2px solid var(--color-ink-muted);
+    border-bottom: 2px solid var(--color-ink-muted);
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.15s;
+  }
+  details[open] > summary:not(.list-none)::after {
+    transform: translateY(25%) rotate(-135deg);
   }
 }
 

@@ -19,7 +19,7 @@ export function ModeTabs({ value, labels, disabled, onChange }: {
       type="button"
       disabled={disabled}
       aria-pressed={pressed}
-      className={`min-h-11 rounded-full px-4 font-bold disabled:opacity-35 ${pressed ? 'bg-white text-ink ring-1 ring-hairline' : 'text-slate-600'}`}
+      className={`min-h-11 rounded-full px-2 font-bold whitespace-nowrap disabled:opacity-35 ${pressed ? 'bg-white text-ink ring-1 ring-hairline' : 'text-slate-600'}`}
       onClick={() => onChange(mode())}
     >
       {label}

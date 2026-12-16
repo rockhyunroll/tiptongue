@@ -94,7 +94,7 @@ export function App() {
             end={t.path === '/'}
             className={({ isActive }) => `rounded-xl py-1.5 text-center text-xs ${isActive || (VIDEOS && t.path === '/clips' && path.startsWith('/lessons/')) ? 'font-bold text-[#1f6b2e]' : 'text-[#5b7356]'}`}
           >
-            <PixelIcon icon={t.icon} className="mx-auto my-1 block! size-5" />
+            <PixelIcon icon={t.icon} className="mx-auto my-1 block! size-[21px]" />
             {t.label}
           </NavLink>
         ))}

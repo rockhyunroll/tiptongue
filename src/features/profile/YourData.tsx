@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button } from '../../components/ui';
+import { BackLink, Button } from '../../components/ui';
 import { records } from '../app-study';
 
 // Export and reset (docs/05, D-023). Files are only saved on this device; nothing is sent.
@@ -34,6 +34,7 @@ export function ExportData() {
   }
   return (
     <div className="space-y-3">
+      <BackLink to="/profile" label="Profile" />
       <h1 className="text-2xl font-bold">Export study log</h1>
       <p>This saves your study log on this device as a CSV file and a JSON file. Nothing is sent anywhere: you decide whether to share the files.</p>
       <h2 className="font-bold">What is in the files</h2>
@@ -57,9 +58,6 @@ export function ExportData() {
       </Button>
       {state === 'saved' && <p aria-live="polite">Files saved to this device's downloads.</p>}
       {state === 'error' && <p role="alert">Could not make the files. Nothing was saved.</p>}
-      <Link to="/profile" className="block underline">
-        Back to Profile
-      </Link>
     </div>
   );
 }
@@ -82,6 +80,7 @@ export function ResetData() {
   }
   return (
     <div className="space-y-3">
+      <BackLink to="/profile" label="Profile" />
       <h1 className="text-2xl font-bold">Reset all data</h1>
       {step === 1 ? (
         <>

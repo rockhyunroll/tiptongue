@@ -186,7 +186,7 @@ function Study({ sessionId }: { sessionId: string }) {
           </Button>
         )}
         {(problem === 'stale' || problem === 'save') && <Button onClick={() => location.reload()}>Reload</Button>}
-        <Link to="/" className="block underline">Back to Home</Link>
+        <Link to="/" className="btn btn-plain block text-center">Back to Home</Link>
       </div>
     );
   }
@@ -232,7 +232,7 @@ function Study({ sessionId }: { sessionId: string }) {
         <Button disabled={busy} onClick={endSession}>
           End session
         </Button>
-        <Link to="/" className="block underline">Back to Home</Link>
+        <Link to="/" className="btn btn-plain block text-center">Back to Home</Link>
       </div>
     );
   }
@@ -337,7 +337,7 @@ function Study({ sessionId }: { sessionId: string }) {
         className={`mx-auto flex min-h-[inherit] max-w-md flex-col ${compact ? 'gap-2 px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'gap-4 p-4'}`}
         data-question={item.questionId}>
         <header className="flex items-start justify-between gap-3 text-slate-600">
-          <Link to="/" aria-label="Pause" className="flex size-11 items-center justify-center"><PixelIcon icon={ICONS.close} className="size-4" /></Link>
+          <Link to="/" aria-label="Pause" className="flex size-11 items-center justify-center"><PixelIcon icon={ICONS.close} className="size-3.5" /></Link>
           <div className="flex min-w-0 flex-col items-center gap-0.5">
             <span data-testid="progress" className="mt-2 rounded-full bg-white px-4 py-1 text-sm font-bold text-ink ring-1 ring-hairline">
               {done}/{session.target}
@@ -352,7 +352,7 @@ function Study({ sessionId }: { sessionId: string }) {
           </div>
           <progress aria-label="Session progress" className="sr-only" value={done} max={session.target} />
           <details className="relative">
-            <summary aria-label="Session menu" className="flex size-11 list-none items-center justify-center text-2xl">⋯</summary>
+            <summary aria-label="Session menu" className="flex size-11 list-none items-center justify-center p-0!"><PixelIcon icon={ICONS.more} className="size-[21px]" /></summary>
             <div className="absolute right-0 z-10 w-56 space-y-2 rounded-2xl bg-white p-3 ring-1 ring-hairline">
               <Button className="w-full" disabled={busy} onClick={endSession}>
                 End session
@@ -372,7 +372,7 @@ function Study({ sessionId }: { sessionId: string }) {
 
         {question.clip && <OriginalClip key={question.questionId} clip={question.clip} />}
 
-        <div ref={card} className={`study-card ${compact ? 'scroll-mt-2 py-3!' : 'mt-3 py-5!'} ${finished && right ? 'ok' : ''}`}>
+        <div ref={card} className={`study-card ${compact ? 'scroll-mt-2 py-3!' : 'my-auto py-5!'} ${finished && right ? 'ok' : ''}`}>
           {/* A missed or hinted word comes back in this session; its long-term date is not the news here. */}
           {finished && !item.practice && (item.attempts.outcome === 'requeue' || schedule) && (
             <p data-testid="next-review" className="review-badge">

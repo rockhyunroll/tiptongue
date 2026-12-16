@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { BackLink } from '../../components/ui';
 
 // Credit required by KOGL Type 1 (content/source/README.md). Nothing here may suggest NIKL endorses the app.
 const SOURCES = [
@@ -17,6 +17,7 @@ const SOURCES = [
 export function Sources() {
   return (
     <div className="space-y-3">
+      <BackLink to="/profile" label="Profile" />
       <h1 className="text-2xl font-bold">Sources</h1>
       <p>Word selection uses these lists. Meanings, sentences and translations are written for this app with AI.</p>
       <ul className="space-y-3">
@@ -35,9 +36,6 @@ export function Sources() {
       <p className="text-sm">
         Fonts: Pretendard and Noto Serif KR, <a href={`${import.meta.env.BASE_URL}font-licenses.txt`} target="_blank" rel="noreferrer" className="underline">SIL Open Font License 1.1</a>.
       </p>
-      <Link to="/profile" className="block underline">
-        Back to Profile
-      </Link>
     </div>
   );
 }

@@ -92,7 +92,7 @@ export function Home() {
         onDone={() => void growth.markShown().catch(console.error)}
         topLeft={
           <p data-testid="home-streak" className="hud">
-            <PixelIcon icon={ICONS.flame} className="size-4 text-orange-600" /> {stairs.streak}<span className="sr-only"> day streak</span>
+            <PixelIcon icon={ICONS.flame} className="size-3.5 text-orange-600" /> {stairs.streak}<span className="sr-only"> day streak</span>
           </p>
         }
       >
@@ -117,7 +117,7 @@ export function Home() {
             </p>
           )}
           {/* No separate Continue button (D-068): Start study reopens today's open session. */}
-          <Button primary className="min-h-13 flex-1 bg-[#237a3b]!" onClick={() => (today ? navigate(`/study/${today.sessionId}`) : open(() => study.start("daily")))}>
+          <Button primary className="min-h-13 flex-1" onClick={() => (today ? navigate(`/study/${today.sessionId}`) : open(() => study.start("daily")))}>
             Start study (<span data-testid="today">{done}/{goal}</span>)
           </Button>
         </div>

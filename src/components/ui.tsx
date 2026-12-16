@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Link } from 'react-router';
 import { PALETTE, SPRITE } from '../features/home/stair-art';
 
 export function Button({ primary, className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { primary?: boolean }) {
@@ -15,15 +16,25 @@ export const ICONS = {
   prev: ['.....##', '....##.', '...##..', '..##...', '...##..', '....##.', '.....##'],
   play: ['#......', '###....', '#####..', '#######', '#####..', '###....', '#......'],
   speaker: ['....#..', '...##..', '####.#.', '####..#', '####.#.', '...##..', '....#..'],
+  more: ['.......', '.......', '.......', '#..#..#', '.......', '.......', '.......'],
   mic: ['..###..', '..###..', '#.###.#', '#.###.#', '.#...#.', '..###..', '...#...'],
 };
 
-/** Decoration only: the text next to it names the control. */
-export function PixelIcon({ icon, className = 'size-4' }: { icon: readonly string[]; className?: string }) {
+/** Decoration only: the text next to it names the control. Sizes stay whole multiples of 7 px (14, 21) so cells stay crisp. */
+export function PixelIcon({ icon, className = 'size-3.5' }: { icon: readonly string[]; className?: string }) {
   return (
     <svg viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true" className={`inline-block shrink-0 fill-current align-[-0.125em] ${className}`}>
       {icon.flatMap((row, y) => [...row].map((c, x) => c === '#' && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />))}
     </svg>
+  );
+}
+
+/** Back to the parent screen, at the top as in a phone app (D-071). */
+export function BackLink({ to, label }: { to: string; label: string }) {
+  return (
+    <Link to={to} aria-label={`Back to ${label}`} className="-ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 font-semibold text-primary">
+      <PixelIcon icon={ICONS.prev} /> {label}
+    </Link>
   );
 }
 

@@ -154,7 +154,7 @@ export function ClipPage() {
   return (
     <div className="space-y-3">
       <Link to="/clips" className="text-sm font-bold text-slate-600">
-        <PixelIcon icon={ICONS.prev} className="size-3" /> Shorts
+        <PixelIcon icon={ICONS.prev} className="size-3.5" /> Shorts
       </Link>
       <h1 className="truncate text-lg font-extrabold">{clip.title ?? 'YouTube Short'}</h1>
       <p data-testid="clip-source" className="text-xs text-slate-600">
@@ -259,13 +259,13 @@ function Study({ clip, onSeek, update }: { clip: Clip; onSeek: OnSeek; update: U
         <p className="text-xs text-slate-500">Automatic transcript: it can be wrong. No translation yet.</p>
         <div className="grid grid-cols-[1fr_auto_1fr] gap-1.5 whitespace-nowrap [&>button]:px-2.5">
           <Button disabled={at === 0} onClick={() => go(at - 1)}>
-            <PixelIcon icon={ICONS.prev} className="size-3" /> Prev
+            <PixelIcon icon={ICONS.prev} className="size-3.5" /> Prev
           </Button>
           <Button primary onClick={() => onSeek(u.start, u.end, true)}>
-            <PixelIcon icon={ICONS.play} className="size-3" /> Play
+            <PixelIcon icon={ICONS.play} className="size-3.5" /> Play
           </Button>
           <Button disabled={at === groups.length - 1} onClick={() => go(at + 1)}>
-            Next <PixelIcon icon={ICONS.next} className="size-3" />
+            Next <PixelIcon icon={ICONS.next} className="size-3.5" />
           </Button>
         </div>
       </section>
@@ -309,7 +309,7 @@ function Picker({ clip, from, to, update, onMade }: { clip: Clip; from: number; 
                 type="button"
                 aria-pressed={on}
                 onClick={() => tap(from + k, i)}
-                className={`min-h-11 rounded-xl px-3 font-serif text-lg ${on ? 'bg-[#e8f1fb] font-bold text-primary' : 'bg-slate-100'}`}
+                className={`min-h-11 rounded-xl px-3 font-serif text-lg ${on ? 'bg-[#e7f4ea] font-bold text-primary' : 'bg-slate-100'}`}
               >
                 {w}
               </button>
@@ -411,7 +411,7 @@ function LineTools({ clip, line, onPlay, update, done }: { clip: Clip; line: num
             type="button"
             aria-pressed={inPick(i)}
             onClick={() => tap(i)}
-            className={`min-h-11 rounded-xl px-3 font-serif text-lg ${inPick(i) ? 'bg-[#e8f1fb] font-bold text-primary' : 'bg-slate-100'}`}
+            className={`min-h-11 rounded-xl px-3 font-serif text-lg ${inPick(i) ? 'bg-[#e7f4ea] font-bold text-primary' : 'bg-slate-100'}`}
           >
             {w}
           </button>
@@ -421,7 +421,7 @@ function LineTools({ clip, line, onPlay, update, done }: { clip: Clip; line: num
         <Button primary disabled={!pick} onClick={() => pick && void update(clips.addBlank(clip.clipId, line, pick[0], pick[1])).then(() => setPick(null))}>
           Make blank
         </Button>
-        <Button onClick={() => onPlay(l.start, l.end)}><PixelIcon icon={ICONS.play} className="size-3" /> Play line</Button>
+        <Button onClick={() => onPlay(l.start, l.end)}><PixelIcon icon={ICONS.play} className="size-3.5" /> Play line</Button>
         <Button onClick={() => setEditing(true)}>Fix text</Button>
       </div>
     </div>
@@ -598,7 +598,7 @@ function QuestionCard({ clip, q, onPlay, update }: { clip: Clip; q: ShortQuestio
             {q.sourceText.slice(q.charEnd)}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => onPlay(q.start, q.end)}><PixelIcon icon={ICONS.play} className="size-3" /> Play this line</Button>
+            <Button onClick={() => onPlay(q.start, q.end)}><PixelIcon icon={ICONS.play} className="size-3.5" /> Play this line</Button>
           </div>
           <div className="grid grid-cols-2 gap-2" role="group" aria-label="Choices">
             {q.choices.map((c) => (

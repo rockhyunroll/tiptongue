@@ -90,7 +90,7 @@ export function Courses() {
                       {open ? (
                         <span className="text-xs font-bold text-primary">Continue</span>
                       ) : (
-                        studied && <span className="text-xs font-bold text-slate-500">Studied <PixelIcon icon={ICONS.check} className="size-3" /></span>
+                        studied && <span className="text-xs font-bold text-slate-500">Studied <PixelIcon icon={ICONS.check} className="size-3.5" /></span>
                       )}
                     </Button>
                   </li>

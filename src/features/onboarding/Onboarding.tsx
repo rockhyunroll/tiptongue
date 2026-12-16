@@ -29,7 +29,7 @@ export const LEVEL_INFO: Record<Level, { can: string[]; example: string }> = {
 export const GOAL_STEPS = [5, 10, 15, 20, 25];
 
 export function GoalPicker({ plan, value, onChange }: { plan: UserSettings['plan']; value: number; onChange: (n: number) => void }) {
-  if (plan === 'free') return <p className="font-bold" data-testid="goal">{FREE_DAILY_WORDS} words a day <span className="font-normal text-slate-500">(free plan)</span></p>;
+  if (plan === 'free') return <p className="text-2xl font-bold" data-testid="goal">{FREE_DAILY_WORDS} words a day <span className="text-base font-normal text-slate-500">(free plan)</span></p>;
   // A goal from before D-040 (e.g. 3) moves to the nearest step in the direction pressed.
   const fewer = [...GOAL_STEPS].reverse().find((n) => n < value);
   const more = GOAL_STEPS.find((n) => n > value);
@@ -97,7 +97,7 @@ export function ChooseLevel() {
           <span id={`${level}-name`} className="block text-lg text-ink">{label}</span>
           <span id={`${level}-about`} className="block font-normal">
             {LEVEL_INFO[level].can.map((line) => (
-              <span key={line} className="block text-sm"><PixelIcon icon={ICONS.check} className="size-3 text-primary" /> {line}</span>
+              <span key={line} className="block text-sm"><PixelIcon icon={ICONS.check} className="size-3.5 text-primary" /> {line}</span>
             ))}
             <span lang="ko" className="mt-1 block text-sm text-slate-500">e.g. {LEVEL_INFO[level].example}</span>
           </span>
@@ -160,7 +160,7 @@ export function InputTrial() {
 
   return (
     <Page title="How do you want to answer?">
-      <p>Try each way on a practice sentence. Building cards and typing are the main ones.</p>
+      <p>Try each one on a practice sentence.</p>
       <p>
         Suggested for your level: <b>{label(suggested)}</b>
       </p>
@@ -220,9 +220,13 @@ export function DailyGoal() {
   return (
     <Page title="Daily goal">
       <p>How many words a day? New words and reviews count together.</p>
-      <div className="card flex justify-center">
+      {settings.plan === 'free' ? (
         <GoalPicker plan={settings.plan} value={goal} onChange={setGoal} />
-      </div>
+      ) : (
+        <div className="card flex justify-center">
+          <GoalPicker plan={settings.plan} value={goal} onChange={setGoal} />
+        </div>
+      )}
       {settings.plan === 'free' && <p className="text-sm text-slate-600">Members can choose up to {GOAL_STEPS.at(-1)} words a day.</p>}
       <Button primary className="w-full" onClick={finish}>
         Start learning

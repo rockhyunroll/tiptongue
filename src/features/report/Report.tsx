@@ -126,7 +126,7 @@ export function Report() {
       <ul aria-label="Badges" className="card py-1">
         {data.badges.map((b) => (
           <li key={b.id} className="row justify-start!">
-            <PixelIcon icon={ICONS.star} className={`size-5 ${b.earnedAt ? 'text-primary' : 'text-hairline'}`} />
+            <PixelIcon icon={ICONS.star} className={`size-[21px] ${b.earnedAt ? 'text-primary' : 'text-hairline'}`} />
             <span className={b.earnedAt ? '' : 'text-slate-500'}>
               <b className="block">{b.name}</b>
               <span className="sr-only">{b.earnedAt ? ', earned' : ', not earned yet'}</span>
