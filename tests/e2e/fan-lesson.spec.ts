@@ -160,7 +160,7 @@ test('an open lesson continues from the list; another open session blocks the ot
   await expect(lesson(page, '포카')).toContainText('Continue');
   await expect(lesson(page, '갓생')).toBeDisabled();
   await expect(lesson(page, '갓생')).toHaveAccessibleDescription(
-    'One session at a time: finish or end your current study session to start another lesson.',
+    'Finish your current session first.',
   );
   await lesson(page, '포카').click();
   await expect(page).toHaveURL(open);

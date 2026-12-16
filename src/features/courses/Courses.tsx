@@ -60,7 +60,7 @@ export function Courses() {
       </nav>
       {today && (
         <p id="lesson-blocked" className="text-sm font-semibold text-slate-700">
-          One session at a time: finish or end your current study session to start another lesson.
+          Finish your current session first.
         </p>
       )}
       {notice && <p role="status" className="rounded-2xl bg-white px-4 py-2 text-center">{notice}</p>}
